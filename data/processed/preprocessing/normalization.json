@@ -1,0 +1,282 @@
+{
+  "dataset": {
+    "archive_md5": "091174add3c8e680a49244acf185b9f0",
+    "dataset_content_inventory_sha256": "44108ec74d67442ad6116433a878ecf2e54aaa6596f79b841ae98cd4529cc4e6",
+    "manifest_sha256": "f0de68e0edd3873b9a909f1f29e0ab925debcadfbdc8546ee7aae21158453988",
+    "name": "EuroSAT Multispectral",
+    "per_class_counts": {
+      "test": {
+        "AnnualCrop": 450,
+        "Forest": 450,
+        "HerbaceousVegetation": 451,
+        "Highway": 375,
+        "Industrial": 375,
+        "Pasture": 300,
+        "PermanentCrop": 406,
+        "Residential": 450,
+        "River": 375,
+        "SeaLake": 469
+      },
+      "train": {
+        "AnnualCrop": 2100,
+        "Forest": 2100,
+        "HerbaceousVegetation": 2097,
+        "Highway": 1750,
+        "Industrial": 1750,
+        "Pasture": 1400,
+        "PermanentCrop": 1684,
+        "Residential": 2100,
+        "River": 1750,
+        "SeaLake": 2065
+      },
+      "validation": {
+        "AnnualCrop": 450,
+        "Forest": 450,
+        "HerbaceousVegetation": 452,
+        "Highway": 375,
+        "Industrial": 375,
+        "Pasture": 300,
+        "PermanentCrop": 410,
+        "Residential": 450,
+        "River": 375,
+        "SeaLake": 466
+      }
+    },
+    "source": "https://zenodo.org/records/7711810",
+    "source_tiff_count": 27000,
+    "split_counts": {
+      "test": 4101,
+      "train": 18796,
+      "validation": 4103
+    },
+    "split_designation": "spatially_separated_sample_level",
+    "split_metadata_sha256": "d91f694bca8ed1c7ad6876f66014eb4dd686ccd533141244c1ce07330f23fe79",
+    "version": "v2"
+  },
+  "input": {
+    "array_layout": "NCHW batches; channel-first (13, 64, 64) per sample",
+    "channel_count": 13,
+    "channel_order": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B8A",
+      "B09",
+      "B10",
+      "B11",
+      "B12"
+    ],
+    "channel_order_evidence": "The TIFFs do not embed per-band descriptions. This channel mapping uses the ordered Sentinel-2 MSI band sequence described by the EuroSAT paper; the official EuroSAT README independently documents RGB extraction as TIFF bands 4, 3, 2. See the references below.",
+    "label_encoding": {
+      "classes_in_index_order": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "target": "class_label"
+    },
+    "raster_height": 64,
+    "raster_width": 64,
+    "source_dtype": "uint16"
+  },
+  "normalization": {
+    "fit_pixel_count_per_band": 76988416,
+    "fit_sample_count": 18796,
+    "fit_split": "train",
+    "fit_statistics": [
+      {
+        "index_1_based": 1,
+        "maximum": 17720,
+        "mean": 1345.6557957368548,
+        "minimum": 836,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 238.55499561758683,
+        "sentinel_2_band_id": "B01",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 2,
+        "maximum": 28000,
+        "mean": 1103.4571532293896,
+        "minimum": 0,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 322.597939749356,
+        "sentinel_2_band_id": "B02",
+        "zero_count": 1
+      },
+      {
+        "index_1_based": 3,
+        "maximum": 28000,
+        "mean": 1021.7461957393695,
+        "minimum": 0,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 382.32382842975363,
+        "sentinel_2_band_id": "B03",
+        "zero_count": 4
+      },
+      {
+        "index_1_based": 4,
+        "maximum": 28000,
+        "mean": 922.8362775121909,
+        "minimum": 0,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 579.8847457759102,
+        "sentinel_2_band_id": "B04",
+        "zero_count": 6
+      },
+      {
+        "index_1_based": 5,
+        "maximum": 23049,
+        "mean": 1176.574443147395,
+        "minimum": 174,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 557.0593998259379,
+        "sentinel_2_band_id": "B05",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 6,
+        "maximum": 27791,
+        "mean": 1988.0842564159263,
+        "minimum": 153,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 851.8672510109849,
+        "sentinel_2_band_id": "B06",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 7,
+        "maximum": 28001,
+        "mean": 2360.533414416527,
+        "minimum": 129,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 1078.639628943005,
+        "sentinel_2_band_id": "B07",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 8,
+        "maximum": 28003,
+        "mean": 2290.1482413406193,
+        "minimum": 0,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 1111.9682562531918,
+        "sentinel_2_band_id": "B08",
+        "zero_count": 7
+      },
+      {
+        "index_1_based": 9,
+        "maximum": 15384,
+        "mean": 731.0585488861077,
+        "minimum": 43,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 397.95973985847536,
+        "sentinel_2_band_id": "B8A",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 10,
+        "maximum": 183,
+        "mean": 11.965361009635528,
+        "minimum": 1,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 4.551980616865866,
+        "sentinel_2_band_id": "B09",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 11,
+        "maximum": 24704,
+        "mean": 1796.3099406149622,
+        "minimum": 5,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 979.8632645532546,
+        "sentinel_2_band_id": "B10",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 12,
+        "maximum": 21516,
+        "mean": 1094.4453928757282,
+        "minimum": 1,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 735.4032579603634,
+        "sentinel_2_band_id": "B11",
+        "zero_count": 0
+      },
+      {
+        "index_1_based": 13,
+        "maximum": 28000,
+        "mean": 2588.320725782954,
+        "minimum": 91,
+        "negative_count": 0,
+        "nonfinite_count": 0,
+        "population_std": 1222.0702047539198,
+        "sentinel_2_band_id": "B12",
+        "zero_count": 0
+      }
+    ],
+    "formula": "(value - training_mean[channel]) / training_population_std[channel]",
+    "method": "per-band global z-score over training pixels; population standard deviation (ddof=0)",
+    "nodata_handling": "No explicit TIFF NoData tags or masks were found. No value is excluded from fitting as NoData.",
+    "output_dtype": "float32",
+    "scale_assumption": "No fixed reflectance scale factor is assumed. The Zenodo record describes EuroSAT_MS as retaining the original value range.",
+    "validation_test_policy": "Validation and test TIFFs are read only to verify source hashes and raster layout during fitting; they do not contribute to fit statistics or normalization choices.",
+    "zero_handling": "Retain zero-valued samples as data. The TIFFs contain no explicit NoData tag or mask, so zero is not treated as NoData."
+  },
+  "preprocessing_version": 1,
+  "provenance": {
+    "limitations": [
+      "Band identities are not embedded in TIFF descriptions; the channel mapping is based on the public EuroSAT/Sentinel-2 source convention.",
+      "This split is spatially separated at sample level, not source-scene-independent or a contiguous unseen-region holdout."
+    ],
+    "numpy": "2.5.5",
+    "preprocessing_script_sha256": "7282cb5caf39cd3ea4c8da3e43ed9126de0d8a48c392adc920c3a1ce221966f7",
+    "python": "3.14.0",
+    "references": [
+      "https://zenodo.org/records/7711810",
+      "https://github.com/phelber/eurosat/blob/master/README.md",
+      "https://arxiv.org/abs/1709.00029"
+    ],
+    "split_generation_pyproj": "3.8.0",
+    "split_generation_shapely": "2.2.0"
+  },
+  "streaming": {
+    "batch_array_layout": "NCHW",
+    "batch_output_dtype": "float32",
+    "batch_size_default": 32,
+    "default_batch_output_bytes": 6815744,
+    "persistent_processed_arrays": false,
+    "policy": "Read TIFFs on demand in manifest order, normalize in memory, and yield batches. Original TIFFs and the split manifest are unchanged."
+  },
+  "verification": {
+    "all_source_tiff_sha256_checked_during_fit": true,
+    "component_split_errors": 0,
+    "manifest_rows_and_source_path_inventory_checked": true,
+    "train_only_fit": true
+  }
+}

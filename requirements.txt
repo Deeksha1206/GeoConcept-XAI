@@ -1,0 +1,11 @@
+# Array operations and streaming preprocessing
+numpy>=2.0,<3
+
+# CPU CNN baseline and evaluation metrics
+# For Windows CPU-only PyTorch, use the official CPU wheel index.
+torch>=2.15,<2.16
+scikit-learn>=1.10,<1.11
+
+# Geospatial footprint transformation and geometry verification
+pyproj>=3.8,<4
+shapely>=2.2,<3

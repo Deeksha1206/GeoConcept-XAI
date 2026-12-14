@@ -1,0 +1,184 @@
+{
+  "dataset": {
+    "archive": "data/raw/EuroSAT_MS.zip",
+    "archive_md5_expected": "091174add3c8e680a49244acf185b9f0",
+    "archive_md5_verified": "091174add3c8e680a49244acf185b9f0",
+    "class_labels": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "dataset_content_inventory_sha256": "44108ec74d67442ad6116433a878ecf2e54aaa6596f79b841ae98cd4529cc4e6",
+    "name": "EuroSAT Multispectral",
+    "source": "https://zenodo.org/records/7711810",
+    "tiff_count": 27000,
+    "version": "v2"
+  },
+  "software": {
+    "geos": "3.14.1",
+    "numpy": "2.5.5",
+    "proj": "9.8.1",
+    "pyproj": "3.8.0",
+    "python": "3.14.0",
+    "shapely": "2.2.0"
+  },
+  "split": {
+    "allocation_algorithm": "Form connected components from Shapely footprint pairs at distance <= 1280 m; sort components by descending size and a seeded random tie-break; greedily assign each indivisible component to the split minimizing the change in normalized squared per-class target error plus 0.7 times normalized squared total-size target error; use the same seeded RNG for tie-breaking.",
+    "boundary_densification_max_source_segment_m": 5.0,
+    "components": {
+      "count": 9442,
+      "cross_utm_zone_components": 5,
+      "maximum_size": 338,
+      "median_size": 1.0,
+      "multi_class_components": 1202,
+      "multi_sample_components": 3758,
+      "samples_in_multi_sample_components": 21316,
+      "split_group_counts": {
+        "test": 473,
+        "train": 8494,
+        "validation": 475
+      }
+    },
+    "designation": "spatially_separated_sample_level",
+    "geometry_method": "Read each TIFF ModelPixelScale, ModelTiepoint, GeoKeyDirectory, dimensions and RasterPixelIsArea flag. Construct the full affine pixel-area rectangle in its source WGS84 UTM CRS; densify each source edge to segments no longer than 5 m; transform vertices with PyProj into the common WGS84-based Lambert Azimuthal Equal Area CRS centered at 50N, 10E; use Shapely/GEOS polygon-to-polygon distance and STRtree dwithin queries. Distances are planar metres in the stated projected CRS.",
+    "limitations": [
+      "This is NOT a source-scene-independent split; source-scene IDs are unavailable.",
+      "This is NOT a contiguous unseen-region holdout.",
+      "The designation spatially_separated_sample_level describes the enforced 1,280 m minimum projected footprint distance between samples in different splits.",
+      "Distances are planar in the stated WGS84-based LAEA projection, not ellipsoidal geodesic distances.",
+      "Footprint boundaries are densified at a maximum 5 m source-CRS step before reprojection to represent transformed edges closely.",
+      "No acquisition dates or source-scene provenance are available."
+    ],
+    "manifest_sha256": "f0de68e0edd3873b9a909f1f29e0ab925debcadfbdc8546ee7aae21158453988",
+    "per_class_counts": {
+      "test": {
+        "AnnualCrop": 450,
+        "Forest": 450,
+        "HerbaceousVegetation": 451,
+        "Highway": 375,
+        "Industrial": 375,
+        "Pasture": 300,
+        "PermanentCrop": 406,
+        "Residential": 450,
+        "River": 375,
+        "SeaLake": 469
+      },
+      "train": {
+        "AnnualCrop": 2100,
+        "Forest": 2100,
+        "HerbaceousVegetation": 2097,
+        "Highway": 1750,
+        "Industrial": 1750,
+        "Pasture": 1400,
+        "PermanentCrop": 1684,
+        "Residential": 2100,
+        "River": 1750,
+        "SeaLake": 2065
+      },
+      "validation": {
+        "AnnualCrop": 450,
+        "Forest": 450,
+        "HerbaceousVegetation": 452,
+        "Highway": 375,
+        "Industrial": 375,
+        "Pasture": 300,
+        "PermanentCrop": 410,
+        "Residential": 450,
+        "River": 375,
+        "SeaLake": 466
+      }
+    },
+    "seed": 20261248,
+    "split_counts": {
+      "test": 4101,
+      "train": 18796,
+      "validation": 4103
+    },
+    "split_proportions": {
+      "test": 0.15188888888888888,
+      "train": 0.6961481481481482,
+      "validation": 0.15196296296296297
+    },
+    "target_crs_name": "WGS84 Lambert Azimuthal Equal Area, centered at 50N 10E",
+    "target_crs_proj4": "+proj=laea +lat_0=50 +lon_0=10 +datum=WGS84 +units=m +no_defs +type=crs",
+    "target_proportions": {
+      "test": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "threshold_m": 1280.0,
+    "verification": {
+      "all_classes_in_each_split": true,
+      "component_split_errors": 0,
+      "components": 9442,
+      "cross_split_overlaps": 0,
+      "cross_split_pairs_within_threshold": 0,
+      "cross_utm_proximity_pairs_within_threshold": 7,
+      "duplicate_source_paths": 0,
+      "minimum_cross_split_distance": {
+        "distance_m": 1280.2450412499238,
+        "pair_paths": [
+          "data/raw/eurosat_ms/EuroSAT_MS/Pasture/Pasture_473.tif",
+          "data/raw/eurosat_ms/EuroSAT_MS/HerbaceousVegetation/HerbaceousVegetation_291.tif"
+        ]
+      },
+      "missing_source_paths": 0,
+      "pass": true,
+      "per_class_counts": {
+        "test": {
+          "AnnualCrop": 450,
+          "Forest": 450,
+          "HerbaceousVegetation": 451,
+          "Highway": 375,
+          "Industrial": 375,
+          "Pasture": 300,
+          "PermanentCrop": 406,
+          "Residential": 450,
+          "River": 375,
+          "SeaLake": 469
+        },
+        "train": {
+          "AnnualCrop": 2100,
+          "Forest": 2100,
+          "HerbaceousVegetation": 2097,
+          "Highway": 1750,
+          "Industrial": 1750,
+          "Pasture": 1400,
+          "PermanentCrop": 1684,
+          "Residential": 2100,
+          "River": 1750,
+          "SeaLake": 2065
+        },
+        "validation": {
+          "AnnualCrop": 450,
+          "Forest": 450,
+          "HerbaceousVegetation": 452,
+          "Highway": 375,
+          "Industrial": 375,
+          "Pasture": 300,
+          "PermanentCrop": 410,
+          "Residential": 450,
+          "River": 375,
+          "SeaLake": 466
+        }
+      },
+      "proximity_pairs_within_threshold": 52582,
+      "source_tiff_count": 27000,
+      "split_counts": {
+        "test": 4101,
+        "train": 18796,
+        "validation": 4103
+      },
+      "unexpected_source_paths": 0,
+      "unique_source_paths": 27000
+    },
+    "verification_script_sha256": "f4db596305c9e1517bc793c1a435396c94ce5c0cb650fc36321972657467e410"
+  }
+}

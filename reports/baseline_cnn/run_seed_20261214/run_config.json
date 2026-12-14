@@ -1,0 +1,144 @@
+{
+  "class_mapping": {
+    "AnnualCrop": 0,
+    "Forest": 1,
+    "HerbaceousVegetation": 2,
+    "Highway": 3,
+    "Industrial": 4,
+    "Pasture": 5,
+    "PermanentCrop": 6,
+    "Residential": 7,
+    "River": 8,
+    "SeaLake": 9
+  },
+  "code_sha256": {
+    "model_module": "39684d25b28f4ec04f25337b3444449edfd98504603d63e38407a3ecc900ce72",
+    "training_module": "d4cc998036d39e1dbff9d6feb4c8b66c8f6e744680bb2d8b05d26d1adc5d6a8b",
+    "training_script": "6643ba7cd0aa1db1644868ccb875a9ee1d0398a47f99a3764ea875ce009c0d0f"
+  },
+  "data_provenance": {
+    "archive_md5": "091174add3c8e680a49244acf185b9f0",
+    "dataset": "EuroSAT Multispectral",
+    "manifest_sha256": "f0de68e0edd3873b9a909f1f29e0ab925debcadfbdc8546ee7aae21158453988",
+    "normalization_config_sha256": "6d945786d69f3e98dbd91a0d4cb8be4bf55d831b1456feda31952d4e742b62e0",
+    "normalization_fit_split": "train",
+    "per_class_counts": {
+      "test": {
+        "AnnualCrop": 450,
+        "Forest": 450,
+        "HerbaceousVegetation": 451,
+        "Highway": 375,
+        "Industrial": 375,
+        "Pasture": 300,
+        "PermanentCrop": 406,
+        "Residential": 450,
+        "River": 375,
+        "SeaLake": 469
+      },
+      "train": {
+        "AnnualCrop": 2100,
+        "Forest": 2100,
+        "HerbaceousVegetation": 2097,
+        "Highway": 1750,
+        "Industrial": 1750,
+        "Pasture": 1400,
+        "PermanentCrop": 1684,
+        "Residential": 2100,
+        "River": 1750,
+        "SeaLake": 2065
+      },
+      "validation": {
+        "AnnualCrop": 450,
+        "Forest": 450,
+        "HerbaceousVegetation": 452,
+        "Highway": 375,
+        "Industrial": 375,
+        "Pasture": 300,
+        "PermanentCrop": 410,
+        "Residential": 450,
+        "River": 375,
+        "SeaLake": 466
+      }
+    },
+    "source": "https://zenodo.org/records/7711810",
+    "split_counts": {
+      "test": 4101,
+      "train": 18796,
+      "validation": 4103
+    },
+    "split_designation": "spatially_separated_sample_level",
+    "split_metadata_sha256": "d91f694bca8ed1c7ad6876f66014eb4dd686ccd533141244c1ce07330f23fe79",
+    "version": "v2"
+  },
+  "environment": {
+    "cuda_available": false,
+    "logical_cpu_count": 8,
+    "numpy": "2.5.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.14.0",
+    "scikit_learn": "1.10.0",
+    "torch": "2.15.0+cpu",
+    "torch_cpu_threads": 4
+  },
+  "model_config": {
+    "channels": [
+      8,
+      16,
+      32
+    ],
+    "dropout": 0.25,
+    "input_channels": 13,
+    "num_classes": 10
+  },
+  "protocol": {
+    "model_selection": "highest validation macro-F1; lower validation loss breaks ties within min_delta",
+    "test_evaluation": "Only after training/early stopping, by reloading the best-validation checkpoint exactly once."
+  },
+  "trainable_parameter_count": 7138,
+  "training_config": {
+    "cpu_threads": 4,
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "experiment_name": "eurosat_ms_cnn_baseline",
+    "model": {
+      "channels": [
+        8,
+        16,
+        32
+      ],
+      "convolutions_per_stage": 1,
+      "dropout": 0.25,
+      "global_pooling": "adaptive average pooling",
+      "input_channels": 13,
+      "kernel_size": 3,
+      "name": "EuroSATCNNBaseline",
+      "num_classes": 10,
+      "pooling": "2x2 max pool after each stage"
+    },
+    "seed": 20261214,
+    "training": {
+      "batch_size": 128,
+      "class_weighting": null,
+      "early_stopping_min_delta": 0.001,
+      "early_stopping_patience": 3,
+      "learning_rate": 0.001,
+      "loss": "CrossEntropyLoss",
+      "max_epochs": 10,
+      "num_workers": 0,
+      "optimizer": "AdamW",
+      "selection_metric": "validation macro-F1",
+      "selection_tie_breaker": "lower validation loss within min_delta",
+      "test_usage": "one evaluation after best-validation checkpoint selection",
+      "training_shuffle": "deterministic per-epoch permutation using seed + epoch",
+      "validation_usage": "checkpoint selection and early stopping only",
+      "weight_decay": 0.0001
+    }
+  },
+  "training_summary": {
+    "best_epoch": 8,
+    "best_validation_loss": 0.3085894226610693,
+    "best_validation_macro_f1": 0.9063424579753538,
+    "epochs_completed": 10
+  }
+}
