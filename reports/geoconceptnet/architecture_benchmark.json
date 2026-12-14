@@ -1,0 +1,67 @@
+{
+  "benchmark": {
+    "device": "cpu",
+    "forward_backward_seconds": [
+      1.620484899962321,
+      1.4909906999673694,
+      1.9399151999969035
+    ],
+    "mean_forward_backward_seconds": 1.6837969333088647,
+    "measured_iterations": 3,
+    "method": "Windows GetProcessMemoryInfo peak working set",
+    "minimum_forward_backward_seconds": 1.4909906999673694,
+    "peak_working_set_bytes": 343089152,
+    "synthetic_cross_entropy_losses": [
+      2.1563453674316406,
+      2.0761237144470215,
+      2.027416706085205
+    ],
+    "torch_threads": 4,
+    "warmup_iterations": 1
+  },
+  "environment": {
+    "cuda_available": false,
+    "logical_cpu_count": 8,
+    "numpy": "2.5.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.14.0",
+    "torch": "2.15.0+cpu"
+  },
+  "input_shape": [
+    2,
+    13,
+    64,
+    64
+  ],
+  "input_source": "synthetic random tensors; no dataset reads",
+  "interpretation": "Synthetic CPU forward/backward timing and process peak working set; not a training result or a dataset throughput estimate.",
+  "model_config": {
+    "attention_heads": 4,
+    "dropout": 0.1,
+    "embedding_dim": 64,
+    "input_channels": 13,
+    "num_classes": 10,
+    "spatial_widths": [
+      16,
+      32,
+      64,
+      96
+    ],
+    "spectral_channels": 16,
+    "transformer_depth": 2
+  },
+  "model_name": "GeoConceptNet",
+  "optimizer_steps": 0,
+  "status": "architecture smoke benchmark only; no training",
+  "trainable_parameter_count": 666525,
+  "trainable_parameters_by_component": {
+    "classifier": 650,
+    "fusion": 41664,
+    "position_embedding": 16384,
+    "spatial_branch": 487378,
+    "spatial_projection": 6144,
+    "spectral_branch": 14209,
+    "transformer": 100096
+  }
+}

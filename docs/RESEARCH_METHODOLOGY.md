@@ -2,7 +2,7 @@
 
 ## Status
 
-This document defines the research workflow. Dataset auditing, the approved spatially separated sample-level split, and train-only preprocessing are implemented and recorded in versioned artifacts. The conventional CNN baseline is defined separately from the proposed GeoConceptNet; measured experiment results are stored with their run artifacts.
+This document defines the research workflow. Dataset auditing, the approved spatially separated sample-level split, train-only preprocessing, and the conventional CNN baseline are implemented and recorded. The GeoConceptNet architecture is implemented and smoke-tested, but has not been trained. Concept discovery and validated explanation/counterfactual methods remain future work.
 
 ## Research questions
 
@@ -30,9 +30,9 @@ The split is designated `spatially_separated_sample_level`; it is not source-sce
 
 ### 3. Train compact baselines
 
-Begin with a simple reference method and a small spectral-spatial candidate. The conventional EuroSAT-MS CNN baseline uses all 13 channels, three Conv-BatchNorm-ReLU-MaxPool stages with widths 8/16/32, global average pooling, dropout, and a 10-class linear head. Its seed, batch size, AdamW and cross-entropy settings, CPU thread count, epoch limit, and early-stopping rule are recorded in [baseline_cnn.json](../configs/baseline_cnn.json). This baseline does not include GeoConceptNet, concept discovery, Transformers, or counterfactual components.
+Begin with a simple reference method and a small spectral-spatial candidate. The conventional EuroSAT-MS CNN baseline uses all 13 channels, three Conv-BatchNorm-ReLU-MaxPool stages with widths 8/16/32, global average pooling, dropout, and a 10-class linear head. Its seed, batch size, AdamW and cross-entropy settings, CPU thread count, epoch limit, and early-stopping rule are recorded in [baseline_cnn.json](../configs/baseline_cnn.json). The separate GeoConceptNet architecture is defined in [geoconceptnet.json](../configs/geoconceptnet.json) and described in [System architecture](SYSTEM_ARCHITECTURE.md). It combines a per-pixel 1D spectral CNN with band attention, a lightweight residual spatial encoder with spatial attention, gated bidirectional cross-attention, and a Transformer encoder over aligned 16x16 spatial tokens. It has not been trained; its synthetic forward/backward benchmark is not a training result. Attention weights are not treated as validated explanations.
 
-Record seeds, configuration, software versions, hardware, runtime, and model-selection rule. Use training data for fitting and validation data for model/threshold selection; reserve the test split for one final evaluation after the best validation checkpoint is selected. Do not tune against test results.
+Record seeds, configuration, software versions, hardware, runtime, and model-selection rule. For future GeoConceptNet experiments, use the same approved split and train-only normalization, select checkpoints using validation only, and reserve the test split for one final evaluation after model selection. Do not tune against test results. No GeoConceptNet training or test evaluation has occurred.
 
 ### 4. Discover and validate concepts
 

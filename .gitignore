@@ -40,3 +40,6 @@ checkpoints/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# GeoConceptNet training runs (local artifacts)
+reports/geoconceptnet/run_seed_*/

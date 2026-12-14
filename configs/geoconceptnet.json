@@ -1,0 +1,25 @@
+{
+  "model_name": "GeoConceptNet",
+  "architecture": {
+    "input_channels": 13,
+    "num_classes": 10,
+    "embedding_dim": 64,
+    "attention_heads": 4,
+    "transformer_depth": 2,
+    "dropout": 0.1,
+    "spectral_channels": 16,
+    "spatial_widths": [16, 32, 64, 96]
+  },
+  "smoke_benchmark": {
+    "seed": 20261214,
+    "device": "cpu",
+    "cpu_threads": 4,
+    "batch_size": 2,
+    "warmup_iterations": 1,
+    "measured_iterations": 3,
+    "input_shape_per_sample": [13, 64, 64],
+    "input_source": "synthetic random tensors; no dataset reads",
+    "optimizer_steps": 0
+  },
+  "training_status": "not_started"
+}

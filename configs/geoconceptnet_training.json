@@ -1,0 +1,25 @@
+﻿{
+  "experiment_name": "eurosat_ms_geoconceptnet",
+  "seed": 20261214,
+  "device": "cpu",
+  "deterministic_algorithms": true,
+  "cpu_threads": 4,
+  "model_config_path": "configs/geoconceptnet.json",
+  "training": {
+    "batch_size": 8,
+    "max_epochs": 10,
+    "early_stopping_patience": 3,
+    "early_stopping_min_delta": 0.001,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "class_weighting": null,
+    "training_shuffle": "deterministic per-epoch permutation using seed + epoch",
+    "selection_metric": "validation macro-F1",
+    "selection_tie_breaker": "lower validation loss within min_delta",
+    "validation_usage": "checkpoint selection and early stopping only",
+    "test_usage": "one evaluation after best-validation checkpoint selection",
+    "num_workers": 0
+  }
+}

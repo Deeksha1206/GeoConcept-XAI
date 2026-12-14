@@ -4,7 +4,7 @@
 
 GeoConcept-XAI is a B.Tech major project investigating how multispectral remote-sensing image classifiers can be explained in terms of human-interpretable concepts, how their predictions might change under plausible input changes, and how explanation and prediction reliability vary across geographic regions.
 
-> **Project status:** Phases 0–3 are complete: project foundation, EuroSAT-MS dataset audit and spatially separated sample-level split, reproducible preprocessing, and a conventional CNN baseline. Concept discovery, GeoConceptNet, explanations, counterfactuals, and evidence-graph work remain proposed. See the [methodology](docs/RESEARCH_METHODOLOGY.md) for scope and limitations.
+> **Project status:** Phases 0–4 architecture work is complete: project foundation, EuroSAT-MS audit and spatially separated sample-level split, reproducible preprocessing, a conventional CNN baseline, and an untrained GeoConceptNet architecture. Concept discovery, validated explanations, counterfactuals, and evidence-graph work remain future work. See the [methodology](docs/RESEARCH_METHODOLOGY.md) for scope and limitations.
 
 ## Objectives
 
@@ -20,7 +20,7 @@ GeoConcept-XAI is a B.Tech major project investigating how multispectral remote-
 
 1. **Dataset audit and preparation — implemented for the current dataset.** The selected source is EuroSAT Multispectral v2. Its TIFFs have 13 bands and 64x64 pixels. The channel sequence follows the documented Sentinel-2 MSI order (B01, B02, B03, B04, B05, B06, B07, B08, B8A, B09, B10, B11, B12); individual band names are not embedded in the TIFFs. The approved split is `spatially_separated_sample_level`, not a source-scene-independent or contiguous unseen-region holdout.
 2. **Conventional classification baseline — implemented and evaluated.** A compact CPU CNN uses all 13 channels as input. It is a reference model, not the proposed GeoConceptNet or spectral-spatial fusion model.
-3. **GeoConceptNet and spectral-spatial modeling — proposed.** The model and its planned comparisons remain future work.
+3. **GeoConceptNet architecture — implemented, not trained.** The separate model contains a 1D spectral branch with band attention, a lightweight ResNet-18-inspired spatial branch with spatial attention, gated cross-attention, and a Transformer over aligned spatial tokens. Its architecture smoke benchmark does not establish model performance or training throughput.
 4. **Concept discovery, explanation evaluation, and counterfactual analysis — proposed.** Candidate concepts must be tested for coherence and stability; explanations for faithfulness; and counterfactuals for validity and plausibility.
 5. **Evidence graph — proposed.** The intended graph will link samples, model versions, predictions, concepts, explanations, counterfactuals, and evaluation evidence.
 6. **Geographic reliability — partially supported by the split design, not yet established as a generalization result.** Performance may be reported for this sample-level spatial separation, but source-scene independence and broad unseen-region generalization are not established.
@@ -67,4 +67,4 @@ The dataset is EuroSAT Multispectral v2 from [Zenodo record 7711810](https://zen
 
 ## Plans and open decisions
 
-See [Project overview](docs/PROJECT_OVERVIEW.md), [System architecture](docs/SYSTEM_ARCHITECTURE.md), [Research methodology](docs/RESEARCH_METHODOLOGY.md), [Dataset audit plan](docs/DATASET_AUDIT_PLAN.md), [Experiment plan](docs/EXPERIMENT_PLAN.md), and [Team roles](docs/TEAM_ROLES.md). The conventional CNN is not the final proposed GeoConceptNet. Concept discovery, explanation and counterfactual protocols, evidence-graph design, and broader geographic-reliability evaluation remain to be developed and validated.
+See [Project overview](docs/PROJECT_OVERVIEW.md), [System architecture](docs/SYSTEM_ARCHITECTURE.md), [Research methodology](docs/RESEARCH_METHODOLOGY.md), [Dataset audit plan](docs/DATASET_AUDIT_PLAN.md), [Experiment plan](docs/EXPERIMENT_PLAN.md), and [Team roles](docs/TEAM_ROLES.md). The conventional CNN is not GeoConceptNet. The GeoConceptNet architecture remains untrained. Concept discovery, explanation and counterfactual protocols, evidence-graph design, and broader geographic-reliability evaluation remain to be developed and validated.

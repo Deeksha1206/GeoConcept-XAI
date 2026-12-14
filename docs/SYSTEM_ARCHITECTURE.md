@@ -2,11 +2,11 @@
 
 ## Status and design principles
 
-The GeoConceptNet and explainability architecture below is a proposed design, not an implemented system. The repository does implement the EuroSAT-MS data pipeline and a conventional CNN reference baseline. Preserve provenance between input data, preprocessing, model versions, predictions, and future explanation artifacts.
+The EuroConceptNet classifier architecture is implemented but has not been trained. The repository also contains the completed EuroSAT-MS data pipeline and conventional CNN baseline. Concept discovery, validated explanations, counterfactual intelligence, and the evidence graph remain future work. Preserve provenance between input data, preprocessing, model versions, predictions, and future explanation artifacts.
 
 ## Current implementation
 
-The current pipeline reads the approved split manifest, validates source inventory and hashes, and streams 13x64x64 channel-first samples. It applies per-band z-score parameters fit on training pixels only. The reference classifier is a small three-stage Conv-BatchNorm-ReLU-MaxPool CNN followed by global average pooling, dropout, and a 10-class linear head. Training uses the training split, selects a checkpoint using validation macro-F1, and evaluates the test split after selection. See the [methodology](RESEARCH_METHODOLOGY.md) and saved run artifacts.
+The current pipeline reads the approved split manifest, validates source inventory and hashes, and streams 13x64x64 channel-first samples. It applies per-band z-score parameters fit on training pixels only. The reference classifier is a small three-stage Conv-BatchNorm-ReLU-MaxPool CNN followed by global average pooling, dropout, and a 10-class linear head. The separate GeoConceptNet module implements spectral and spatial branches, gated cross-attention, and a Transformer encoder; it has only been shape-, gradient-, and checkpoint-tested, not trained. See the [methodology](RESEARCH_METHODOLOGY.md) and architecture benchmark report.
 
 ## Data flow
 
@@ -22,15 +22,18 @@ Manifest validation -> train-only normalization -> streamed batches
         v
 13-channel 64x64 patch
         |
-        v
-Conventional CNN reference baseline
-        |                                      |
-        +---------------- prediction ----------+
-                                               |
-                 +---------------------+---------------------+
-                         v                     v                     v
-         Future concept         Future explanation   Future counterfactual
-         analysis               checks               study
+        +-------------------------------+
+        |                               |
+        v                               v
+Conventional CNN reference       GeoConceptNet architecture
+trained/evaluated               implemented, not trained
+                                        |
+                                        +-------------------+
+                                                            |
+                         +---------------------+------------+----------+
+                         v                     v                       v
+                Future concept       Future explanation       Future counterfactual
+                analysis             checks                   study
                          +---------------------+---------------------+
                                                v
                                   Provenance / evidence graph
@@ -54,17 +57,40 @@ The audit confirmed 13 channels and 64x64 dimensions. The dataset source documen
 
 If future data or task changes do not support this design, revise the channel count or scope and record why. Do not silently duplicate bands or treat derived indices as measured spectral bands.
 
-## Proposed compact model
+## Implemented GeoConceptNet architecture
 
-An initial model family to evaluate is:
+The implementation is in `src/geoconcept_xai/models/geoconceptnet.py`; defaults are in `configs/geoconceptnet.json`. It is an architecture-only implementation. No dataset samples have been used for training or benchmark timing. The input contract is normalized `float32` with shape `(N, 13, 64, 64)`, preserving the channel sequence documented above.
 
-1. **Input and validity handling:** standardized patches plus masks or documented exclusion rules.
-2. **Spectral encoding:** a small per-pixel projection, such as a narrow pointwise convolution or compact multilayer perceptron across channels, to map channel vectors into a lower-dimensional feature space.
-3. **Spatial encoding:** a shallow convolutional feature extractor over the projected maps to learn local spatial context. A compact residual-style block is an option, not a commitment.
-4. **Fusion and prediction head:** pooled features and a small classification or task-specific head, to be set after task definition.
-5. **Optional comparison:** a lightweight spectral-spatial attention variant may be tested only if it can be trained and evaluated within the CPU budget and compared fairly with the simpler baseline.
+### Spectral branch
 
-This design separates spectral feature formation from spatial context while keeping the first experiments computationally modest. Exact widths, depths, patch size, activation, loss, optimizer, and output semantics are undecided. A simpler spectral-only or conventional baseline should be considered to establish whether added spatial complexity helps.
+Each pixel spectrum is rearranged from NCHW to `(N*64*64, 1, 13)`. Two stride-1 1D convolutions (`1 -> 16 -> 16`, kernel 3, padding 1) retain all 13 spectral positions. A learned 1x1 Conv1d score followed by softmax over the band axis produces per-pixel band weights `(N*4096, 1, 13)`. The weights multiply the encoded features; the band axis is kept through feature alignment rather than summed away. Features are pooled spatially to the shared 16x16 grid as `(N, 16, 13, 16, 16)`, flattened to 208 channels per grid location, and projected with a 1x1 Conv2d to 64 dimensions. Band attention is also returned on the 16x16 grid as `(N, 13, 16, 16)`.
+
+### Spatial branch and feature alignment
+
+The spatial branch receives all 13 input channels directly. A 3x3 stride-1 stem and four ResNet-18-inspired stages, each with two basic residual blocks, use widths `16, 32, 64, 96` and stage strides `1, 2, 2, 1`. The resulting map is `(N, 96, 16, 16)`. Spatial attention is computed from channel-average and channel-maximum maps using a 7x7 convolution and sigmoid, producing weights `(N, 1, 16, 16)`.
+
+A 1x1 projection maps spatial features to `(N, 64, 16, 16)`. The spectral representation is pooled to the same grid; each raster-order token therefore corresponds to the same 4x4 input-pixel region in both branches. Flattening yields aligned spectral and spatial token tensors `(N, 256, 64)`.
+
+### Gated cross-attention fusion
+
+With four heads, each head dimension is `64 / 4 = 16`. Spectral queries attend to spatial keys/values and spatial queries attend to spectral keys/values. Each attention output has shape `(N, 256, 64)`; when requested, the corresponding attention weights have shape `(N, 4, 256, 256)`.
+
+The feature-wise gate is:
+
+```text
+G = sigmoid(Wg([S; V]) + bg)        # (N, 256, 64)
+F = LayerNorm(S + V + G * C_s + (1 - G) * C_v)
+```
+
+Here `S` and `V` are aligned spectral and spatial tokens; `C_s` is the output for spectral queries over spatial keys/values, and `C_v` is the output for spatial queries over spectral keys/values. The gate selects a mixture per token and embedding channel while retaining both residual inputs.
+
+### Transformer and classification
+
+A learned position table `(1, 256, 64)` encodes the row-major 16x16 location of each fused token. A configurable two-layer default Transformer encoder uses four heads, feed-forward width 256, GELU, and dropout 0.1. It preserves `(N, 256, 64)` token positions. Mean pooling over tokens gives `(N, 64)`, followed by dropout and a 10-class linear head. The output contains logits `(N, 10)` and softmax probabilities `(N, 10)`.
+
+`return_features=True` exposes band-level spectral features, spectral/spatial tokens, band and spatial attention maps, the fusion gate, both cross-attention matrices, fused tokens, and Transformer output tokens. Diagnostic attention weights are not validated explanations, and probabilities are not calibrated.
+
+The current default has 666,525 trainable parameters. Its synthetic CPU forward/backward smoke benchmark uses batch size 2, four Torch threads, and no optimizer steps; hardware, timings, and peak working set are recorded in `reports/geoconceptnet/architecture_benchmark.json`. This smoke run does not establish training throughput or feasibility for full training.
 
 ## Explainability and evidence components
 
@@ -76,7 +102,7 @@ This design separates spectral feature formation from spatial context while keep
 
 ## CPU and memory considerations
 
-Start with small patches and shallow models, bound batch size, avoid loading the full raster collection into memory, and use deterministic, documented preprocessing. Cache only appropriately licensed derived data locally. Profile runtime and peak memory before scaling. No runtime target or model size is yet validated; set practical limits after a small pilot on the project machine.
+Use small batches for the full GeoConceptNet because the per-pixel spectral encoder and 256-token cross-attention increase activation memory. The synthetic benchmark is a smoke check, not an epoch-time estimate. Avoid loading the raster collection into memory, use the existing deterministic preprocessing, and profile a training-only pilot before any full run.
 
 ## Failure modes to design against
 
