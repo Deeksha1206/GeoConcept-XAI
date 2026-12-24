@@ -1,0 +1,17 @@
+{
+  "experiment_name": "geographic_concept_stability",
+  "device": "cpu",
+  "random_seeds": [20261214, 20261215, 20261216],
+  "spatial_group_resampling": {
+    "replicates": 5,
+    "group_fraction": 0.8,
+    "seed": 20261248
+  },
+  "thresholds": {
+    "minimum_concept_samples": 30,
+    "minimum_concept_fraction": 0.005,
+    "minimum_region_samples": 30,
+    "unstable_mean_jaccard": 0.5
+  },
+  "nmi_average_method": "arithmetic"
+}

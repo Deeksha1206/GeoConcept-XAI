@@ -1,0 +1,14 @@
+{
+  "experiment_name": "kmeans_concept_clustering",
+  "seed": 20261214,
+  "device": "cpu",
+  "stability_seeds": [20261214, 20261215, 20261216],
+  "n_init": 20,
+  "max_iter": 300,
+  "representation": "fused",
+  "cluster_counts": [4, 6, 8, 10, 12, 16],
+  "pca_components": [32, 48, 64],
+  "metric_sample_size": 5000,
+  "metric_sampling": "deterministic seed-based subsample without replacement",
+  "test_usage": "assignment only after training/validation model selection"
+}

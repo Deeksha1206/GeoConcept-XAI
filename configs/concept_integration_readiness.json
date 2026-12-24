@@ -1,0 +1,12 @@
+{
+  "experiment_name": "concept_discovery_checkpoint_integration",
+  "device": "cpu",
+  "checkpoint_required": true,
+  "require_training_metadata": true,
+  "model_config_path": "configs/geoconceptnet.json",
+  "band_order": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B10", "B11", "B12"],
+  "phase5_output": "reports/concept_discovery/geoconceptnet_features",
+  "phase6_output": "reports/concept_discovery/kmeans",
+  "phase7_output": "reports/concept_discovery/prototypes",
+  "real_experiments_allowed": false
+}

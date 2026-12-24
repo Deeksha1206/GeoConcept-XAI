@@ -1,0 +1,27 @@
+{
+  "experiment_name": "geoconceptnet_feature_extraction",
+  "seed": 20261214,
+  "device": "cpu",
+  "cpu_threads": 4,
+  "batch_size": 8,
+  "model_config_path": "configs/geoconceptnet.json",
+  "splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "representations": [
+    "fused",
+    "spectral_embeddings",
+    "aligned_spatial_tokens",
+    "spatial_features",
+    "spectral_features",
+    "transformer_features",
+    "band_attention",
+    "spatial_attention"
+  ],
+  "storage": {
+    "format": "float32 NPY memmaps",
+    "sample_metadata": "CSV"
+  }
+}
