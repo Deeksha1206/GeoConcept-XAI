@@ -1,0 +1,3 @@
+sample_type,image_path,true_class,predicted_class,true_class_index,predicted_class_index
+correct,data/raw/eurosat_ms/EuroSAT_MS/AnnualCrop/AnnualCrop_10.tif,AnnualCrop,AnnualCrop,0,0
+incorrect,data/raw/eurosat_ms/EuroSAT_MS/AnnualCrop/AnnualCrop_1106.tif,AnnualCrop,Pasture,0,5
