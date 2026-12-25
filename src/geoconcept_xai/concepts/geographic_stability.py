@@ -22,7 +22,10 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 from sklearn.preprocessing import StandardScaler
 
-from geoconcept_xai.concepts.clustering import validate_features
+from geoconcept_xai.concepts.clustering import (
+    hdbscan_downstream_assignment,
+    validate_features,
+)
 from geoconcept_xai.concepts.integration import (
     require_matching_artifact_origin,
     sha256_file,
@@ -658,13 +661,49 @@ def _validate_and_load_inputs(
     if not assignment_path.is_file():
         raise FileNotFoundError(f"Phase 6 training assignments not found: {assignment_path}")
     reference_labels = np.load(assignment_path, allow_pickle=False)
+    algorithm = clustering_report.get("algorithm", "kmeans")
+    hdbscan_noise_count = 0
+    hdbscan_noise_rate = 0.0
+    if algorithm not in {"kmeans", "gmm", "hdbscan"}:
+        raise RuntimeError("Unsupported clustering algorithm in Phase 6 metadata")
+    if algorithm == "hdbscan":
+        if clustering_report.get("noise_label") != -1:
+            raise RuntimeError("HDBSCAN Phase 6 metadata must declare noise_label=-1")
+        reference_labels, _hdbscan_mapping, non_noise_indices = (
+            hdbscan_downstream_assignment(reference_labels)
+        )
+        hdbscan_noise_count = int(np.count_nonzero(reference_labels == -1))
+        hdbscan_noise_rate = float(hdbscan_noise_count / reference_labels.size)
+        if non_noise_indices.size == 0:
+            raise RuntimeError(
+                "HDBSCAN training assignments contain only noise; "
+                "geographic stability requires at least one non-noise concept."
+            )
+    else:
+        if np.any(reference_labels < 0):
+            raise RuntimeError(
+                f"{algorithm} assignments contain invalid negative cluster IDs"
+            )
     if (
         reference_labels.ndim != 1
         or reference_labels.shape[0] != train_features.shape[0]
         or not np.issubdtype(reference_labels.dtype, np.integer)
-        or np.any(reference_labels < 0)
         or np.any(reference_labels >= cluster_count)
-        or set(np.unique(reference_labels).tolist()) != set(range(cluster_count))
+        or (
+            algorithm != "hdbscan"
+            and (
+                np.any(reference_labels < 0)
+                or set(np.unique(reference_labels).tolist())
+                != set(range(cluster_count))
+            )
+        )
+        or (
+            algorithm == "hdbscan"
+            and set(
+                np.unique(reference_labels).tolist()
+            ) - {-1}
+            != set(range(cluster_count))
+        )
     ):
         raise RuntimeError("Phase 6 training assignments are invalid or misaligned")
 
@@ -730,6 +769,10 @@ def _validate_and_load_inputs(
         "feature_report": feature_report,
         "synthetic_output": is_synthetic,
         "clustering_report": clustering_report,
+        "algorithm": algorithm,
+        "noise_label": -1 if algorithm == "hdbscan" else None,
+        "hdbscan_noise_count": hdbscan_noise_count,
+        "hdbscan_noise_rate": hdbscan_noise_rate,
         "selected": selected,
         "cluster_count": cluster_count,
         "pca_components": pca_components,
@@ -806,6 +849,35 @@ def run_geographic_stability(
     seeds = config["random_seeds"]
     resampling = config["spatial_group_resampling"]
     thresholds = config["thresholds"]
+    if data["algorithm"] == "hdbscan":
+        non_noise_indices = np.flatnonzero(reference >= 0)
+        if non_noise_indices.size == 0:
+            raise RuntimeError(
+                "HDBSCAN has no non-noise samples for geographic stability"
+            )
+        training_features = training_features[non_noise_indices]
+        reference = reference[non_noise_indices]
+        data["train_metadata"] = [
+            row
+            for index, row in enumerate(data["train_metadata"])
+            if index in set(non_noise_indices.tolist())
+        ]
+        data["component_ids"] = [
+            value
+            for index, value in enumerate(data["component_ids"])
+            if index in set(non_noise_indices.tolist())
+        ]
+        data["utm_zones"] = [
+            value
+            for index, value in enumerate(data["utm_zones"])
+            if index in set(non_noise_indices.tolist())
+        ]
+        data["unique_components"] = sorted(set(data["component_ids"]))
+        if len(data["unique_components"]) < 3:
+            raise ValueError(
+                "Spatial resampling requires at least three non-noise "
+                "HDBSCAN training components"
+            )
     n_samples = training_features.shape[0]
     all_indices = np.arange(n_samples, dtype=np.int64)
     started = time.perf_counter()
@@ -1107,6 +1179,10 @@ def run_geographic_stability(
             "sample_scope": {
                 "split": "train",
                 "sample_count": n_samples,
+                "algorithm": data["algorithm"],
+                "noise_label": data["noise_label"],
+                "hdbscan_noise_count": data["hdbscan_noise_count"],
+                "hdbscan_noise_rate": data["hdbscan_noise_rate"],
                 "common_sample_comparison": True,
                 "validation_features_loaded": False,
                 "test_features_loaded": False,

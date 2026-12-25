@@ -14,7 +14,10 @@ for import_root in (PROJECT_ROOT, PROJECT_ROOT / "src"):
 
 import torch
 
-from geoconcept_xai.concepts.feature_extraction import extract_representations
+from geoconcept_xai.concepts.feature_extraction import (
+    extract_representations,
+    index_manifest_rows,
+)
 from geoconcept_xai.models.geoconceptnet import (
     GeoConceptNet,
     GeoConceptNetConfig,
@@ -42,7 +45,14 @@ def main() -> int:
     normalization = __import__("json").loads(
         preprocess_eurosat.OUTPUT_PATH.read_text(encoding="utf-8-sig")
     )
-    train_rows = [row for row in rows if row["split_name"] == "train"]
+    index_start = time.perf_counter()
+    rows_by_split = index_manifest_rows(rows)
+    index_elapsed = time.perf_counter() - index_start
+    train_rows = rows_by_split["train"]
+    print(
+        "Manifest split indexing: "
+        f"27000 rows, measured={index_elapsed:.4f}s"
+    )
     real_images_np, _, real_paths = next(
         preprocess_eurosat.iter_normalized_batches(
             train_rows,

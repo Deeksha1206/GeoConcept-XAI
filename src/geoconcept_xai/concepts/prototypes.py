@@ -176,7 +176,144 @@ def rank_prototypes(
             item["relative_tiff_path"],
         )
     )
-    return ranked[:count]
+    ranked = ranked[:count]
+    for rank, item in enumerate(ranked, start=1):
+        item["representative_rank"] = rank
+        item["selection_score"] = float(
+            1.0 / (1.0 + item["distance_to_center"])
+        )
+    return ranked
+
+
+def concept_class_association(
+    cluster_labels: np.ndarray,
+    sample_metadata: list[dict[str, str]],
+    class_names: Iterable[str],
+    cluster_id: int,
+) -> dict[str, Any]:
+    """Compute descriptive class counts for one discovered concept."""
+    labels = np.asarray(cluster_labels)
+    names = list(class_names)
+    if labels.ndim != 1:
+        raise ValueError("Cluster labels must be one-dimensional")
+    if labels.shape[0] != len(sample_metadata):
+        raise ValueError("Cluster labels and sample metadata lengths differ")
+    if cluster_id < 0:
+        raise ValueError("cluster_id must be nonnegative")
+    if not names:
+        raise ValueError("class_names must not be empty")
+
+    members = np.flatnonzero(labels == cluster_id)
+    if members.size == 0:
+        raise ValueError(f"Cluster {cluster_id} has no training samples")
+    counts = {name: 0 for name in names}
+    for index in members:
+        class_label = sample_metadata[int(index)].get("class_label")
+        if class_label not in counts:
+            raise ValueError(
+                f"Unknown or missing class label in concept {cluster_id}: "
+                f"{class_label}"
+            )
+        counts[class_label] += 1
+    total = int(members.size)
+    proportions = {
+        name: float(counts[name] / total)
+        for name in names
+    }
+    dominant = max(names, key=lambda name: (counts[name], name))
+    purity = float(counts[dominant] / total)
+    return {
+        "cluster_id": cluster_id,
+        "sample_count": total,
+        "class_counts": counts,
+        "class_proportions": proportions,
+        "dominant_class": dominant,
+        "dominant_class_count": int(counts[dominant]),
+        "class_purity": purity,
+        "interpretation": (
+            "Descriptive class association only; not evidence that the "
+            "unsupervised concept has semantic or causal meaning."
+        ),
+    }
+
+
+def prototype_consistency(
+    projected_features: np.ndarray,
+    cluster_labels: np.ndarray,
+    cluster_centers: np.ndarray,
+    representative_rows: list[dict[str, Any]],
+    cluster_id: int,
+) -> dict[str, Any]:
+    """Quantify within-concept dispersion and representative consistency."""
+    projected = np.asarray(projected_features, dtype=np.float32)
+    labels = np.asarray(cluster_labels)
+    centers = np.asarray(cluster_centers, dtype=np.float32)
+    if projected.ndim != 2 or labels.ndim != 1:
+        raise ValueError("Projected features and labels have incompatible dimensions")
+    if projected.shape[0] != labels.shape[0]:
+        raise ValueError("Projected features and cluster labels differ in length")
+    if cluster_id < 0:
+        raise ValueError("Cluster_id must be nonnegative")
+    if centers.ndim != 2:
+        raise ValueError("Cluster center or cluster_id is invalid")
+
+    member_indices = np.flatnonzero(labels == cluster_id)
+    if member_indices.size == 0:
+        raise ValueError(f"Cluster {cluster_id} has no training samples")
+    if cluster_id >= centers.shape[0]:
+        raise ValueError("Cluster center or cluster_id is invalid")
+    member_vectors = projected[member_indices]
+    center = centers[cluster_id]
+    center_distances = np.linalg.norm(member_vectors - center, axis=1)
+    mean_vector = member_vectors.mean(axis=0)
+    dispersion = np.linalg.norm(member_vectors - mean_vector, axis=1)
+    representative_indices = [
+        int(row["feature_row_index"])
+        for row in representative_rows
+    ]
+    representative_pairs = [
+        float(np.linalg.norm(projected[left] - projected[right]))
+        for left_index, left in enumerate(representative_indices)
+        for right in representative_indices[left_index + 1:]
+    ]
+    coverage = float(member_indices.size / labels.size)
+    return {
+        "cluster_id": cluster_id,
+        "member_count": int(member_indices.size),
+        "cluster_sample_coverage": coverage,
+        "feature_mean_distance_to_center": float(center_distances.mean()),
+        "feature_median_distance_to_center": float(np.median(center_distances)),
+        "feature_std_distance_to_center": float(center_distances.std()),
+        "feature_mean_member_dispersion": float(dispersion.mean()),
+        "representative_pairwise_distance_mean": (
+            float(np.mean(representative_pairs))
+            if representative_pairs
+            else None
+        ),
+        "representative_pairwise_distance_std": (
+            float(np.std(representative_pairs))
+            if representative_pairs
+            else None
+        ),
+        "representative_count": len(representative_indices),
+        "interpretation": (
+            "Lower within-concept distances indicate tighter dispersion in the "
+            "fixed fitted representation; this does not establish semantic "
+            "validity or causal model dependence."
+        ),
+    }
+
+
+def retrieve_representative_patch(
+    relative_path: str,
+    expected_sha256: str,
+) -> tuple[np.ndarray | None, str | None]:
+    """Retrieve one verified patch and return an explicit missing/error report."""
+    try:
+        pixels = read_source_pixel_spectra(relative_path, expected_sha256)
+        return pixels, None
+    except (FileNotFoundError, RuntimeError, ValueError) as error:
+        return None, str(error)
 
 
 def read_source_pixel_spectra(
@@ -219,6 +356,13 @@ def spectral_summary(pixels: Iterable[np.ndarray], normalization: dict[str, Any]
         "original_pixel_std": [float(value) for value in stds],
         "original_pixel_min": [float(value) for value in minima],
         "original_pixel_max": [float(value) for value in maxima],
+        "original_pixel_per_band_std": [float(value) for value in stds],
+        "variability_basis": (
+            "Population standard deviation over prototype samples, spatial pixels, "
+            "and sample pixels are pooled by band"
+        ),
+        "prototype_sample_count": int(stack.shape[0]),
+        "pixel_count_per_band": int(stack.shape[0] * stack.shape[2] * stack.shape[3]),
         "normalized_mean_for_first_prototype": [
             float(value) for value in normalized_pixel_mean
         ],
@@ -332,6 +476,13 @@ def write_spectral_profile(
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     values = np.asarray(summary["original_pixel_mean"], dtype=np.float64)
+    stds = np.asarray(
+        summary.get(
+            "original_pixel_per_band_std",
+            [0.0] * len(values),
+        ),
+        dtype=np.float64,
+    )
     left = 55
     right = 35
     top = 30
@@ -340,8 +491,8 @@ def write_spectral_profile(
     height = 420
     plot_width = width - left - right
     plot_height = height - top - bottom
-    minimum = float(values.min())
-    maximum = float(values.max())
+    minimum = float((values - stds).min())
+    maximum = float((values + stds).max())
     if maximum <= minimum:
         maximum = minimum + 1.0
 
@@ -365,12 +516,141 @@ def write_spectral_profile(
         f'<polyline points="{" ".join(points)}" fill="none" '
         f'stroke="#1f77b4" stroke-width="3"/>'
     )
+    for index, (value, std) in enumerate(zip(values, stds)):
+        x = left + plot_width * index / (len(values) - 1)
+        y_mean = top + plot_height * (
+            1.0 - (value - minimum) / (maximum - minimum)
+        )
+        y_low = top + plot_height * (
+            1.0 - (value - std - minimum) / (maximum - minimum)
+        )
+        y_high = top + plot_height * (
+            1.0 - (value + std - minimum) / (maximum - minimum)
+        )
+        parts.append(
+            f'<line x1="{x:.1f}" y1="{y_low:.1f}" '
+            f'x2="{x:.1f}" y2="{y_high:.1f}" '
+            f'stroke="#ff7f0e" stroke-width="2" opacity="0.8"/>'
+        )
+        parts.append(
+            f'<circle cx="{x:.1f}" cy="{y_mean:.1f}" r="3" '
+            f'fill="#1f77b4"/>'
+        )
     for index, point in enumerate(points):
         x, y = (float(value) for value in point.split(","))
         parts.append(
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#1f77b4"/>'
         )
     path = output_dir / f"cluster_{cluster_id}_spectral_profile.svg"
+    write_svg(path, "\n".join(parts), width, height)
+    return path
+
+
+def write_class_association_heatmap(
+    output_dir: Path,
+    associations: list[dict[str, Any]],
+) -> Path:
+    """Write a no-dependency SVG concept-by-class proportion heatmap."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if not associations:
+        raise ValueError("At least one concept association is required")
+    class_names = list(associations[0]["class_proportions"].keys())
+    if not class_names:
+        raise ValueError("Concept associations contain no class names")
+    cell_width = 72
+    cell_height = 34
+    left = 110
+    top = 55
+    width = left + cell_width * len(class_names) + 20
+    height = top + cell_height * len(associations) + 40
+    parts = [
+        '<rect width="100%" height="100%" fill="white"/>',
+        '<text x="110" y="25" font-family="sans-serif" font-size="16">'
+        "Concept-to-class proportions (descriptive only)</text>",
+    ]
+    for column, name in enumerate(class_names):
+        x = left + column * cell_width
+        parts.append(
+            f'<text x="{x + cell_width / 2:.1f}" y="45" '
+            f'text-anchor="middle" font-family="sans-serif" '
+            f'font-size="8">{html.escape(name)}</text>'
+        )
+    for row, association in enumerate(associations):
+        y = top + row * cell_height
+        cluster_id = association["cluster_id"]
+        parts.append(
+            f'<text x="8" y="{y + 22}" font-family="sans-serif" '
+            f'font-size="10">concept {cluster_id}</text>'
+        )
+        for column, name in enumerate(class_names):
+            proportion = float(
+                association["class_proportions"][name]
+            )
+            intensity = int(255 * (1.0 - proportion))
+            parts.append(
+                f'<rect x="{left + column * cell_width}" y="{y}" '
+                f'width="{cell_width}" height="{cell_height}" '
+                f'fill="rgb({intensity},{intensity},{int(120 + 135 * proportion)})" '
+                f'stroke="white"/>'
+            )
+            parts.append(
+                f'<text x="{left + column * cell_width + cell_width / 2:.1f}" '
+                f'y="{y + 22}" text-anchor="middle" '
+                f'font-family="sans-serif" font-size="9">'
+                f"{proportion:.2f}</text>"
+            )
+    path = output_dir / "concept_class_association_heatmap.svg"
+    write_svg(path, "\n".join(parts), width, height)
+    return path
+
+
+def write_consistency_chart(
+    output_dir: Path,
+    consistency: list[dict[str, Any]],
+) -> Path:
+    """Write a no-dependency SVG prototype consistency comparison."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    width = 760
+    height = 420
+    left = 70
+    bottom = 55
+    top = 30
+    plot_height = height - top - bottom
+    plot_width = width - left - 40
+    values = [
+        float(item["feature_mean_distance_to_center"])
+        for item in consistency
+    ]
+    maximum = max(values) if values else 1.0
+    if maximum <= 0:
+        maximum = 1.0
+    bar_width = plot_width / max(1, len(consistency))
+    parts = [
+        '<rect width="100%" height="100%" fill="white"/>',
+        '<text x="70" y="20" font-family="sans-serif" font-size="16">'
+        "Prototype consistency: mean feature distance to cluster center</text>",
+    ]
+    for index, item in enumerate(consistency):
+        value = values[index]
+        bar_height = plot_height * value / maximum
+        x = left + index * bar_width
+        y = height - bottom - bar_height
+        parts.append(
+            f'<rect x="{x + 8:.1f}" y="{y:.1f}" '
+            f'width="{bar_width - 16:.1f}" height="{bar_height:.1f}" '
+            f'fill="#59a14f"/>'
+        )
+        parts.append(
+            f'<text x="{x + bar_width / 2:.1f}" y="{height - 28}" '
+            f'text-anchor="middle" font-family="sans-serif" '
+            f'font-size="10">concept {item["cluster_id"]}</text>'
+        )
+        parts.append(
+            f'<text x="{x + bar_width / 2:.1f}" y="{y - 5:.1f}" '
+            f'text-anchor="middle" font-family="sans-serif" '
+            f'font-size="9">{value:.3f}</text>'
+        )
+    path = output_dir / "prototype_consistency.svg"
     write_svg(path, "\n".join(parts), width, height)
     return path
 
@@ -492,6 +772,8 @@ def run_prototype_selection(
     cluster_labels = np.load(assignment_path)
     if cluster_labels.ndim != 1:
         raise ValueError("Training cluster assignments must be one-dimensional")
+    if not np.issubdtype(cluster_labels.dtype, np.integer):
+        raise ValueError("Training cluster assignments must contain integers")
 
     with train_metadata_path.open("r", newline="", encoding="utf-8") as stream:
         train_metadata = list(csv.DictReader(stream))
@@ -513,6 +795,15 @@ def run_prototype_selection(
             raise ValueError(f"Training assignment disagreement at row {index}")
 
     clustering_metadata = json.loads(metadata_path.read_text(encoding="utf-8-sig"))
+    algorithm = clustering_metadata.get("algorithm", "kmeans")
+    noise_label = clustering_metadata.get("noise_label")
+    if algorithm not in {"kmeans", "gmm", "hdbscan"}:
+        raise RuntimeError("Unsupported clustering algorithm in Phase 6 metadata")
+    if noise_label is not None and algorithm != "hdbscan":
+        raise RuntimeError("Only HDBSCAN may declare a noise label")
+    if algorithm == "hdbscan":
+        if noise_label != -1:
+            raise RuntimeError("HDBSCAN noise_label must be -1")
     is_synthetic = require_matching_artifact_origin(
         feature_report,
         clustering_metadata,
@@ -567,8 +858,18 @@ def run_prototype_selection(
         cluster_sizes = {
             int(cluster_id): int(np.count_nonzero(cluster_labels == cluster_id))
             for cluster_id in np.unique(cluster_labels)
+            if int(cluster_id) >= 0
         }
+        noise_count = int(np.count_nonzero(cluster_labels < 0))
+        noise_rate = float(noise_count / cluster_labels.size)
+        if not cluster_sizes:
+            raise RuntimeError(
+                "HDBSCAN has no non-noise training concepts; prototype generation "
+                "cannot proceed."
+            )
         concept_records: list[dict[str, Any]] = []
+        class_associations: list[dict[str, Any]] = []
+        consistency_records: list[dict[str, Any]] = []
         for cluster_id in sorted(cluster_sizes):
             prototypes = rank_prototypes(
                 projected,
@@ -579,17 +880,31 @@ def run_prototype_selection(
                 prototype_count,
             )
             prototype_pixels = []
+            missing_representatives: list[dict[str, str]] = []
             for rank, prototype in enumerate(prototypes):
                 relative = prototype["relative_tiff_path"]
-                pixels = read_source_pixel_spectra(
+                pixels, retrieval_error = retrieve_representative_patch(
                     relative,
                     prototype["source_sha256"],
                 )
+                if pixels is None:
+                    missing_representatives.append(
+                        {
+                            "relative_tiff_path": relative,
+                            "feature_row_index": str(
+                                prototype["feature_row_index"]
+                            ),
+                            "reason": retrieval_error or "Satellite patch unavailable",
+                        }
+                    )
+                    prototype["image_status"] = "missing_or_invalid"
+                    continue
                 prototype_pixels.append(pixels)
                 rgb = percentiles_to_rgb(pixels)
                 prototype["_rgb"] = rgb
                 prototype["_spatial_map"] = data_spatial_variance_map(pixels)
                 prototype["rgb_ppm"] = f"cluster_{cluster_id}_prototype_{rank + 1}.ppm"
+                prototype["image_status"] = "available"
                 write_ppm(
                     temporary / prototype["rgb_ppm"],
                     rgb,
@@ -609,8 +924,17 @@ def run_prototype_selection(
                         if field in geometry_row:
                             prototype[field] = geometry_row[field]
 
-            summary = spectral_summary(prototype_pixels, normalization)
-            for rank, prototype in enumerate(prototypes):
+            available_prototypes = [
+                prototype
+                for prototype in prototypes
+                if "_rgb" in prototype
+            ]
+            summary = (
+                spectral_summary(prototype_pixels, normalization)
+                if prototype_pixels
+                else None
+            )
+            for rank, prototype in enumerate(available_prototypes):
                 write_spatial_variance_map(
                     temporary,
                     cluster_id,
@@ -618,30 +942,65 @@ def run_prototype_selection(
                     prototype["_spatial_map"],
                 )
 
-            grid_path = write_prototype_grid(
-                temporary,
-                prototypes,
-                cluster_id=cluster_id,
-            )
-            profile_path = write_spectral_profile(
-                temporary,
-                cluster_id,
-                summary,
-            )
+            visualizations: dict[str, str] = {}
+            if available_prototypes:
+                grid_path = write_prototype_grid(
+                    temporary,
+                    available_prototypes,
+                    cluster_id=cluster_id,
+                )
+                visualizations["prototype_grid"] = grid_path.name
+            if summary is not None:
+                profile_path = write_spectral_profile(
+                    temporary,
+                    cluster_id,
+                    summary,
+                )
+                visualizations["spectral_profile"] = profile_path.name
             for prototype in prototypes:
-                prototype.pop("_rgb")
-                prototype.pop("_spatial_map")
+                prototype.pop("_rgb", None)
+                prototype.pop("_spatial_map", None)
+            class_association = concept_class_association(
+                cluster_labels,
+                train_metadata,
+                (
+                    preprocess_eurosat.EXPECTED_CLASSES
+                    if all(
+                        row["class_label"] in preprocess_eurosat.EXPECTED_CLASSES
+                        for row in train_metadata
+                    )
+                    else sorted(
+                        set(row["class_label"] for row in train_metadata)
+                    )
+                ),
+                cluster_id,
+            )
+            consistency = prototype_consistency(
+                projected,
+                cluster_labels,
+                cluster_centers,
+                available_prototypes,
+                cluster_id,
+            )
+            class_associations.append(class_association)
+            consistency_records.append(consistency)
             concept_records.append(
                 {
                     "cluster_id": cluster_id,
                     "cluster_size": cluster_sizes[cluster_id],
                     "prototype_count": len(prototypes),
+                    "available_satellite_patch_count": len(
+                        available_prototypes
+                    ),
+                    "missing_satellite_patch_count": len(
+                        missing_representatives
+                    ),
+                    "missing_satellite_patches": missing_representatives,
                     "prototypes": prototypes,
                     "spectral_summary": summary,
-                    "visualizations": {
-                        "prototype_grid": grid_path.name,
-                        "spectral_profile": profile_path.name,
-                    },
+                    "class_association": class_association,
+                    "prototype_consistency": consistency,
+                    "visualizations": visualizations,
                     "semantic_label": None,
                     "interpretation_status": "unassigned; descriptive statistics only",
                 }
@@ -665,12 +1024,25 @@ def run_prototype_selection(
             temporary,
             cluster_sizes,
         )
+        class_heatmap = write_class_association_heatmap(
+            temporary,
+            class_associations,
+        )
+        consistency_plot = write_consistency_chart(
+            temporary,
+            consistency_records,
+        )
 
         prototype_report = {
             "experiment_name": "concept_prototype_selection",
             "representation": representation,
             "prototype_count": prototype_count,
+            "seed": clustering_metadata.get("seed"),
             "train_only": True,
+            "algorithm": algorithm,
+            "noise_label": noise_label,
+            "noise_count": noise_count,
+            "noise_rate": noise_rate,
             "synthetic_output": is_synthetic,
             "semantic_labels": "none; human interpretation required",
             "band_order": list(BAND_ORDER),
@@ -702,6 +1074,13 @@ def run_prototype_selection(
             "elapsed_seconds": time.perf_counter() - started,
             "clusters": concept_records,
             "cluster_sizes_visualization": cluster_sizes_plot.name,
+            "visualization_outputs": {
+                "cluster_sizes": cluster_sizes_plot.name,
+                "concept_class_association": class_heatmap.name,
+                "prototype_consistency": consistency_plot.name,
+            },
+            "class_associations": class_associations,
+            "prototype_consistency": consistency_records,
         }
         if is_synthetic:
             prototype_report["synthetic_reason"] = feature_report[

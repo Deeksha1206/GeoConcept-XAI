@@ -23,6 +23,55 @@ PCA parameters stored in `fitted_clustering.npz`. The ranking is:
 
 Validation and test samples are never considered by prototype ranking.
 
+## Algorithm compatibility
+
+Prototype selection accepts backward-compatible K-Means artifacts and the
+algorithm-aware GMM/HDBSCAN artifact contract. GMM component means and HDBSCAN
+non-noise centroid centers are transformed through the same training-fitted
+scaler/PCA state. HDBSCAN label `-1` is treated as noise and is excluded from
+concept prototypes, class associations, spectral summaries and consistency
+metrics. All-noise HDBSCAN artifacts stop safely with an explicit error.
+
+## Interpretation enhancements
+
+Each concept record includes:
+
+- representative rank and `1 / (1 + distance_to_center)` selection score;
+- original TIFF row identifiers and source SHA-256;
+- RGB pseudoimage metadata;
+- raw mean, standard deviation, minimum and maximum per approved band;
+- training-fitted normalized mean for the first prototype;
+- class counts, proportions, dominant class and class purity;
+- feature dispersion and representative pairwise distance metrics;
+- prototype cluster coverage;
+- missing or invalid satellite patch records.
+
+Class associations are descriptive and do not make an unsupervised concept
+semantically meaningful. A dominant class is not evidence of causality or
+semantic validity.
+
+The prototype consistency formulae are:
+
+- center dispersion mean: mean Euclidean distance from cluster members to the
+  fitted algorithm reference center;
+- representative pairwise distance mean: mean Euclidean distance between
+  selected representative vectors in the fitted PCA representation;
+- cluster sample coverage: concept training sample count divided by all
+  training sample count;
+- spectral variability: population standard deviation over prototype samples
+  and spatial pixels, reported separately for each band.
+
+## Visualization outputs
+
+SVG outputs require no additional plotting dependency:
+
+- representative RGB patch grid;
+- spectral mean with per-band variability lines;
+- concept-to-class proportion heatmap;
+- cluster size chart;
+- prototype consistency chart;
+- data-derived spatial variance map.
+
 ## Spectral summaries
 
 The Sentinel-2 band order is fixed as:

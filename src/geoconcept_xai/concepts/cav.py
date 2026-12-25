@@ -45,6 +45,60 @@ class InsufficientSamplesError(ValueError):
     """Raised when geographic holdout cannot retain both binary classes."""
 
 
+def exclude_hdbscan_noise(
+    labels: np.ndarray,
+    activations: np.ndarray,
+    groups: Sequence[str],
+    train_metadata: Sequence[Mapping[str, str]],
+) -> tuple[np.ndarray, np.ndarray, list[str], list[dict[str, str]], int]:
+    """Exclude HDBSCAN -1 noise and retain contiguous non-noise concept IDs."""
+    labels = np.asarray(labels)
+    activations = np.asarray(activations)
+    if labels.ndim != 1:
+        raise ValueError("HDBSCAN labels must be one-dimensional")
+    if activations.ndim != 2 or activations.shape[0] != labels.shape[0]:
+        raise ValueError("CAV activations and HDBSCAN labels are misaligned")
+    if len(groups) != labels.shape[0] or len(train_metadata) != labels.shape[0]:
+        raise ValueError("CAV geographic/sample metadata is misaligned")
+    if not np.issubdtype(labels.dtype, np.integer):
+        raise ValueError("HDBSCAN labels must be integers")
+    original_ids = sorted(
+        int(value)
+        for value in np.unique(labels).tolist()
+        if value >= 0
+    )
+    if not original_ids:
+        raise RuntimeError("HDBSCAN has no non-noise concepts for CAV training")
+    mapping = {
+        original_id: contiguous_id
+        for contiguous_id, original_id in enumerate(original_ids)
+    }
+    noise_mask = labels == -1
+    non_noise_mask = labels >= 0
+    remapped = np.asarray(
+        [mapping[int(value)] for value in labels[non_noise_mask]],
+        dtype=np.int64,
+    )
+    filtered_activations = activations[non_noise_mask]
+    filtered_groups = [
+        str(group)
+        for index, group in enumerate(groups)
+        if non_noise_mask[index]
+    ]
+    filtered_metadata = [
+        dict(row)
+        for index, row in enumerate(train_metadata)
+        if non_noise_mask[index]
+    ]
+    return (
+        remapped,
+        filtered_activations,
+        filtered_groups,
+        filtered_metadata,
+        int(np.count_nonzero(noise_mask)),
+    )
+
+
 def _validate_config(config: Mapping[str, Any]) -> dict[str, Any]:
     name = config.get("experiment_name")
     if not isinstance(name, str) or not name.strip():
@@ -642,6 +696,25 @@ def run_cav_analysis(
         )
 
     labels = data["reference_labels"]
+    hdbscan_noise_count = 0
+    hdbscan_noise_rate = 0.0
+    if data["algorithm"] == "hdbscan":
+        labels, activations, groups, train_metadata, hdbscan_noise_count = (
+            exclude_hdbscan_noise(
+                labels,
+                activations,
+                groups,
+                train_metadata,
+            )
+        )
+        hdbscan_noise_rate = (
+            float(hdbscan_noise_count / data["reference_labels"].size)
+        )
+        original_cluster_count = data["cluster_count"]
+        if np.unique(labels).size != original_cluster_count:
+            raise RuntimeError(
+                "HDBSCAN non-noise concepts are missing after noise exclusion"
+            )
     cluster_ids = config["cluster_ids"]
     if cluster_ids is None:
         cluster_ids = list(range(data["cluster_count"]))
@@ -965,6 +1038,9 @@ def run_cav_analysis(
             "classifier_evaluation_partition": (
                 "Disjoint verified training component_id groups only"
             ),
+            "algorithm": data["algorithm"],
+            "hdbscan_noise_count": hdbscan_noise_count,
+            "hdbscan_noise_rate": hdbscan_noise_rate,
             "validation_or_test_used": False,
             "positive_class_definition": (
                 "Training samples assigned to the requested Phase 6 cluster ID"

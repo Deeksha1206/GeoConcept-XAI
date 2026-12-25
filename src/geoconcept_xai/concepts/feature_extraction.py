@@ -18,7 +18,10 @@ import torch
 from geoconcept_xai.models.geoconceptnet import (
     GeoConceptNet,
 )
-from geoconcept_xai.concepts.integration import load_validated_checkpoint
+from geoconcept_xai.concepts.integration import (
+    ensure_output_parent,
+    load_validated_checkpoint,
+)
 from scripts import preprocess_eurosat
 
 
@@ -137,6 +140,49 @@ def iter_split_rows(
             yield row
 
 
+def index_manifest_rows(
+    rows: list[dict[str, str]],
+) -> dict[str, list[dict[str, str]]]:
+    """Build one split index and reject duplicate or ambiguous manifest entries."""
+    if not rows:
+        raise ValueError("Manifest rows must not be empty")
+    indexed: dict[str, list[dict[str, str]]] = {
+        "train": [],
+        "validation": [],
+        "test": [],
+    }
+    seen_paths: set[str] = set()
+    seen_components: dict[str, str] = {}
+    for row_index, row in enumerate(rows):
+        split_name = row.get("split_name")
+        relative_path = row.get("relative_tiff_path")
+        component_id = row.get("component_id")
+        if split_name not in indexed:
+            raise ValueError(
+                f"Manifest row {row_index} has unexpected split: {split_name}"
+            )
+        if not relative_path:
+            raise ValueError(f"Manifest row {row_index} is missing relative_tiff_path")
+        if relative_path in seen_paths:
+            raise RuntimeError(f"Duplicate manifest relative_tiff_path: {relative_path}")
+        seen_paths.add(relative_path)
+        if not component_id:
+            raise ValueError(f"Manifest row {row_index} is missing component_id")
+        prior_split = seen_components.get(component_id)
+        if prior_split is not None and prior_split != split_name:
+            raise RuntimeError(
+                f"Manifest component {component_id} is divided across splits"
+            )
+        seen_components[component_id] = split_name
+        indexed[split_name].append(row)
+    missing = [name for name, split_rows in indexed.items() if not split_rows]
+    if missing:
+        raise RuntimeError(
+            "Manifest is missing split entries: " + ", ".join(missing)
+        )
+    return indexed
+
+
 def run_feature_extraction(
     *,
     checkpoint_path: Path,
@@ -155,7 +201,7 @@ def run_feature_extraction(
         raise ValueError("splits must be the ordered train, validation, test partitions")
 
     project_root = preprocess_eurosat.PROJECT_ROOT
-    output_dir = output_dir.resolve()
+    output_dir = ensure_output_parent(output_dir)
     if output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite output directory: {output_dir}")
     output_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -167,6 +213,7 @@ def run_feature_extraction(
     rows, split_metadata, manifest_sha256, split_metadata_sha256 = (
         preprocess_eurosat.load_verified_manifest(project_root)
     )
+    rows_by_split = index_manifest_rows(rows)
     normalization_path = preprocess_eurosat.OUTPUT_PATH
     if not normalization_path.is_file():
         raise FileNotFoundError(
@@ -216,7 +263,7 @@ def run_feature_extraction(
     try:
         split_counts: dict[str, int] = {}
         for split_name in splits:
-            selected_rows = [row for row in rows if row["split_name"] == split_name]
+            selected_rows = rows_by_split[split_name]
             if not selected_rows:
                 raise RuntimeError(f"No manifest rows found for split {split_name}")
             split_counts[split_name] = len(selected_rows)
@@ -239,7 +286,7 @@ def run_feature_extraction(
 
             for batch_index, (images_np, labels_np, paths) in enumerate(
                 preprocess_eurosat.iter_normalized_batches(
-                    rows,
+                    selected_rows,
                     split_name,
                     normalization,
                     batch_size=batch_size,
@@ -252,7 +299,7 @@ def run_feature_extraction(
                 if count != len(paths):
                     raise RuntimeError("Feature batch, labels, and paths are misaligned")
 
-                batch_rows = list(iter_split_rows(rows, split_name))[offset : offset + count]
+                batch_rows = selected_rows[offset : offset + count]
                 if [row["relative_tiff_path"] for row in batch_rows] != paths:
                     raise RuntimeError(
                         f"Manifest order differs from preprocessing order in split {split_name}"

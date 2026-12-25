@@ -42,6 +42,13 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def ensure_output_parent(output_dir: Path) -> Path:
+    """Create only the output parent and preserve atomic output replacement."""
+    output_dir = output_dir.resolve()
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    return output_dir
+
+
 def artifact_is_synthetic(report: Mapping[str, Any], stage: str) -> bool:
     marker = report.get("synthetic_output")
     reason = report.get("synthetic_reason")
@@ -518,6 +525,12 @@ def verify_phase_artifact_contract(
         raise RuntimeError(
             "Phase 6 artifact does not declare test assignment-only usage"
         )
+    algorithm = clustering_metadata.get("algorithm", "kmeans")
+    if algorithm not in {"kmeans", "gmm", "hdbscan"}:
+        raise RuntimeError("Phase 6 artifact declares an unsupported clustering algorithm")
+    if algorithm == "hdbscan":
+        if clustering_metadata.get("noise_label") != -1:
+            raise RuntimeError("HDBSCAN artifact must declare noise_label=-1")
     if clustering_metadata.get("selection_data_scope") != "training features only":
         raise RuntimeError("Phase 6 selection is not declared training-only")
     clustering_provenance = clustering_metadata.get("provenance")

@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from sklearn.cluster import HDBSCAN
 
 import sys
 
@@ -13,10 +14,15 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from geoconcept_xai.concepts.clustering import (
+    ConceptGMM,
+    ConceptHDBSCAN,
     ConceptKMeans,
+    clustering_distance_confidence,
+    hdbscan_downstream_assignment,
     load_feature_dir,
     load_phase5_feature_set,
     run_clustering,
+    run_clustering_comparison,
     stability_across_seeds,
 )
 
@@ -107,6 +113,168 @@ def write_phase5_fixture(directory: Path, *, validation_offset=0.0, test_offset=
 
 
 class ConceptClusteringTests(unittest.TestCase):
+    def test_installed_hdbscan_has_no_native_out_of_sample_prediction(self):
+        estimator = HDBSCAN()
+        self.assertFalse(hasattr(estimator, "approximate_predict"))
+        self.assertFalse(hasattr(estimator, "prediction_data"))
+        try:
+            HDBSCAN(prediction_data=True)
+        except TypeError as error:
+            self.assertIn("prediction_data", str(error))
+        else:
+            self.fail("This HDBSCAN implementation unexpectedly supports prediction_data")
+
+    def test_hdbscan_noise_is_preserved_and_downstream_ids_are_contiguous(self):
+        labels = np.asarray([3, -1, 7, 3, -1, 7], dtype=np.int64)
+        remapped, mapping, non_noise = hdbscan_downstream_assignment(labels)
+        np.testing.assert_array_equal(
+            remapped,
+            np.asarray([0, -1, 1, 0, -1, 1], dtype=np.int64),
+        )
+        self.assertEqual(mapping, {3: 0, 7: 1})
+        np.testing.assert_array_equal(
+            non_noise,
+            np.asarray([0, 2, 3, 5]),
+        )
+
+    def test_hdbscan_all_noise_returns_no_concepts_safely(self):
+        remapped, mapping, non_noise = hdbscan_downstream_assignment(
+            np.asarray([-1, -1, -1], dtype=np.int64)
+        )
+        np.testing.assert_array_equal(
+            remapped,
+            np.asarray([-1, -1, -1], dtype=np.int64),
+        )
+        self.assertEqual(mapping, {})
+        self.assertEqual(non_noise.size, 0)
+
+    def test_gmm_is_training_only_reproducible_and_predicts_out_of_sample(self):
+        features, _ = synthetic_features()
+        train = features[:180]
+        heldout = features[180:]
+        first = ConceptGMM(
+            k=3,
+            pca_components=3,
+            seed=23,
+            covariance_type="full",
+            n_init=3,
+        )
+        second = ConceptGMM(
+            k=3,
+            pca_components=3,
+            seed=23,
+            covariance_type="full",
+            n_init=3,
+        )
+        first_fit = first.fit(train)
+        second_fit = second.fit(train)
+        np.testing.assert_array_equal(first_fit["labels"], second_fit["labels"])
+        first_labels, first_confidence = first.predict(heldout)
+        second_labels, second_confidence = second.predict(heldout)
+        np.testing.assert_array_equal(first_labels, second_labels)
+        np.testing.assert_array_equal(first_confidence, second_confidence)
+        self.assertTrue(np.isfinite(first_confidence).all())
+        self.assertGreaterEqual(float(first_confidence.min()), 0.0)
+        self.assertLessEqual(float(first_confidence.max()), 1.0)
+
+    def test_hdbscan_separates_noise_and_supports_deterministic_training_fit(self):
+        rng = np.random.default_rng(20261214)
+        dense = np.vstack(
+            (
+                rng.normal((-4.0, 0.0, 0.0), 0.25, size=(80, 3)),
+                rng.normal((4.0, 0.0, 0.0), 0.25, size=(80, 3)),
+            )
+        ).astype(np.float32)
+        outliers = np.asarray([[20.0, 20.0, 20.0]], dtype=np.float32)
+        features = np.vstack((dense, outliers))
+        first = ConceptHDBSCAN(
+            pca_components=3,
+            seed=31,
+            min_cluster_size=10,
+        )
+        second = ConceptHDBSCAN(
+            pca_components=3,
+            seed=31,
+            min_cluster_size=10,
+        )
+        first_fit = first.fit(features)
+        second_fit = second.fit(features)
+        np.testing.assert_array_equal(first_fit["labels"], second_fit["labels"])
+        self.assertFalse(hasattr(first.model, "approximate_predict"))
+        self.assertGreaterEqual(
+            int(first_fit["metrics"]["cluster_count"]),
+            2,
+        )
+        self.assertGreaterEqual(
+            int(first_fit["metrics"]["noise_count"]),
+            0,
+        )
+        labels, confidence = first.predict(features)
+        self.assertEqual(labels.shape, (features.shape[0],))
+        self.assertTrue(np.isfinite(confidence).all())
+
+    def test_gmm_and_hdbscan_reject_insufficient_or_invalid_configuration(self):
+        features, _ = synthetic_features()
+        with self.assertRaisesRegex(ValueError, "k must be at least"):
+            ConceptGMM(k=1, pca_components=3, seed=1).fit(features)
+        with self.assertRaisesRegex(ValueError, "covariance_type"):
+            ConceptGMM(
+                k=2,
+                pca_components=3,
+                seed=1,
+                covariance_type="invalid",
+            )
+        with self.assertRaisesRegex(ValueError, "min_cluster_size"):
+            ConceptHDBSCAN(
+                pca_components=3,
+                seed=1,
+                min_cluster_size=1,
+            )
+
+    def test_distance_confidence_orders_relative_separation(self):
+        close = clustering_distance_confidence(
+            np.asarray([1.0, 1.1, 4.0], dtype=np.float32),
+            0,
+        )
+        separated = clustering_distance_confidence(
+            np.asarray([1.0, 3.0, 5.0], dtype=np.float32),
+            0,
+        )
+        self.assertGreater(separated, close)
+        self.assertGreaterEqual(separated, 0.0)
+        self.assertLessEqual(separated, 1.0)
+        self.assertAlmostEqual(
+            clustering_distance_confidence(
+                np.asarray([1.0, 1.0, 4.0], dtype=np.float32),
+                0,
+            ),
+            0.0,
+        )
+        self.assertAlmostEqual(
+            clustering_distance_confidence(
+                np.asarray([0.0, 2.0, 5.0], dtype=np.float32),
+                0,
+            ),
+            1.0,
+        )
+        self.assertEqual(
+            clustering_distance_confidence(
+                np.asarray([0.0, 0.0], dtype=np.float32),
+                0,
+            ),
+            0.0,
+        )
+
+    def test_distance_confidence_rejects_invalid_edge_cases(self):
+        with self.assertRaisesRegex(ValueError, "at least two"):
+            clustering_distance_confidence(np.asarray([1.0]), 0)
+        with self.assertRaisesRegex(ValueError, "nonfinite"):
+            clustering_distance_confidence(np.asarray([1.0, np.nan]), 0)
+        with self.assertRaisesRegex(ValueError, "negative"):
+            clustering_distance_confidence(np.asarray([1.0, -1.0]), 0)
+        with self.assertRaisesRegex(ValueError, "outside"):
+            clustering_distance_confidence(np.asarray([1.0, 2.0]), 2)
+
     def test_known_clusters_recover_three_groups(self):
         features, labels = synthetic_features()
         model = ConceptKMeans(k=3, pca_components=3, seed=20261214, n_init=10)
@@ -234,6 +402,60 @@ class ConceptClusteringTests(unittest.TestCase):
         self.assertGreaterEqual(result["mean_adjusted_rand"], 0.95)
         self.assertGreaterEqual(result["minimum_adjusted_rand"], 0.95)
 
+    def test_clustering_comparison_writes_gmm_hdbscan_synthetic_reports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            feature_dir = root / "features"
+            output_dir = root / "comparison"
+            write_phase5_fixture(feature_dir)
+            report = run_clustering_comparison(
+                feature_dir=feature_dir,
+                output_dir=output_dir,
+                representations=["fused"],
+                algorithms=["gmm", "hdbscan"],
+                cluster_counts=[3],
+                pca_components=[3],
+                stability_seeds=[101, 102, 103],
+                seed=20261214,
+                n_init=5,
+                metric_sample_size=120,
+                hdbscan_min_cluster_sizes=[5, 10],
+            )
+            self.assertTrue(report["synthetic_output"])
+            self.assertTrue(report["training_only"])
+            self.assertIn("gmm", report["results"]["fused"])
+            self.assertIn("hdbscan", report["results"]["fused"])
+            self.assertTrue(
+                (output_dir / "clustering_comparison_report.json").is_file()
+            )
+            for algorithm in ("gmm", "hdbscan"):
+                algorithm_report = report["results"]["fused"][algorithm]
+                self.assertIn(
+                    algorithm_report["selection_status"],
+                    ("valid", "no_valid_candidate"),
+                )
+                if algorithm_report["selection_status"] == "valid":
+                    artifact_dir = Path(algorithm_report["output_dir"])
+                    self.assertTrue(artifact_dir.is_dir())
+            hdbscan_report = report["results"]["fused"]["hdbscan"]
+            if hdbscan_report["selection_status"] == "valid":
+                hdbscan_dir = Path(hdbscan_report["output_dir"])
+                training_labels = np.load(
+                    hdbscan_dir / "train_cluster_assignments.npy"
+                )
+                training_confidence = np.load(
+                    hdbscan_dir / "train_cluster_confidence.npy"
+                )
+                self.assertEqual(training_labels.shape, training_confidence.shape)
+                noise_mask = training_labels == -1
+                np.testing.assert_array_equal(
+                    training_confidence[noise_mask],
+                    np.zeros(
+                        int(noise_mask.sum()),
+                        dtype=np.float32,
+                    ),
+                )
+
     def test_invalid_cluster_counts_and_missing_representation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -307,6 +529,26 @@ class ConceptClusteringTests(unittest.TestCase):
                 ) as changed_model:
                     for key, expected in baseline_state.items():
                         np.testing.assert_array_equal(changed_model[key], expected)
+
+    def test_run_clustering_creates_nonexistent_output_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            feature_dir = root / "features"
+            write_phase5_fixture(feature_dir)
+            output_dir = root / "missing" / "nested" / "clustering"
+            metadata = run_clustering(
+                feature_dir=feature_dir,
+                output_dir=output_dir,
+                representation="fused",
+                cluster_counts=[3],
+                pca_components=[3],
+                stability_seeds=[101, 102],
+                seed=20261214,
+                n_init=5,
+                metric_sample_size=60,
+            )
+            self.assertTrue(output_dir.is_dir())
+            self.assertEqual(metadata["selected"]["k"], 3)
 
 
 if __name__ == "__main__":

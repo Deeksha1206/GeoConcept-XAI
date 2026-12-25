@@ -53,3 +53,18 @@ class label, split name, source SHA-256, and component ID.
 - manifest, split metadata, and normalization SHA-256;
 - seed, threads, batch size, software versions;
 - split counts and each tensor shape.
+
+## Phase 9A efficiency and validation
+
+Real extraction builds one manifest index keyed by split before batching. This avoids
+repeated filtering of the 27,000-row manifest and repeated slicing of a full
+manifest for every batch. The index preserves manifest order, rejects duplicate
+sample paths, missing split entries, and divided geographic components.
+
+Feature loading uses NumPy memory mapping and copies an array once only when a
+materialized float32 array is required. The training/development degeneracy check
+uses exact float32 column range checks instead of a full SVD-based matrix rank.
+For the former rank check, the scientifically relevant 0 `< rank` condition was
+only the all-equal-row case; the exact per-column range check rejects that case
+without a large SVD. It does not verify full column rank and does not replace PCA
+or dimensionality analysis.

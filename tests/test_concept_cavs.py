@@ -17,6 +17,7 @@ from geoconcept_xai.concepts.cav import (
     _validate_config,
     compute_tcav_directional_derivatives,
     evaluate_linear_cav,
+    exclude_hdbscan_noise,
     fit_linear_cav,
     normalize_cav,
     run_cav_analysis,
@@ -47,6 +48,42 @@ class _AnalyticActivationModel(torch.nn.Module):
 
 
 class ConceptActivationVectorTests(unittest.TestCase):
+    def test_hdbscan_noise_is_excluded_before_cav_training(self):
+        labels = np.asarray([3, -1, 7, -1, 3], dtype=np.int64)
+        activations = np.asarray(
+            [[1.0, 0.0], [99.0, 99.0], [0.0, 1.0], [88.0, 88.0], [1.0, 0.0]],
+            dtype=np.float32,
+        )
+        groups = ["g1", "g2", "g3", "g4", "g1"]
+        metadata = [
+            {"feature_row_index": str(index)}
+            for index in range(labels.size)
+        ]
+        filtered_labels, filtered_activations, filtered_groups, filtered_metadata, noise_count = (
+            exclude_hdbscan_noise(
+                labels,
+                activations,
+                groups,
+                metadata,
+            )
+        )
+        np.testing.assert_array_equal(filtered_labels, np.asarray([0, 1, 0]))
+        np.testing.assert_array_equal(
+            filtered_activations,
+            np.asarray([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]], dtype=np.float32),
+        )
+        self.assertEqual(filtered_groups, ["g1", "g3", "g1"])
+        self.assertEqual([row["feature_row_index"] for row in filtered_metadata], ["0", "2", "4"])
+        self.assertEqual(noise_count, 2)
+
+        with self.assertRaisesRegex(RuntimeError, "no non-noise"):
+            exclude_hdbscan_noise(
+                np.asarray([-1, -1], dtype=np.int64),
+                np.zeros((2, 2), dtype=np.float32),
+                ["g1", "g2"],
+                [{"feature_row_index": "0"}, {"feature_row_index": "1"}],
+            )
+
     def test_cav_execution_rejects_synthetic_phase_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

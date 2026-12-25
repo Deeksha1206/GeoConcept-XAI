@@ -15,15 +15,90 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from geoconcept_xai.concepts.prototypes import (
     BAND_ORDER,
+    concept_class_association,
     data_spatial_variance_map,
     percentiles_to_rgb,
+    prototype_consistency,
     rank_prototypes,
+    retrieve_representative_patch,
     spectral_summary,
 )
 from geoconcept_xai.concepts.integration import sha256_file
 
 
 class ConceptPrototypeTests(unittest.TestCase):
+    def test_concept_class_association_is_descriptive_and_normalized(self):
+        labels = np.asarray([0, 0, 1, 1, 1], dtype=np.int64)
+        metadata = [
+            {"class_label": "Forest"},
+            {"class_label": "Forest"},
+            {"class_label": "River"},
+            {"class_label": "Forest"},
+            {"class_label": "River"},
+        ]
+        association = concept_class_association(
+            labels,
+            metadata,
+            ("Forest", "River"),
+            0,
+        )
+        self.assertEqual(association["sample_count"], 2)
+        self.assertEqual(association["class_counts"], {"Forest": 2, "River": 0})
+        self.assertEqual(association["class_proportions"]["Forest"], 1.0)
+        self.assertEqual(association["dominant_class"], "Forest")
+        self.assertEqual(association["class_purity"], 1.0)
+
+    def test_missing_representative_patch_is_reported_explicitly(self):
+        with patch(
+            "geoconcept_xai.concepts.prototypes.read_source_pixel_spectra",
+            side_effect=FileNotFoundError("missing synthetic TIFF"),
+        ):
+            pixels, error = retrieve_representative_patch(
+                "missing.tif",
+                "a" * 64,
+            )
+        self.assertIsNone(pixels)
+        self.assertIn("missing synthetic TIFF", error)
+
+    def test_prototype_consistency_and_missing_samples_are_safe(self):
+        projected = np.asarray(
+            [[0.0, 0.0], [1.0, 0.0], [10.0, 10.0]],
+            dtype=np.float32,
+        )
+        labels = np.asarray([0, 0, 1], dtype=np.int64)
+        centers = np.asarray([[0.5, 0.0], [10.0, 10.0]], dtype=np.float32)
+        representatives = [
+            {"feature_row_index": 0, "distance_to_center": 0.5},
+            {"feature_row_index": 1, "distance_to_center": 0.5},
+        ]
+        consistency = prototype_consistency(
+            projected,
+            labels,
+            centers,
+            representatives,
+            0,
+        )
+        self.assertEqual(consistency["member_count"], 2)
+        self.assertGreaterEqual(consistency["cluster_sample_coverage"], 0.0)
+        self.assertLessEqual(consistency["cluster_sample_coverage"], 1.0)
+        self.assertAlmostEqual(
+            consistency["representative_pairwise_distance_mean"],
+            1.0,
+        )
+        self.assertTrue(
+            np.isfinite(
+                consistency["feature_mean_distance_to_center"]
+            )
+        )
+        with self.assertRaisesRegex(ValueError, "no training"):
+            prototype_consistency(
+                projected,
+                labels,
+                centers,
+                representatives,
+                2,
+            )
+
     def test_band_order_is_correct(self):
         self.assertEqual(
             BAND_ORDER,
@@ -57,6 +132,14 @@ class ConceptPrototypeTests(unittest.TestCase):
         second = rank_prototypes(projected, centers, labels, metadata, 0, 3)
         self.assertEqual([row["feature_row_index"] for row in first], [2, 0, 1])
         self.assertEqual(first, second)
+        self.assertEqual(
+            [row["representative_rank"] for row in first],
+            [1, 2, 3],
+        )
+        self.assertGreater(
+            first[0]["selection_score"],
+            first[-1]["selection_score"],
+        )
 
     def test_rank_rejects_invalid_count_and_missing_cluster(self):
         projected = np.array([[0.0, 0.0], [1.0, 0.0]])
@@ -158,6 +241,39 @@ class ConceptPrototypeTests(unittest.TestCase):
             self.assertTrue(profile.is_file())
             self.assertTrue(chart.is_file())
             self.assertIn("<svg", grid.read_text(encoding="utf-8"))
+
+    def test_class_heatmap_and_consistency_visualizations_are_generated(self):
+        from geoconcept_xai.concepts.prototypes import (
+            write_class_association_heatmap,
+            write_consistency_chart,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            heatmap = write_class_association_heatmap(
+                output,
+                [
+                    {
+                        "cluster_id": 0,
+                        "class_proportions": {
+                            "Forest": 0.8,
+                            "River": 0.2,
+                        },
+                    }
+                ],
+            )
+            chart = write_consistency_chart(
+                output,
+                [
+                    {
+                        "cluster_id": 0,
+                        "feature_mean_distance_to_center": 0.25,
+                    }
+                ],
+            )
+            self.assertTrue(heatmap.is_file())
+            self.assertTrue(chart.is_file())
+            self.assertIn("<svg", heatmap.read_text(encoding="utf-8"))
+            self.assertIn("<svg", chart.read_text(encoding="utf-8"))
 
     def test_invalid_dimensions_and_nonfinite_values_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "two-dimensional"):

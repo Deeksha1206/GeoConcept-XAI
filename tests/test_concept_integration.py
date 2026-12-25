@@ -12,6 +12,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from geoconcept_xai.concepts.integration import (
     artifact_is_synthetic,
+    ensure_output_parent,
     require_matching_artifact_origin,
     validate_feature_artifact_provenance,
     verify_checkpoint_readiness,
@@ -63,6 +64,15 @@ def _save_checkpoint(path, model, metadata):
 
 
 class ConceptIntegrationTests(unittest.TestCase):
+    def test_atomic_output_parent_is_created_without_writing_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "missing" / "nested" / "artifact"
+            resolved = ensure_output_parent(output)
+            self.assertEqual(resolved, output.resolve())
+            self.assertTrue(output.parent.is_dir())
+            self.assertFalse(output.exists())
+
     def test_synthetic_checkpoint_passes_architecture_and_provenance_shape(self):
         torch.manual_seed(20261214)
         model = GeoConceptNet().eval()

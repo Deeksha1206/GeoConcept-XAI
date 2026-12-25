@@ -15,6 +15,7 @@ from geoconcept_xai.concepts.feature_extraction import (
     REPRESENTATION_DIMENSIONS,
     checkpoint_identity,
     extract_representations,
+    index_manifest_rows,
     load_trained_geoconceptnet,
     sha256_file,
 )
@@ -123,6 +124,26 @@ class FeatureExtractionTests(unittest.TestCase):
             for row in train_rows[:8]
         ]
         self.assertEqual(batch_paths, manifest_paths)
+
+    def test_manifest_split_index_preserves_order_and_rejects_duplicates(self):
+        rows, _, _, _ = preprocess_eurosat.load_verified_manifest()
+        indexed = index_manifest_rows(rows)
+        train_paths = [
+            row["relative_tiff_path"]
+            for row in indexed["train"]
+        ]
+        original_train_paths = [
+            row["relative_tiff_path"]
+            for row in rows
+            if row["split_name"] == "train"
+        ]
+        self.assertEqual(train_paths, original_train_paths)
+        duplicate = [dict(rows[0]), dict(rows[0])]
+        with self.assertRaisesRegex(RuntimeError, "Duplicate manifest"):
+            index_manifest_rows(duplicate)
+        missing_split = [dict(row) for row in rows if row["split_name"] != "test"]
+        with self.assertRaisesRegex(RuntimeError, "missing split entries"):
+            index_manifest_rows(missing_split)
 
     def test_synthetic_checkpoint_load_and_architecture_validation(self):
         torch.manual_seed(84)
