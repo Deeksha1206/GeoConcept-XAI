@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" role="img" aria-label="GeoConceptNet per-class reliability">
+<style>text{font-family:Arial,sans-serif;fill:#26364a}.axis{stroke:#8091a4;stroke-width:1}.grid{stroke:#d9e1e8;stroke-width:1}.line{fill:none;stroke:#1d78a5;stroke-width:3}.point{fill:#1d78a5}.correct{fill:#318b73}.incorrect{fill:#d37555}</style>
+<text x="300" y="26" text-anchor="middle" font-size="16">GeoConceptNet per-class reliability</text>
+<line class="grid" x1="68" y1="382" x2="398" y2="382"/>
+<line class="grid" x1="68" y1="52" x2="68" y2="382"/>
+<line class="grid" x1="68" y1="316" x2="398" y2="316"/>
+<line class="grid" x1="134" y1="52" x2="134" y2="382"/>
+<line class="grid" x1="68" y1="250" x2="398" y2="250"/>
+<line class="grid" x1="200" y1="52" x2="200" y2="382"/>
+<line class="grid" x1="68" y1="184" x2="398" y2="184"/>
+<line class="grid" x1="266" y1="52" x2="266" y2="382"/>
+<line class="grid" x1="68" y1="118" x2="398" y2="118"/>
+<line class="grid" x1="332" y1="52" x2="332" y2="382"/>
+<line class="grid" x1="68" y1="52" x2="398" y2="52"/>
+<line class="grid" x1="398" y1="52" x2="398" y2="382"/>
+<line x1="68" y1="382" x2="398" y2="52" stroke="#a8b4c0" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="#1d78a5" stroke-width="2" points="68.4353,381.908 99.3647,382 121.774,329.895 143.733,340.75 186.928,299.5 209.873,240.571 227.002,382 250.322,382 279.84,382 303.192,382 317.651,382 343.928,272 366.586,72.625 396.201,53.5493"/>
+<line x1="430" y1="52" x2="450" y2="52" stroke="#1d78a5" stroke-width="3"/>
+<text x="456" y="56" font-size="10">AnnualCrop</text>
+<polyline fill="none" stroke="#c06c45" stroke-width="2" points="68.1346,381.817 99.4211,287.714 121.758,287.714 139.421,217 165.605,382 181.171,217 206.147,217 227.006,134.5 258.939,316 268.912,382 297.782,272 326.3,193.429 341.702,146.286 366.725,127 396.057,63.7021"/>
+<line x1="430" y1="71" x2="450" y2="71" stroke="#c06c45" stroke-width="3"/>
+<text x="456" y="75" font-size="10">Forest</text>
+<polyline fill="none" stroke="#318b73" stroke-width="2" points="68.4327,380.079 99.7709,276.4 120.402,250 144.302,229.692 165.939,244.5 186.853,146.286 207.291,204.308 238.134,382 259.365,382 279.448,162 296.531,162 320.779,217 340.614,151 365.232,140 396.431,52.8992"/>
+<line x1="430" y1="90" x2="450" y2="90" stroke="#318b73" stroke-width="3"/>
+<text x="456" y="94" font-size="10">HerbaceousVegetation</text>
+<polyline fill="none" stroke="#805ca8" stroke-width="2" points="68.6795,381.358 99.2763,344.5 122.228,331.231 144.452,292 166.799,217 187.903,292 210.577,217 232.619,246.118 254.559,202 274.564,151 299.008,162 319.616,88.6667 342.723,122.714 366.047,108.341 393.266,57.0382"/>
+<line x1="430" y1="109" x2="450" y2="109" stroke="#805ca8" stroke-width="3"/>
+<text x="456" y="113" font-size="10">Highway</text>
+<polyline fill="none" stroke="#b58a25" stroke-width="2" points="68.3745,381.548 99.8935,345.333 118.573,352 149.501,382 163.69,250 190.645,250 210.429,217 229.436,217 251.121,217 275.596,184 299.008,287.714 322.737,93.25 343.626,125.333 367.406,67 395.013,54.1927"/>
+<line x1="430" y1="128" x2="450" y2="128" stroke="#b58a25" stroke-width="3"/>
+<text x="456" y="132" font-size="10">Industrial</text>
+<polyline fill="none" stroke="#1d78a5" stroke-width="2" points="68.5469,382 100.566,382 122.021,305.846 144.309,382 170.218,382 186.216,272 205.513,184 236.199,250 253.876,299.5 277.577,250 299.431,382 319.821,162 345.771,129.647 366.115,99.1429 394.635,59.6448"/>
+<line x1="430" y1="147" x2="450" y2="147" stroke="#1d78a5" stroke-width="3"/>
+<text x="456" y="151" font-size="10">Pasture</text>
+<polyline fill="none" stroke="#c06c45" stroke-width="2" points="68.2215,381.282 100.86,277.789 122.573,118 146.459,107 172.391,217 184.056,162 208.521,107 234.055,272 254.032,184 274.585,134.5 300.202,52 326.763,52 342.867,85 364.372,52 395.494,53.003"/>
+<line x1="430" y1="166" x2="450" y2="166" stroke="#c06c45" stroke-width="3"/>
+<text x="456" y="170" font-size="10">PermanentCrop</text>
+<polyline fill="none" stroke="#318b73" stroke-width="2" points="68.3168,382 99.324,368.25 122.734,382 143.266,340.75 164.285,162 185.531,272 209.93,118 233.139,134.5 252.2,299.5 271.732,272 301.797,287.714 323.816,134.5 342.871,52 365.361,138.842 395.335,52"/>
+<line x1="430" y1="185" x2="450" y2="185" stroke="#318b73" stroke-width="3"/>
+<text x="456" y="189" font-size="10">Residential</text>
+<polyline fill="none" stroke="#805ca8" stroke-width="2" points="68.4249,381.465 100.866,343.176 123.511,272 146.614,272 168.387,162 189.489,272 213.568,162 253,118 279.851,52 294.496,162 320.123,52 344.63,52 365.196,70.3333 395.137,54.069"/>
+<line x1="430" y1="204" x2="450" y2="204" stroke="#805ca8" stroke-width="3"/>
+<text x="456" y="208" font-size="10">River</text>
+<polyline fill="none" stroke="#b58a25" stroke-width="2" points="68.0486,381.909 96.8503,382 120.076,382 256.856,382 294.68,382 361.96,52 397.89,54.1109"/>
+<line x1="430" y1="223" x2="450" y2="223" stroke="#b58a25" stroke-width="3"/>
+<text x="456" y="227" font-size="10">SeaLake</text>
+<line class="axis" x1="68" y1="382" x2="398" y2="382"/>
+<line class="axis" x1="68" y1="52" x2="68" y2="382"/>
+<text x="233.0" y="412" text-anchor="middle" font-size="12">One-vs-rest class probability</text>
+<text transform="translate(18 217.0) rotate(-90)" text-anchor="middle" font-size="12">One-vs-rest accuracy</text>
+</svg>

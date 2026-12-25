@@ -71,9 +71,12 @@ thresholds are screening flags, not validated scientific criteria.
   of explanation faithfulness. Results can vary with clusters, seed, sample
   selection, and the checkpoint. Random controls do not establish statistical
   significance, and class logits are not probabilities.
-- A trained checkpoint and matching real artifacts have not been supplied.
-  Therefore this implementation has no learned CAVs, real TCAV scores, or
-  experimental findings.
+- The supplied release checkpoint is not provenance-compatible with the
+  current verified manifest and normalization, and no Phase 5/6 feature or
+  clustering artifacts are present in this checkout. Member 2's results record
+  reports CAV experiments, but the raw outputs are unavailable here for
+  independent reproduction. Those reported results do not establish semantic
+  validity, causality, or general explanation faithfulness.
 
 ## Configuration and execution
 
@@ -84,8 +87,8 @@ thread count and deterministic PyTorch execution, classifier regularization,
 and descriptive reliability thresholds. A concept subset can
 be requested with `cluster_ids`; by default all Phase 6 clusters are handled.
 
-After Member 1 supplies the verified trained checkpoint and Phase 5/6 are run,
-execute from the repository root in PowerShell:
+After a provenance-compatible trained checkpoint and Phase 5/6 artifacts pass
+the strict integration checks, execute from the repository root in PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_concept_cavs.py `

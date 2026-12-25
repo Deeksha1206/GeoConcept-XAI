@@ -2,11 +2,11 @@
 
 ## Status and design principles
 
-The EuroConceptNet classifier architecture is implemented but has not been trained. The repository also contains the completed EuroSAT-MS data pipeline and conventional CNN baseline. Concept discovery, validated explanations, counterfactual intelligence, and the evidence graph remain future work. Preserve provenance between input data, preprocessing, model versions, predictions, and future explanation artifacts.
+The repository contains the EuroSAT-MS data pipeline, conventional CNN baseline, GeoConceptNet architecture/training pipeline, concept-discovery components, explanation methods, and SQLite evidence-graph storage. Member 2's results and selected explanation experiments are documented, but raw concept-discovery outputs are absent from this checkout, so they are not independently reproducible here. Implemented methods are not automatically validated: concept meaning and general explanation faithfulness remain unvalidated, and counterfactual generation is not implemented. A supplied GeoConceptNet release checkpoint was evaluated separately, but its current-split metrics are unverified because its manifest, split-metadata, and normalization hashes mismatch current verified artifacts.
 
 ## Current implementation
 
-The current pipeline reads the approved split manifest, validates source inventory and hashes, and streams 13x64x64 channel-first samples. It applies per-band z-score parameters fit on training pixels only. The reference classifier is a small three-stage Conv-BatchNorm-ReLU-MaxPool CNN followed by global average pooling, dropout, and a 10-class linear head. The separate GeoConceptNet module implements spectral and spatial branches, gated cross-attention, and a Transformer encoder; it has only been shape-, gradient-, and checkpoint-tested, not trained. See the [methodology](RESEARCH_METHODOLOGY.md) and architecture benchmark report.
+The current pipeline reads the approved split manifest, validates source inventory and hashes, and streams 13x64x64 channel-first samples. It applies per-band z-score parameters fit on training pixels only. The reference classifier is a small three-stage Conv-BatchNorm-ReLU-MaxPool CNN followed by global average pooling, dropout, and a 10-class linear head. GeoConceptNet implements spectral and spatial branches, gated cross-attention, and a Transformer encoder, with a training entry point and strict checkpoint loading. A supplied trained checkpoint was evaluated against current test rows without retraining; provenance mismatches mean its metrics are not verified held-out performance. See the [methodology](RESEARCH_METHODOLOGY.md) and [evaluation guide](GEOCONCEPTNET_EVALUATION.md).
 
 ## Data flow
 
@@ -32,11 +32,15 @@ trained/evaluated               implemented, not trained
                                                             |
                          +---------------------+------------+----------+
                          v                     v                       v
-                Future concept       Future explanation       Future counterfactual
-                analysis             checks                   study
+                Candidate concepts   Candidate explanations   Counterfactual study
+                implemented;         and faithfulness         proposed; not
+                Member 2 results     evaluation implemented;  implemented
+                documented; raw      preliminary results
+                outputs absent       only
                          +---------------------+---------------------+
                                                v
-                                  Provenance / evidence graph
+                                  SQLite evidence graph
+                                  storage implemented
                                                |
                                                v
                          Geographic and subgroup reliability analysis
@@ -94,11 +98,11 @@ The current default has 666,525 trainable parameters. Its synthetic CPU forward/
 
 ## Explainability and evidence components
 
-- **Concept discovery:** analyze learned features or activations to define candidate concepts. Concept labels should not be asserted without human or data-backed validation. Evaluate concept stability across seeds, samples, and geographic partitions.
-- **Explanations:** generate local or concept-level attributions as candidate evidence. Check whether removal or controlled perturbation of cited evidence changes the prediction as expected; report limitations and sensitivity to the perturbation.
-- **Counterfactuals:** seek changes associated with a different model output while preserving valid data ranges, spectral relationships, and relevant spatial context. A changed prediction alone is not proof of a plausible real-world intervention.
-- **Evidence graph:** represent links among dataset/version, sample or tile, split, preprocessing configuration, model checkpoint, prediction, concept, explanation, counterfactual, and evaluation. Store identifiers and provenance rather than copying sensitive or bulky data into the graph. The graph technology and schema remain undecided.
-- **Geographic reliability:** compute predictive and explanatory assessments by held-out geographic area and appropriate subgroups. Include uncertainty or calibration assessment only after a method and sufficient data are established.
+- **Concept discovery:** feature extraction, clustering, prototype selection, CAV/TCAV-style analysis, and stability code are implemented. Member 2's report records experiments, but raw outputs are absent here; semantic validity is not established by code or reported metrics alone.
+- **Explanations:** Integrated Gradients, Grad-CAM, LIME, SHAP, and evaluation utilities are implemented. Selected small-sample experiments are reported as preliminary; they do not establish general faithfulness. Attention remains diagnostic.
+- **Counterfactuals:** no generation/validation implementation is present. Future work must preserve valid data ranges and context; a changed prediction alone would not establish a plausible real-world intervention.
+- **Evidence graph:** SQLite schema and registration functions store dataset/run/model/artifact/metric records and typed relationships. The schema, existing data, and API tests demonstrate implementation, not complete or semantically validated graph coverage.
+- **Geographic reliability:** the baseline and a separate GeoConceptNet report include component-level metrics. The GeoConceptNet evaluation is unverified due to checkpoint provenance mismatches; neither run establishes source-scene independence or broad unseen-region generalization.
 
 ## CPU and memory considerations
 

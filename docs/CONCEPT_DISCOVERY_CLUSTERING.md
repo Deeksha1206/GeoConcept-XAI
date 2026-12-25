@@ -8,6 +8,13 @@ Phase 5. It performs only unsupervised training-only scaling, PCA, and K-Means.
 It does not extract features, train GeoConceptNet, evaluate test-set hyperparameters,
 select prototypes, or fabricate concept names.
 
+Feature extraction and clustering implementations are present in the repository.
+Member 2's results record reports real clustering experiments, but the raw
+Phase 5–8 artifacts are not present under `reports/concept_discovery` in this
+checkout. The reported findings are therefore not independently reproducible
+here and do not establish semantic concept validity. The synthetic tests below
+verify implementation behavior only.
+
 ## Data leakage prevention
 
 The implementation always:
@@ -37,13 +44,11 @@ bounded to `[0,1]` and is not evidence of class probability or semantic validity
 
 ## Algorithm scope
 
-The current implementation provides K-Means. The repository methodology
-(`RESEARCH_METHODOLOGY.md`, section 4, “Discover and validate concepts”) asks the
-team to choose an approach after inspecting data and representations and does not
-name Gaussian Mixture Models or HDBSCAN. The Member 2 responsibility brief did list
-both as requested methods. Whether they are mandatory comparisons or optional
-experiments therefore remains a team decision; neither is silently treated as
-completed or removed from the research scope here.
+The current implementation provides K-Means. The implementation supports K-Means, Gaussian Mixture Models, and HDBSCAN.
+Member 2's final results record reports an algorithm comparison and a downstream
+K-Means configuration. The raw comparison artifacts are not included in this
+checkout, so those results are recorded as reported rather than independently
+reproduced or newly validated here.
 
 ## Metrics
 
@@ -74,7 +79,11 @@ concept evidence.
 
 ## Real clustering command
 
-After real Phase 5 feature extraction exists:
+The extraction and clustering code is implemented. A new real run requires
+provenance-compatible feature artifacts; the supplied release checkpoint's
+manifest/split/normalization hashes currently mismatch the verified artifacts.
+Do not use that checkpoint for a current-data concept run without resolving the
+mismatch and validating the feature provenance.
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run_concept_clustering.py --feature-dir .\reports\concept_discovery\geoconceptnet_features --output-dir .\reports\concept_discovery\kmeans --representation fused --cluster-counts 4 6 8 10 12 16 --pca-components 32 48 64 --stability-seeds 20261214 20261215 20261216 --seed 20261214 --n-init 20 --metric-sample-size 5000

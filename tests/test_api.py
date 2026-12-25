@@ -1,12 +1,15 @@
 
 """Tests for the GeoConcept-XAI FastAPI application."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+import geoconcept_xai.api.app as api_module
 from geoconcept_xai.api.app import app
 from geoconcept_xai.evidence.store import (
     initialize_database,
@@ -16,12 +19,17 @@ from geoconcept_xai.evidence.store import (
     register_run,
     register_geographic_result,
     register_metric,
+    register_artifact,
 )
 
 
 class GeoConceptXAITests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
+
+    def get_from_database(self, database_path, path, **kwargs):
+        with patch.object(api_module, "DATABASE_PATH", str(database_path)):
+            return self.client.get(path, **kwargs)
 
     def test_root_endpoint(self):
         response = self.client.get("/")
@@ -90,10 +98,7 @@ class GeoConceptXAITests(unittest.TestCase):
                 status="reliable",
             )
 
-            response = self.client.get(
-                "/geographic/test_run",
-                params={"database_path": str(database_path)},
-            )
+            response = self.get_from_database(database_path, "/geographic/test_run")
 
             self.assertEqual(response.status_code, 200)
             data = response.json()
@@ -103,9 +108,9 @@ class GeoConceptXAITests(unittest.TestCase):
             self.assertEqual(data["results"][0]["accuracy"], 0.92)
 
     def test_missing_run_overview_returns_404(self):
-        response = self.client.get(
+        response = self.get_from_database(
+            Path(__file__).resolve().parents[1] / "data" / "geoconcept_xai.db",
             "/runs/missing_run",
-            params={"database_path": "data/geoconcept_xai.db"},
         )
         self.assertEqual(response.status_code, 404)
 
@@ -121,10 +126,7 @@ class GeoConceptXAITests(unittest.TestCase):
                 "/uncertainty/missing_run",
                 "/evidence/missing_run",
             ):
-                response = self.client.get(
-                    path,
-                    params={"database_path": str(database_path)},
-                )
+                response = self.get_from_database(database_path, path)
                 self.assertEqual(response.status_code, 404)
 
     def test_metrics_endpoint_returns_saved_metrics(self):
@@ -179,10 +181,7 @@ class GeoConceptXAITests(unittest.TestCase):
                 "test",
             )
 
-            response = self.client.get(
-                "/metrics/test_run",
-                params={"database_path": str(database_path)},
-            )
+            response = self.get_from_database(database_path, "/metrics/test_run")
 
             self.assertEqual(response.status_code, 200)
             data = response.json()
@@ -194,21 +193,11 @@ class GeoConceptXAITests(unittest.TestCase):
         base_database = str(Path(__file__).resolve().parents[1] / "data" / "geoconcept_xai.db")
         run_id = "member4_run_seed_20261214_final"
 
-        metrics = self.client.get(
-            f"/metrics/{run_id}", params={"database_path": base_database}
-        )
-        geographic = self.client.get(
-            f"/geographic/{run_id}", params={"database_path": base_database}
-        )
-        calibration = self.client.get(
-            f"/calibration/{run_id}", params={"database_path": base_database}
-        )
-        uncertainty = self.client.get(
-            f"/uncertainty/{run_id}", params={"database_path": base_database}
-        )
-        evidence = self.client.get(
-            f"/evidence/{run_id}", params={"database_path": base_database}
-        )
+        metrics = self.get_from_database(base_database, f"/metrics/{run_id}")
+        geographic = self.get_from_database(base_database, f"/geographic/{run_id}")
+        calibration = self.get_from_database(base_database, f"/calibration/{run_id}")
+        uncertainty = self.get_from_database(base_database, f"/uncertainty/{run_id}")
+        evidence = self.get_from_database(base_database, f"/evidence/{run_id}")
 
         self.assertEqual(metrics.status_code, 200)
         self.assertEqual(geographic.status_code, 200)
@@ -219,6 +208,148 @@ class GeoConceptXAITests(unittest.TestCase):
         self.assertEqual(geographic.json()["component_count"], 473)
         self.assertEqual(calibration.json()["results"][0]["sample_count"], 4101)
         self.assertEqual(uncertainty.json()["results"][0]["evaluation_split"], "test")
+
+    def test_database_query_cannot_select_an_arbitrary_file(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            configured = Path(temp_dir) / "configured.db"
+            alternate = Path(temp_dir) / "alternate.db"
+            for database_path, run_id in (
+                (configured, "configured_run"),
+                (alternate, "alternate_run"),
+            ):
+                initialize_database(database_path)
+                register_dataset(database_path, "dataset", "Test", "1", "source", {})
+                register_split(database_path, "split", "dataset", "test", "manifest", "metadata")
+                register_model(database_path, "model", "Test Model", {}, "config")
+                register_run(
+                    database_path,
+                    run_id,
+                    "Test run",
+                    "completed",
+                    "dataset",
+                    "split",
+                    "model",
+                    1,
+                    {},
+                    {},
+                )
+            response = self.get_from_database(
+                configured,
+                "/runs/configured_run",
+                params={"database_path": str(alternate)},
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["run_id"], "configured_run")
+
+    def test_run_list_can_filter_by_model(self):
+        database_path = Path(__file__).resolve().parents[1] / "data" / "geoconcept_xai.db"
+        response = self.get_from_database(
+            database_path,
+            "/runs",
+            params={"model_id": "baseline_cnn_v1"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["runs"])
+        self.assertTrue(
+            all(run["model_id"] == "baseline_cnn_v1" for run in response.json()["runs"])
+        )
+
+    def test_missing_report_and_path_traversal_are_safe(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            database_path = Path(temp_dir) / "test.db"
+            initialize_database(database_path)
+            register_dataset(database_path, "dataset", "Test", "1", "source", {})
+            register_split(database_path, "split", "dataset", "test", "manifest", "metadata")
+            register_model(database_path, "model", "Test Model", {}, "config")
+            register_run(
+                database_path,
+                "test_run",
+                "Test run",
+                "completed",
+                "dataset",
+                "split",
+                "model",
+                1,
+                {},
+                {},
+            )
+            missing = self.get_from_database(database_path, "/reports/test_run")
+            self.assertEqual(missing.status_code, 404)
+            register_artifact(
+                database_path,
+                "unsafe_report",
+                "test_run",
+                "evaluation_report_json",
+                "../../outside.json",
+                "hash",
+                {},
+            )
+            unsafe = self.get_from_database(database_path, "/reports/test_run")
+            self.assertEqual(unsafe.status_code, 400)
+
+    def test_report_and_visualization_artifacts_are_served_from_project_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            project_root = Path(temp_dir)
+            database_path = project_root / "test.db"
+            initialize_database(database_path)
+            register_dataset(database_path, "dataset", "Test", "1", "source", {})
+            register_split(database_path, "split", "dataset", "test", "manifest", "metadata")
+            register_model(database_path, "model", "Test Model", {}, "config")
+            register_run(
+                database_path,
+                "test_run",
+                "Test run",
+                "completed",
+                "dataset",
+                "split",
+                "model",
+                1,
+                {},
+                {},
+            )
+            reports_dir = project_root / "reports"
+            reports_dir.mkdir()
+            report_path = reports_dir / "summary.json"
+            plot_path = reports_dir / "reliability.svg"
+            report_path.write_text(
+                json.dumps({
+                    "evaluation_split": "test",
+                    "calibration": {"ece": 0.1},
+                    "uncertainty": {"mean_predictive_entropy": 0.4},
+                    "artifacts": {"reliability_diagram": "reports/reliability.svg"},
+                }),
+                encoding="utf-8",
+            )
+            plot_path.write_text("<svg></svg>", encoding="utf-8")
+            register_artifact(
+                database_path,
+                "report",
+                "test_run",
+                "evaluation_report_json",
+                "reports/summary.json",
+                "report-hash",
+                {},
+            )
+            with patch.object(api_module, "PROJECT_ROOT", project_root):
+                report = self.get_from_database(database_path, "/reports/test_run")
+                plot = self.get_from_database(
+                    database_path,
+                    "/reports/test_run/visualizations/reliability_diagram",
+                )
+                calibration = self.get_from_database(
+                    database_path,
+                    "/calibration/test_run",
+                )
+                uncertainty = self.get_from_database(
+                    database_path,
+                    "/uncertainty/test_run",
+                )
+            self.assertEqual(report.status_code, 200)
+            self.assertEqual(report.json()["artifacts"]["reliability_diagram"], "reports/reliability.svg")
+            self.assertEqual(plot.status_code, 200)
+            self.assertEqual(plot.headers["content-type"], "image/svg+xml")
+            self.assertEqual(calibration.json()["results"][0]["evaluation_split"], "test")
+            self.assertEqual(uncertainty.json()["results"][0]["evaluation_split"], "test")
 
 
 if __name__ == "__main__":

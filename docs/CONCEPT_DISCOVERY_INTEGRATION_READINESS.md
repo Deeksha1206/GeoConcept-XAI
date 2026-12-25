@@ -1,9 +1,10 @@
 # Concept Discovery Checkpoint Integration Readiness
 
-## Checkpoint required from Member 1
+## Checkpoint and current availability
 
-Member 1 must provide the selected validation checkpoint written by
-`save_checkpoint()` in `src/geoconcept_xai/training/geoconceptnet.py`.
+Real concept extraction requires a selected validation checkpoint written by
+`save_checkpoint()` in `src/geoconcept_xai/training/geoconceptnet.py`, with
+metadata matching the current verified data.
 
 Expected file name:
 
@@ -13,11 +14,16 @@ Preferred location:
 
 `reports/geoconceptnet/<member_1_run_directory>/best_checkpoint.pt`
 
-The latest known attempt report is under
-`reports/geoconceptnet/run_seed_20261214_attempt3/`, but no checkpoint file is
-included or available locally. Member 1 must provide the exact checkpoint path
-and, ideally, the complete run directory containing `run_config.json`,
-`training_history.csv`, and `evaluation.json`.
+The supplied release checkpoint evaluated for this project was located at
+`artifacts/geoconceptnet_release/GeoConceptNet_Release/best_checkpoint.pt`.
+Its weights are excluded from Git and are present only when the release archive
+is locally extracted. It loads strictly into the current architecture, but its
+manifest, split-metadata, and normalization hashes mismatch the current
+verified artifacts. It is not provenance-compatible input for the strict
+concept integration path. The latest known attempt report is under
+`reports/geoconceptnet/run_seed_20261214_attempt3/`; the complete source run
+directory and a matching checkpoint must be supplied before real feature
+extraction can pass readiness.
 
 The checkpoint must contain:
 
@@ -108,10 +114,14 @@ and are rejected by real integration readiness and CAV execution. Real Phase 5 a
 are rechecked against the current verified manifest, train-only normalization, model
 configuration, and strict checkpoint metadata before downstream processing.
 
-The implementation is ready to receive a trained checkpoint. Real execution is blocked
-until Member 1 supplies a matching checkpoint and run metadata. No trained checkpoint,
-real feature array, real clustering artifact, or real prototype artifact is currently
-available locally.
+The implementation is ready for provenance-compatible inputs. The supplied
+release checkpoint is not compatible with the current verified manifest and
+normalization. No real Phase 5 feature arrays, Phase 6 clustering artifacts, or
+prototype artifacts are present under `reports/concept_discovery` in this
+checkout. Member 2's results document prior experiments, but their raw outputs
+are unavailable here for independent reproduction. Real integration remains
+blocked until a matching checkpoint and the required provenance-verified
+artifacts are available.
 
 The known floating-point geometry serialization discrepancy must remain documented.
 It does not change split assignments, source TIFF inventories, or preprocessing hashes,

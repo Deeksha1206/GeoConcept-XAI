@@ -2,7 +2,7 @@
 
 ## Project identity
 
-**GeoConcept-XAI** investigates explainable multispectral remote sensing through concept-based interpretation, counterfactual analysis, and geographic reliability assessment. The repository currently contains the audited EuroSAT-MS data protocol, a reproducible preprocessing pipeline, and a conventional CNN baseline; the proposed explainability system remains future work.
+**GeoConcept-XAI** investigates explainable multispectral remote sensing through concept-based interpretation, counterfactual analysis, and geographic reliability assessment. The repository includes the audited EuroSAT-MS protocol, reproducible preprocessing, a conventional CNN baseline, GeoConceptNet, concept-discovery and explanation implementations, and SQLite evidence-graph storage. Their empirical evidence and validation limits are distinguished below; not every research capability is validated.
 
 ## Problem and motivation
 
@@ -19,26 +19,27 @@ Remote-sensing classifiers can use spectral measurements and spatial context in 
 7. Assess predictive and explanatory reliability across geographic areas and relevant data subgroups.
 8. Keep procedures and decisions reproducible on CPU-constrained hardware.
 
-## Proposed modules and deliverables
+## Modules and evidence status
 
 | Module | Responsibility | Current status |
 |---|---|---|
 | Data audit and split | Verify source, bands, labels, geospatial metadata, and split feasibility | EuroSAT-MS v2 audited; approved spatially separated sample-level split and verification script are recorded |
 | Data preparation | Preserve data lineage and fit normalization without leakage | Manifest-driven streaming loader and train-only per-band z-score configuration implemented |
 | Classifier | Establish a conventional reference model | 13-band CNN baseline implemented, trained, and evaluated; it is not GeoConceptNet |
-| Concept discovery | Find candidate model-relevant concepts and test stability | Proposed; not implemented |
-| Explanations | Produce candidate explanations and evaluate faithfulness | Proposed; not implemented |
-| Counterfactuals | Explore constrained changes and test plausibility | Proposed; not implemented |
-| Evidence graph | Preserve relationships and provenance among evidence artifacts | Proposed; not implemented |
-| Geographic reliability | Evaluate region-level generalization and uncertainty | Split limits are documented; broad unseen-region generalization is not established |
+| GeoConceptNet | Build a spectral-spatial model and evaluate it | Architecture/training pipeline implemented. A supplied release checkpoint was evaluated on current rows, but provenance mismatches make those metrics unverified and not a controlled comparison |
+| Concept discovery | Extract representations, cluster candidate concepts, select prototypes, and assess stability/CAVs | Implemented. Member 2's results document real experiments; raw Phase 5–8 artifacts are absent from this checkout, so those findings are not independently reproduced here and do not validate semantic meaning |
+| Explanations | Generate candidate attributions and evaluate faithfulness/stability | Integrated Gradients, Grad-CAM, LIME, SHAP, and evaluation code are implemented; selected small-sample experiments are recorded, but general faithfulness is unvalidated |
+| Counterfactuals | Explore constrained changes and test plausibility | Proposed; no counterfactual generation/validation implementation is present |
+| Evidence graph | Preserve relationships and provenance among evidence artifacts | SQLite schema and relationship registration/storage are implemented and tested; completeness and semantic adequacy are not established |
+| Geographic reliability | Evaluate reliability by connected spatial component | Member 4 baseline and separate GeoConceptNet reports exist. The release model evaluation is unverified; broad source-scene-independent or unseen-region generalization is not established |
 
 ## Proposed input and model, in brief
 
-The selected EuroSAT-MS v2 samples are 13-band, 64x64 TIFFs. The project uses the documented Sentinel-2 MSI channel sequence, while noting that TIFF band descriptions do not embed band identities. The current reference model is a conventional CNN. A separate spectral encoder followed by spatial feature extraction remains the proposed GeoConceptNet direction; design alternatives and safeguards are described in [System architecture](SYSTEM_ARCHITECTURE.md).
+The selected EuroSAT-MS v2 samples are 13-band, 64x64 TIFFs. The project uses the documented Sentinel-2 MSI channel sequence, while noting that TIFF band descriptions do not embed band identities. The conventional CNN is the reference model; GeoConceptNet is implemented separately with spectral and spatial branches, cross-attention, and a Transformer. A supplied release checkpoint is evaluated only with an explicit provenance warning. Design details and safeguards are described in [System architecture](SYSTEM_ARCHITECTURE.md).
 
 ## Scope boundaries
 
-The current implementation covers data verification, manifest-driven normalization, and a conventional CNN baseline. It does not implement concept discovery, explainability, counterfactual intelligence, an evidence graph, or a validated broad geographic generalization study. Baseline measurements are specific to the recorded split and run.
+Implementation, experimentation, and validation are separate claims. Concept discovery, explanation methods/evaluators, and SQLite evidence-graph storage are implemented. Member 2 and explainability reports document experiments, but the absent raw concept artifacts limit independent reproduction; concept semantics and general explanation faithfulness remain unvalidated. Counterfactual generation is not implemented. The supplied GeoConceptNet results are unverified because checkpoint provenance mismatches current artifacts. Baseline measurements are specific to their recorded run and split.
 
 ## Constraints
 
@@ -49,4 +50,4 @@ The current implementation covers data verification, manifest-driven normalizati
 
 ## Open decisions
 
-Future decisions include the GeoConceptNet model variant, concept discovery approach, counterfactual representation and constraints, graph schema/storage, explanation and reliability metrics, compute/time budget, and acceptance thresholds. The current dataset, task labels, channel convention, spatial split, and preprocessing are recorded in the corresponding artifacts.
+Future decisions include counterfactual representation and constraints, concept/explanation acceptance criteria, evidence-graph coverage and query/visualization needs, broader geographic study design, compute/time budget, and thresholds for follow-up experiments. The current dataset, task labels, channel convention, spatial split, and preprocessing are recorded in the corresponding artifacts.

@@ -1,16 +1,41 @@
-# React + Vite
+# GeoConcept-XAI evaluation dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React/Vite dashboard reads registered model runs from the GeoConcept-XAI
+API. It provides model and run selectors, overall metrics, geographic
+component reliability, calibration, uncertainty, and run provenance.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the repository root, start the API in one PowerShell session:
 
-## React Compiler
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m uvicorn geoconcept_xai.api.app:app --host 127.0.0.1 --port 8000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Then start the dashboard:
 
-## Expanding the ESLint configuration
+```powershell
+Push-Location react-dashboard
+npm run dev -- --host 127.0.0.1
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the Vite URL shown in the terminal. The API URL defaults to
+`http://127.0.0.1:8000`; edit the dashboard's API base URL to connect to another
+API instance. The selection is saved in browser local storage. A build-time
+default can be set with `VITE_API_BASE_URL`.
+
+The API reads only its configured database (`GEOCONCEPT_XAI_DB`, or the
+repository database by default). Evaluation results are selected by explicit
+run ID. GeoConceptNet release results whose provenance does not match the
+current split are marked unverified in the dashboard.
+
+Build and lint:
+
+```powershell
+npm run lint
+npm run build
+```
+
+See [the evaluation guide](../docs/GEOCONCEPTNET_EVALUATION.md) for no-retrain
+evaluation and artifact reproduction commands.

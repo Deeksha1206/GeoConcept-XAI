@@ -223,3 +223,89 @@
   .evidence-grid { grid-template-columns: 1fr; }
   .dashboard-main footer { padding-inline: 20px; }
 }
+
+.api-control {
+  min-width: min(360px, 42vw);
+  display: grid;
+  gap: 6px;
+  color: #8196ae;
+  font-size: 10px;
+}
+.api-control > div { display: flex; gap: 7px; }
+.api-control input, .selection-panel select {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #263c55;
+  border-radius: 7px;
+  color: #dce7f5;
+  background: #0b1422;
+}
+.api-control input { flex: 1; }
+.api-control button {
+  padding: 8px 12px;
+  border: 1px solid #35648b;
+  border-radius: 7px;
+  color: #e8f4ff;
+  background: #173653;
+  cursor: pointer;
+}
+.selection-panel {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.selection-panel label { flex: 1; display: grid; gap: 6px; color: #8196ae; font-size: 10px; }
+.selection-panel select { width: 100%; }
+.run-status {
+  padding: 7px 10px;
+  border: 1px solid #344354;
+  border-radius: 6px;
+  color: #b8c3ce;
+  background: #141d29;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+.run-status.completed { border-color: #295744; color: #8ac9a9; }
+.run-status.unverified { border-color: #715b34; color: #e0c17f; }
+.sidebar-project .status { margin-top: 14px; }
+.sidebar-project .status i { width: 7px; height: 7px; border-radius: 50%; background: #7b8795; }
+.sidebar-project .status.online i { background: #65c29b; }
+.metric-card .metric-label { display: block; color: #91a3b8; font-size: 11px; }
+.metric-card .metric-value { display: block; margin: 13px 0 7px; }
+.metric-card small { color: #71869c; font-size: 10px; }
+.state-banner.warning-state { border-color: #715b34; color: #e0c17f; }
+.warning-state ul { margin: 8px 0 0; padding-left: 19px; }
+.component-summary { display: flex; flex-wrap: wrap; gap: 20px; min-height: 0; padding: 13px 0; color: #91a3b8; font-size: 11px; }
+.table-wrap { overflow: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; color: #aebdd0; font-size: 10px; }
+.table-wrap th, .table-wrap td { padding: 9px 8px; border-bottom: 1px solid #1b2940; text-align: left; vertical-align: top; }
+.table-wrap th { position: sticky; top: 0; color: #7f94ad; background: #111b2a; font-size: 9px; text-transform: uppercase; }
+.table-wrap td:first-child { max-width: 220px; overflow-wrap: anywhere; color: #d2dfec; }
+.status-pill.sufficient_samples { color: #89cbb8; background: #15302e; }
+.status-pill.insufficient_samples { color: #dabd7f; background: #31291d; }
+.summary-values, .uncertainty-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 13px 0; }
+.summary-values .metric-card, .uncertainty-grid .metric-card { min-height: 95px; padding: 12px; }
+.summary-values .metric-value, .uncertainty-grid .metric-value { font-size: 22px; }
+.plot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.plot-grid img { width: 100%; border: 1px solid #26364b; border-radius: 8px; background: #f8fafc; }
+.calibration-method { color: #9eafc3; font-size: 11px; line-height: 1.55; }
+.provenance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+.provenance-grid div { min-width: 0; padding: 11px; border: 1px solid #1c2c42; border-radius: 8px; background: #101827; }
+.provenance-grid span { display: block; margin-bottom: 5px; color: #71869c; font-size: 9px; }
+.provenance-grid strong { display: block; overflow-wrap: anywhere; color: #cbd9e8; font-size: 10px; }
+.limitation { margin-top: 12px; padding: 11px; border-left: 2px solid #b2955d; color: #b8c4d3; background: #101824; font-size: 10px; line-height: 1.6; }
+
+@media (max-width: 820px) {
+  .topbar { align-items: flex-start; height: auto; gap: 16px; }
+  .api-control { min-width: 220px; }
+  .selection-panel { align-items: stretch; flex-direction: column; }
+  .run-status { align-self: flex-start; }
+  .plot-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .topbar { flex-direction: column; }
+  .api-control { width: 100%; min-width: 0; }
+  .summary-values, .uncertainty-grid, .provenance-grid { grid-template-columns: 1fr; }
+  .table-wrap table { min-width: 760px; }
+}
