@@ -1,0 +1,20 @@
+{
+  "experiment_name": "geoconcept_cav_analysis",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "random_seeds": [20261214, 20261215, 20261216],
+  "evaluation_component_fraction": 0.25,
+  "minimum_samples_per_class": 10,
+  "group_split_attempts": 128,
+  "random_control_repeats": 2,
+  "gradient_batch_size": 4,
+  "classifier": {
+    "C": 1.0,
+    "max_iter": 1000
+  },
+  "reliability_thresholds": {
+    "minimum_mean_balanced_accuracy": 0.6,
+    "minimum_mean_direction_cosine": 0.8
+  },
+  "cluster_ids": null
+}

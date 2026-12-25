@@ -1,0 +1,47 @@
+{
+  "experiment_name": "concept_clustering_comparison",
+  "device": "cpu",
+  "seed": 20261214,
+  "representations": [
+    "fused",
+    "spectral_embeddings",
+    "aligned_spatial_tokens",
+    "spatial_features",
+    "spectral_features",
+    "transformer_features",
+    "band_attention",
+    "spatial_attention"
+  ],
+  "algorithms": [
+    "kmeans",
+    "gmm",
+    "hdbscan"
+  ],
+  "cluster_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16
+  ],
+  "pca_components": [
+    32,
+    48,
+    64
+  ],
+  "stability_seeds": [
+    20261214,
+    20261215,
+    20261216
+  ],
+  "hdbscan_min_cluster_sizes": [
+    5,
+    10,
+    20
+  ],
+  "metric_sample_size": 5000,
+  "training_only": true,
+  "validation_usage": "post-selection assignment and reporting only",
+  "test_usage": "assignment only after model selection"
+}
