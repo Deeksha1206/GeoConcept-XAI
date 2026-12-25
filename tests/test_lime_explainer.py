@@ -1,117 +1,85 @@
+from types import SimpleNamespace
 
 import numpy as np
+import pytest
 import torch
 
-from geoconcept_xai.models.geoconceptnet import (
-    load_geoconceptnet_checkpoint
-)
 from geoconcept_xai.explainability.lime_explainer import GeoConceptLIME
 
 
-CHECKPOINT_PATH = (
-    r"C:\Users\Meghana SH\Downloads\GeoConceptNet_Release"
-    r"\GeoConceptNet_Release\best_checkpoint.pt"
-)
+class DummyModel(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.parameter = torch.nn.Parameter(torch.zeros(()))
+        self.input_shape = None
+
+    def forward(self, images):
+        self.input_shape = tuple(images.shape)
+        logits = torch.zeros(images.shape[0], 10, device=images.device)
+        logits[:, 7] = self.parameter + 1
+        return SimpleNamespace(logits=logits)
 
 
-def load_model():
-    model, _ = load_geoconceptnet_checkpoint(CHECKPOINT_PATH)
-    model.eval()
-    return model
+class FakeExplanation:
+    def __init__(self, image):
+        self.image = image
+
+    def get_image_and_mask(self, label, **_kwargs):
+        return self.image, np.zeros(self.image.shape[:2], dtype=np.int32)
 
 
-def explanation_to_vector(explanation, class_idx, segment_count):
-    """Convert LIME segment weights into a fixed-size importance vector."""
-    vector = np.zeros(segment_count, dtype=np.float64)
-
-    for segment_id, weight in explanation.local_exp[class_idx]:
-        if 0 <= segment_id < segment_count:
-            vector[segment_id] = weight
-
-    return vector
-
-
-def cosine_similarity(a, b):
-    denominator = np.linalg.norm(a) * np.linalg.norm(b)
-
-    if denominator == 0:
-        return 0.0
-
-    return float(np.dot(a, b) / denominator)
+class FakeLimeImageExplainer:
+    def explain_instance(
+        self,
+        image,
+        classifier_fn,
+        labels,
+        segmentation_fn,
+        **_kwargs,
+    ):
+        self.labels = labels
+        self.probabilities = classifier_fn([image])
+        self.segments = segmentation_fn(image)
+        return FakeExplanation(image)
 
 
-def test_lime_explanation():
-    model = load_model()
+def test_lime_perturbations_keep_all_13_bands_and_target_requested_class():
+    model = DummyModel()
+    explainer = GeoConceptLIME(model, num_samples=4)
+    fake_lime = FakeLimeImageExplainer()
+    explainer.explainer = fake_lime
+    image = torch.zeros(1, 13, 8, 8)
+    segments = np.zeros((8, 8), dtype=np.int32)
 
-    input_tensor = torch.randn(1, 13, 64, 64)
-
-    explainer = GeoConceptLIME(model, num_samples=100)
-
-    explanation, local_map, segments, class_idx = (
-        explainer.generate(input_tensor)
+    explanation, local_map, returned_segments, target_class = (
+        explainer.generate(
+            image,
+            class_idx=7,
+            segments=segments,
+        )
     )
 
-    assert local_map.shape == (64, 64)
-    assert segments.shape == (64, 64)
-    assert class_idx in range(10)
-
-    weights = explanation_to_vector(
-        explanation,
-        class_idx,
-        int(segments.max()) + 1
-    )
-
-    assert weights.size > 0
-    assert np.isfinite(weights).all()
-    assert np.isfinite(local_map).all()
-
-    print("LIME explanation test passed.")
+    assert model.input_shape == (1, 13, 8, 8)
+    assert fake_lime.labels == (7,)
+    assert fake_lime.probabilities.shape == (1, 10)
+    assert explanation is not None
+    assert local_map.shape == (8, 8)
+    assert returned_segments is segments
+    assert target_class == 7
 
 
-def test_lime_stability():
-    model = load_model()
+def test_lime_rejects_inputs_that_do_not_match_13_band_single_image_contract():
+    explainer = GeoConceptLIME(DummyModel())
 
-    input_tensor = torch.randn(1, 13, 64, 64)
+    with pytest.raises(ValueError, match=r"\(1, 13, H, W\)"):
+        explainer.generate(torch.zeros(1, 3, 8, 8), class_idx=7)
 
-    explainer = GeoConceptLIME(model, num_samples=100)
-
-    # Generate the first explanation and reuse its segmentation.
-    explanation_1, _, segments, class_idx = (
-        explainer.generate(input_tensor)
-    )
-
-    explanation_2, _, _, _ = explainer.generate(
-        input_tensor,
-        class_idx=class_idx,
-        segments=segments
-    )
-
-    segment_count = int(segments.max()) + 1
-
-    weights_1 = explanation_to_vector(
-        explanation_1,
-        class_idx,
-        segment_count
-    )
-
-    weights_2 = explanation_to_vector(
-        explanation_2,
-        class_idx,
-        segment_count
-    )
-
-    similarity = cosine_similarity(weights_1, weights_2)
-
-    assert weights_1.shape == weights_2.shape
-    assert np.isfinite(weights_1).all()
-    assert np.isfinite(weights_2).all()
-    assert np.isfinite(similarity)
-    assert -1.0 <= similarity <= 1.0
-
-    print("LIME repeatability cosine similarity:", similarity)
-    print("LIME stability test passed.")
+    with pytest.raises(ValueError, match=r"\(1, 13, H, W\)"):
+        explainer.generate(torch.zeros(2, 13, 8, 8), class_idx=7)
 
 
-if __name__ == "__main__":
-    test_lime_explanation()
-    test_lime_stability()
+def test_lime_rejects_non_13_band_perturbations():
+    explainer = GeoConceptLIME(DummyModel())
+
+    with pytest.raises(ValueError, match=r"\(N, H, W, 13\)"):
+        explainer._predict(np.zeros((1, 8, 8, 3), dtype=np.float32))

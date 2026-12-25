@@ -1,0 +1,320 @@
+{
+    "experiment_config": {
+        "checkpoint": "best_checkpoint.pt",
+        "checkpoint_sha256": "e61a0465a39446ef0895b0d87148c8ac7cd19ea859843330825deada1a030669",
+        "split": "validation",
+        "sample_limit": 100,
+        "samples_evaluated": 100,
+        "batch_size": 1,
+        "device": "cpu",
+        "seed": 2026,
+        "timestamp_utc": "2026-12-25T18:53:54.697231+00:00",
+        "method": "13-band single-band spectral ablation",
+        "baseline_correct_samples": 98,
+        "baseline_incorrect_samples": 2,
+        "interpretation_note": "Ablation measures model sensitivity to removing a band. It does not establish unique causal importance. Zero in normalized input space corresponds to the training mean for that band."
+    },
+    "band_summary": [
+        {
+            "band": "B01",
+            "mean_ablated_accuracy": 0.93,
+            "mean_accuracy_drop": 0.05,
+            "mean_confidence_drop": 0.05455540716648102,
+            "mean_prediction_change_rate": 0.06
+        },
+        {
+            "band": "B02",
+            "mean_ablated_accuracy": 0.32,
+            "mean_accuracy_drop": 0.66,
+            "mean_confidence_drop": 0.677165667116642,
+            "mean_prediction_change_rate": 0.67
+        },
+        {
+            "band": "B03",
+            "mean_ablated_accuracy": 0.24,
+            "mean_accuracy_drop": 0.74,
+            "mean_confidence_drop": 0.7485129642486572,
+            "mean_prediction_change_rate": 0.76
+        },
+        {
+            "band": "B04",
+            "mean_ablated_accuracy": 0.96,
+            "mean_accuracy_drop": 0.02,
+            "mean_confidence_drop": 0.08167141497135162,
+            "mean_prediction_change_rate": 0.04
+        },
+        {
+            "band": "B05",
+            "mean_ablated_accuracy": 0.64,
+            "mean_accuracy_drop": 0.34,
+            "mean_confidence_drop": 0.3834028723835945,
+            "mean_prediction_change_rate": 0.34
+        },
+        {
+            "band": "B06",
+            "mean_ablated_accuracy": 0.95,
+            "mean_accuracy_drop": 0.03,
+            "mean_confidence_drop": 0.03963532328605652,
+            "mean_prediction_change_rate": 0.05
+        },
+        {
+            "band": "B07",
+            "mean_ablated_accuracy": 0.82,
+            "mean_accuracy_drop": 0.16,
+            "mean_confidence_drop": 0.2053430485725403,
+            "mean_prediction_change_rate": 0.18
+        },
+        {
+            "band": "B08",
+            "mean_ablated_accuracy": 0.83,
+            "mean_accuracy_drop": 0.15,
+            "mean_confidence_drop": 0.20561179101467134,
+            "mean_prediction_change_rate": 0.18
+        },
+        {
+            "band": "B09",
+            "mean_ablated_accuracy": 0.98,
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": 0.027509384006261826,
+            "mean_prediction_change_rate": 0.04
+        },
+        {
+            "band": "B10",
+            "mean_ablated_accuracy": 0.95,
+            "mean_accuracy_drop": 0.03,
+            "mean_confidence_drop": 0.05296164005994797,
+            "mean_prediction_change_rate": 0.05
+        },
+        {
+            "band": "B11",
+            "mean_ablated_accuracy": 0.94,
+            "mean_accuracy_drop": 0.04,
+            "mean_confidence_drop": 0.12791561841964721,
+            "mean_prediction_change_rate": 0.07
+        },
+        {
+            "band": "B12",
+            "mean_ablated_accuracy": 0.96,
+            "mean_accuracy_drop": 0.02,
+            "mean_confidence_drop": 0.02122317910194397,
+            "mean_prediction_change_rate": 0.03
+        },
+        {
+            "band": "B8A",
+            "mean_ablated_accuracy": 0.95,
+            "mean_accuracy_drop": 0.03,
+            "mean_confidence_drop": 0.041993658244609836,
+            "mean_prediction_change_rate": 0.05
+        }
+    ],
+    "correctness_summary": [
+        {
+            "baseline_correct": false,
+            "band": "B01",
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": -0.003714457154273987,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B02",
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": -0.023267284035682678,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B03",
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": 0.47198599576950073,
+            "mean_prediction_change_rate": 1.0,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B04",
+            "mean_accuracy_drop": -0.5,
+            "mean_confidence_drop": 0.29960325360298157,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B05",
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": -0.24926133453845978,
+            "mean_prediction_change_rate": 0.0,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B06",
+            "mean_accuracy_drop": -0.5,
+            "mean_confidence_drop": 0.14336884021759033,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B07",
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": 0.4132518470287323,
+            "mean_prediction_change_rate": 1.0,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B08",
+            "mean_accuracy_drop": -0.5,
+            "mean_confidence_drop": 0.4766763001680374,
+            "mean_prediction_change_rate": 1.0,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B09",
+            "mean_accuracy_drop": -1.0,
+            "mean_confidence_drop": 0.3776855245232582,
+            "mean_prediction_change_rate": 1.0,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B10",
+            "mean_accuracy_drop": -0.5,
+            "mean_confidence_drop": -0.025103434920310974,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B11",
+            "mean_accuracy_drop": -0.5,
+            "mean_confidence_drop": 0.5650147497653961,
+            "mean_prediction_change_rate": 1.0,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B12",
+            "mean_accuracy_drop": 0.0,
+            "mean_confidence_drop": 0.23894448578357697,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": false,
+            "band": "B8A",
+            "mean_accuracy_drop": -0.5,
+            "mean_confidence_drop": 0.14899517595767975,
+            "mean_prediction_change_rate": 0.5,
+            "sample_count": 2
+        },
+        {
+            "baseline_correct": true,
+            "band": "B01",
+            "mean_accuracy_drop": 0.05102040816326531,
+            "mean_confidence_drop": 0.05574458807098622,
+            "mean_prediction_change_rate": 0.05102040816326531,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B02",
+            "mean_accuracy_drop": 0.673469387755102,
+            "mean_confidence_drop": 0.6914602171401588,
+            "mean_prediction_change_rate": 0.673469387755102,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B03",
+            "mean_accuracy_drop": 0.7551020408163265,
+            "mean_confidence_drop": 0.75415637176864,
+            "mean_prediction_change_rate": 0.7551020408163265,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B04",
+            "mean_accuracy_drop": 0.030612244897959183,
+            "mean_confidence_drop": 0.07722382642784897,
+            "mean_prediction_change_rate": 0.030612244897959183,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B05",
+            "mean_accuracy_drop": 0.3469387755102041,
+            "mean_confidence_drop": 0.39631438681057524,
+            "mean_prediction_change_rate": 0.3469387755102041,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B06",
+            "mean_accuracy_drop": 0.04081632653061224,
+            "mean_confidence_drop": 0.03751831273643338,
+            "mean_prediction_change_rate": 0.04081632653061224,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B07",
+            "mean_accuracy_drop": 0.16326530612244897,
+            "mean_confidence_drop": 0.2011000118693527,
+            "mean_prediction_change_rate": 0.16326530612244897,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B08",
+            "mean_accuracy_drop": 0.16326530612244897,
+            "mean_confidence_drop": 0.20007986225643937,
+            "mean_prediction_change_rate": 0.16326530612244897,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B09",
+            "mean_accuracy_drop": 0.02040816326530612,
+            "mean_confidence_drop": 0.020362932158976187,
+            "mean_prediction_change_rate": 0.02040816326530612,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B10",
+            "mean_accuracy_drop": 0.04081632653061224,
+            "mean_confidence_drop": 0.054554804855463455,
+            "mean_prediction_change_rate": 0.04081632653061224,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B11",
+            "mean_accuracy_drop": 0.05102040816326531,
+            "mean_confidence_drop": 0.1189952279840197,
+            "mean_prediction_change_rate": 0.05102040816326531,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B12",
+            "mean_accuracy_drop": 0.02040816326530612,
+            "mean_confidence_drop": 0.016779887128849418,
+            "mean_prediction_change_rate": 0.02040816326530612,
+            "sample_count": 98
+        },
+        {
+            "baseline_correct": true,
+            "band": "B8A",
+            "mean_accuracy_drop": 0.04081632653061224,
+            "mean_confidence_drop": 0.039809953801485956,
+            "mean_prediction_change_rate": 0.04081632653061224,
+            "sample_count": 98
+        }
+    ]
+}

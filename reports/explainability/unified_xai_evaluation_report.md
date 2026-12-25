@@ -15,18 +15,27 @@ The report includes:
 - Spectral band ablation
 - Correct vs Incorrect Grad-CAM comparison
 
+## Provenance Status
+
+The normalization configuration now records the SHA-256 of the current approved split metadata (`67fcdc52db2ea3adc45525b6d9c2e81f38bb4de113111cc7a136718858d9fba7`) and the unchanged manifest (`bb8093724e0459bf351789e9772d14d8e73799cbb9a0bd568898b1045a1586a0`). The train-only statistics for 18,796 samples and 76,988,416 pixels per band were recomputed from the TIFFs and match the saved values exactly. Strict `verify` still reports a difference because the saved provenance records Python 3.12.10 while the available runtime is Python 3.12.0; the field-by-field comparison found no other differences.
+
+The checkpoint identified in the current stability and ablation configs (SHA-256 `e61a0465a39446ef0895b0d87148c8ac7cd19ea859843330825deada1a030669`) has different embedded manifest and split-metadata hashes (`f0de68e0...` and `d91f694b...`). Strict readiness validation rejects it against the approved manifest. Accordingly, the saved explainability outputs below are archived exploratory results, not verified results for the approved split. Do not update checkpoint hashes to bypass this check; run preprocessing verification, use a checkpoint trained with the approved provenance, and regenerate the evaluations before submission.
+
 ## 2. Integrated Gradients Faithfulness Evaluation
 
 The Integrated Gradients method was evaluated using deletion and insertion experiments to measure how important features influence the model prediction.
 
 ### Results
 
-- Number of evaluated images: 30
-- Number of classes: 10
-- IG deletion AUC: 0.4596
-- Random deletion AUC: 0.7707
-- IG insertion AUC: 0.6834
-- Random insertion AUC: 0.7692
+- Number of evaluated images: 10
+- Number of represented classes: 10
+- IG deletion AUC: 0.4659
+- Random deletion AUC: 0.7596
+- IG insertion AUC: 0.7043
+- Random insertion AUC: 0.7584
+- Configuration: 10 IG steps, 10 evaluation steps, and 2 random runs.
+
+These values are copied from the checked-in CSV. That CSV predates the corrected perturbation-step boundaries in the evaluator, so its faithfulness metrics must be regenerated before they are cited as final results.
 
 ### Interpretation
 
@@ -42,15 +51,18 @@ The stability of Integrated Gradients explanations was evaluated by applying sma
 
 ### Results
 
-- Number of evaluated images: 5
-- Explanation cosine similarity: 0.9996
-- Mean difference: 0.0002
+- Number of evaluated images: 2
+- Perturbations per image: 3
+- IG steps: 10
+- Explanation cosine similarity: 0.9995
+- Mean attribution difference: 0.0003
 - Prediction consistency: 1.0
 - Noise level: 0.01
+- Seed: 2026
 
 ### Interpretation
 
-The high cosine similarity and low mean difference indicate that the Integrated Gradients explanations remained highly similar under the tested perturbations.
+The high cosine similarity and low mean attribution difference indicate that the Integrated Gradients explanations remained highly similar under the tested perturbations.
 
 Prediction consistency was maintained for all evaluated samples.
 
@@ -145,7 +157,7 @@ The largest performance drops were observed for:
 
 ### Interpretation
 
-The results indicate that B03 and B02 had the largest observed influence on model performance among the evaluated bands.
+These results were computed on 100 validation samples. B03 and B02 had the largest observed influence on model performance among the evaluated bands.
 
 B05 also showed a noticeable contribution.
 
@@ -159,8 +171,9 @@ The explainability experiments provide preliminary evidence, but several limitat
 
 - Some experiments were conducted using small evaluation subsets.
 - Certain experiments involved limited class representation.
-- Faithfulness evaluation used a limited number of samples per class.
+- Faithfulness evaluation used one sample per class (10 samples total).
 - Stability experiments used a small number of images and restricted perturbation settings.
+- The checked-in SHAP result CSVs do not retain the original random seed and full sampling configuration; rerun them with the current scripts to obtain seed-recorded outputs.
 - Explanation results may depend on the baseline, perturbation strategy, sampling method, and configuration of each explainability technique.
 - Agreement between attribution methods does not automatically guarantee explanation faithfulness.
 - Attention visualization does not automatically establish that attention maps are faithful explanations.
@@ -218,11 +231,14 @@ Further evaluation using larger datasets, broader perturbation settings, and add
 
 The following files contain the outputs used to prepare this report:
 
-- Integrated Gradients faithfulness evaluation results
-- Integrated Gradients stability evaluation results
-- LIME stability evaluation results
-- SHAP and Integrated Gradients spectral attribution comparison results
-- SHAP spectral band importance results
-- Spectral band ablation results
-- Grad-CAM correct versus incorrect comparison image
-- Grad-CAM correct versus incorrect comparison CSV
+- `reports/explainability/faithfulness_evaluation.csv`
+- `reports/explainability/stability/stability_results.csv`
+- `reports/explainability/stability/stability_summary.json`
+- `reports/explainability/lime_stability_evaluation.csv`
+- `reports/explainability/shap_ig_band_comparison.csv`
+- `reports/explainability/shap_validation_band_importance.csv`
+- `reports/explainability/spectral_ablation_summary.csv`
+- `reports/gradcam/correct_vs_incorrect_validation.png`
+- `reports/gradcam/correct_vs_incorrect_validation.csv`
+
+SHAP outputs should be regenerated with a recorded seed before using their values as a fully reproducible result.

@@ -1,0 +1,29 @@
+{
+    "experiment": "Integrated Gradients Stability Evaluation",
+    "checkpoint": "best_checkpoint.pt",
+    "checkpoint_sha256": "e61a0465a39446ef0895b0d87148c8ac7cd19ea859843330825deada1a030669",
+    "split": "validation",
+    "sample_count": 2,
+    "perturbations_per_sample": 3,
+    "noise_std": 0.01,
+    "ig_steps": 10,
+    "seed": 2026,
+    "accuracy": 1.0,
+    "cosine_similarity_mean": 0.9994796216487885,
+    "cosine_similarity_std": 5.0693750381469727e-05,
+    "attribution_difference_mean": 0.0002939035330200568,
+    "attribution_difference_std": 0.00014356708561535925,
+    "prediction_consistency_mean": 1.0,
+    "correct_prediction_group": {
+        "sample_count": 2,
+        "cosine_similarity_mean": 0.9994796216487885,
+        "attribution_difference_mean": 0.0002939035330200568,
+        "prediction_consistency_mean": 1.0
+    },
+    "incorrect_prediction_group": {
+        "sample_count": 0,
+        "cosine_similarity_mean": null,
+        "attribution_difference_mean": null,
+        "prediction_consistency_mean": null
+    }
+}

@@ -1,4 +1,6 @@
 
+import os
+import argparse
 from pathlib import Path
 
 import torch
@@ -6,24 +8,26 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from geoconcept_xai.checkpoint_utils import sha256_file
 from geoconcept_xai.models.geoconceptnet import (
     load_geoconceptnet_checkpoint,
 )
-from geoconcept_xai.explainability.data_loader import load_xai_batches
-from geoconcept_xai.explainability.gradcam import GeoConceptGradCAM
-
-
-CHECKPOINT_PATH = Path(
-    r"C:\Users\Meghana SH\Downloads\GeoConceptNet_Release"
-    r"\GeoConceptNet_Release\best_checkpoint.pt"
+from geoconcept_xai.explainability.data_loader import (
+    load_xai_batches,
+)
+from geoconcept_xai.explainability.gradcam import (
+    GeoConceptGradCAM,
 )
 
-OUTPUT_DIR = Path("reports/gradcam")
-OUTPUT_IMAGE = OUTPUT_DIR / "correct_vs_incorrect_validation.png"
-OUTPUT_CSV = OUTPUT_DIR / "correct_vs_incorrect_validation.csv"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DEFAULT_CHECKPOINT = (
+    PROJECT_ROOT / "checkpoints" / "best_checkpoint.pt"
+)
 
 
 def make_rgb(image):
+    # Sentinel-2 visible bands: R=B04, G=B03, B=B02
     rgb = image[[3, 2, 1]].transpose(1, 2, 0).copy()
 
     for channel in range(3):
@@ -40,87 +44,131 @@ def make_rgb(image):
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Compare Grad-CAM for correct and incorrect validation predictions."
+    )
+
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=Path(
+            os.environ.get(
+                "GEOCONCEPTNET_CHECKPOINT",
+                str(DEFAULT_CHECKPOINT),
+            )
+        ),
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=PROJECT_ROOT / "reports" / "gradcam",
+    )
+
+    parser.add_argument(
+        "--max-samples",
+        type=int,
+        default=1000,
+        help="Maximum validation samples to scan for correct and incorrect examples.",
+    )
+
+    args = parser.parse_args()
+
+    if not args.checkpoint.exists():
+        raise FileNotFoundError(
+            f"Checkpoint not found: {args.checkpoint}"
+        )
+
+    if args.max_samples < 1:
+        raise ValueError("max-samples must be positive.")
+
+    checkpoint_sha256 = sha256_file(args.checkpoint)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_image = (
+        args.output_dir / "correct_vs_incorrect_validation.png"
+    )
+
+    output_csv = (
+        args.output_dir / "correct_vs_incorrect_validation.csv"
+    )
+
     print("Loading trained GeoConceptNet checkpoint...")
 
     model, checkpoint = load_geoconceptnet_checkpoint(
-        CHECKPOINT_PATH
+        str(args.checkpoint)
     )
 
     class_names = checkpoint["metadata"]["class_names"]
 
     model.eval()
-    gradcam = GeoConceptGradCAM(model)
 
     correct_sample = None
     incorrect_sample = None
-
     sample_count = 0
 
-    try:
-        print("Searching validation split...")
+    print("Searching validation split...")
 
-        for images, labels, paths in load_xai_batches(
-            split_name="validation",
-            batch_size=1,
-        ):
-            input_tensor = torch.from_numpy(images).float()
-            true_class = int(labels[0])
+    for images, labels, paths in load_xai_batches(
+        split_name="validation",
+        batch_size=1,
+    ):
+        if sample_count >= args.max_samples:
+            break
 
-            with torch.no_grad():
-                output = model(input_tensor)
-                predicted_class = int(
-                    output.logits.argmax(dim=1).item()
-                )
+        input_tensor = torch.as_tensor(
+            images,
+            dtype=torch.float32,
+        )
 
-            sample_count += 1
+        true_class = int(labels[0])
 
-            if predicted_class == true_class and correct_sample is None:
-                print("Found correctly classified sample")
+        with torch.no_grad():
+            output = model(input_tensor)
+            predicted_class = int(
+                output.logits.argmax(dim=1).item()
+            )
 
-                correct_sample = {
-                    "image": images[0].copy(),
-                    "label": true_class,
-                    "prediction": predicted_class,
-                    "path": str(paths[0]),
-                }
+        sample_count += 1
 
-            elif predicted_class != true_class and incorrect_sample is None:
-                print("Found incorrectly classified sample")
+        sample = {
+            "image": images[0].copy(),
+            "label": true_class,
+            "prediction": predicted_class,
+            "path": str(paths[0]),
+        }
 
-                incorrect_sample = {
-                    "image": images[0].copy(),
-                    "label": true_class,
-                    "prediction": predicted_class,
-                    "path": str(paths[0]),
-                }
+        if predicted_class == true_class and correct_sample is None:
+            print("Found correctly classified sample.")
+            correct_sample = sample
 
-            if correct_sample is not None and incorrect_sample is not None:
-                break
+        elif predicted_class != true_class and incorrect_sample is None:
+            print("Found incorrectly classified sample.")
+            incorrect_sample = sample
 
-    finally:
-        gradcam.remove_hooks()
+        if correct_sample is not None and incorrect_sample is not None:
+            break
 
     print("Validation samples checked:", sample_count)
 
-    if correct_sample is None:
-        print("No correct prediction found.")
-        return
+    if correct_sample is None or incorrect_sample is None:
+        raise RuntimeError(
+            "Could not find both correct and incorrect predictions "
+            f"within {args.max_samples} validation samples."
+        )
 
-    if incorrect_sample is None:
-        print("No incorrect prediction found in scanned validation data.")
-        return
-
-    # Generate Grad-CAM maps with a fresh hook instance
     gradcam = GeoConceptGradCAM(model)
 
     try:
-        correct_tensor = torch.from_numpy(
-            correct_sample["image"][None, ...]
-        ).float()
+        correct_tensor = torch.as_tensor(
+            correct_sample["image"][None, ...],
+            dtype=torch.float32,
+        )
 
-        incorrect_tensor = torch.from_numpy(
-            incorrect_sample["image"][None, ...]
-        ).float()
+        incorrect_tensor = torch.as_tensor(
+            incorrect_sample["image"][None, ...],
+            dtype=torch.float32,
+        )
 
         correct_heatmap, _ = gradcam.generate(
             correct_tensor,
@@ -135,8 +183,8 @@ def main():
     finally:
         gradcam.remove_hooks()
 
-    correct_heatmap = correct_heatmap[0, 0].cpu().numpy()
-    incorrect_heatmap = incorrect_heatmap[0, 0].cpu().numpy()
+    correct_heatmap = correct_heatmap[0, 0].detach().cpu().numpy()
+    incorrect_heatmap = incorrect_heatmap[0, 0].detach().cpu().numpy()
 
     correct_rgb = make_rgb(correct_sample["image"])
     incorrect_rgb = make_rgb(incorrect_sample["image"])
@@ -173,9 +221,7 @@ def main():
         ax.axis("off")
 
     plt.tight_layout()
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    plt.savefig(OUTPUT_IMAGE, dpi=300, bbox_inches="tight")
+    plt.savefig(output_image, dpi=300, bbox_inches="tight")
     plt.close()
 
     records = []
@@ -191,21 +237,20 @@ def main():
             "predicted_class": class_names[sample["prediction"]],
             "true_class_index": sample["label"],
             "predicted_class_index": sample["prediction"],
+            "checkpoint": args.checkpoint.name,
+            "checkpoint_sha256": checkpoint_sha256,
+            "split": "validation",
+            "samples_scanned": sample_count,
         })
 
-    pd.DataFrame(records).to_csv(OUTPUT_CSV, index=False)
+    pd.DataFrame(records).to_csv(output_csv, index=False)
 
     print("\nGRAD-CAM COMPARISON COMPLETE")
     print("Correct sample:", correct_sample["path"])
-    print("True:", class_names[correct_sample["label"]])
-    print("Predicted:", class_names[correct_sample["prediction"]])
-
-    print("\nIncorrect sample:", incorrect_sample["path"])
-    print("True:", class_names[incorrect_sample["label"]])
-    print("Predicted:", class_names[incorrect_sample["prediction"]])
-
-    print("\nSaved visualization:", OUTPUT_IMAGE)
-    print("Saved sample details:", OUTPUT_CSV)
+    print("Incorrect sample:", incorrect_sample["path"])
+    print("Checkpoint:", args.checkpoint)
+    print("Saved visualization:", output_image)
+    print("Saved sample details:", output_csv)
 
 
 if __name__ == "__main__":

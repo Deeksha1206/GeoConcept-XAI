@@ -16,7 +16,7 @@ from scripts.preprocess_eurosat import (
 )
 
 # Original dataset location
-DATASET_ROOT = Path(r"D:\EuroSAT_MS\EuroSAT_MS")
+DATASET_ROOT = PROJECT_ROOT / "data" / "raw" / "eurosat_ms" / "EuroSAT_MS"
 
 
 def load_xai_batches(split_name="test", batch_size=1):

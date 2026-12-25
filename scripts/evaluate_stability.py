@@ -1,9 +1,13 @@
 
+import argparse
 import csv
+import json
 from pathlib import Path
 
+import numpy as np
 import torch
 
+from geoconcept_xai.checkpoint_utils import sha256_file
 from geoconcept_xai.models.geoconceptnet import (
     load_geoconceptnet_checkpoint,
 )
@@ -18,139 +22,243 @@ from geoconcept_xai.explainability.stability_metrics import (
 )
 
 
-CHECKPOINT_PATH = (
-    r"C:\Users\Meghana SH\Downloads\GeoConceptNet_Release"
-    r"\GeoConceptNet_Release\best_checkpoint.pt"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DEFAULT_CHECKPOINT = (
+    PROJECT_ROOT / "checkpoints" / "best_checkpoint.pt"
 )
 
-OUTPUT_PATH = Path(
-    "reports/explainability/stability_evaluation.csv"
+DEFAULT_OUTPUT = (
+    PROJECT_ROOT / "reports" / "explainability" / "stability"
 )
 
-NUM_IMAGES = 5
-IG_STEPS = 30
-NOISE_STD = 0.01
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Evaluate Integrated Gradients stability "
+        "on EuroSAT-MS samples using repeated perturbations."
+    )
 
-def extract_batch(batch):
-    if isinstance(batch, dict):
-        images = batch.get("images", batch.get("image"))
-        labels = batch.get("labels", batch.get("label"))
-    else:
-        images = batch[0]
-        labels = batch[1]
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=DEFAULT_CHECKPOINT,
+        help="Path to trained GeoConceptNet checkpoint.",
+    )
 
-    return images, labels
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help="Directory for CSV and JSON results.",
+    )
+
+    parser.add_argument(
+        "--split",
+        default="validation",
+        choices=["train", "validation", "test"],
+        help="Dataset split to evaluate.",
+    )
+
+    parser.add_argument(
+        "--samples",
+        type=int,
+        default=20,
+        help="Number of samples to evaluate.",
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=1,
+        help="Dataset loading batch size.",
+    )
+
+    parser.add_argument(
+        "--perturbations",
+        type=int,
+        default=20,
+        help="Number of noisy versions per image.",
+    )
+
+    parser.add_argument(
+        "--noise-std",
+        type=float,
+        default=0.01,
+        help="Gaussian noise standard deviation.",
+    )
+
+    parser.add_argument(
+        "--ig-steps",
+        type=int,
+        default=50,
+        help="Integrated Gradients steps.",
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=2026,
+        help="Random seed.",
+    )
+
+    return parser.parse_args()
 
 
 def main():
-    print("Loading GeoConceptNet checkpoint...")
+    args = parse_args()
 
-    model, checkpoint = load_geoconceptnet_checkpoint(
-        CHECKPOINT_PATH
+    if not args.checkpoint.exists():
+        raise FileNotFoundError(
+            f"Checkpoint not found: {args.checkpoint}\n"
+            "Use --checkpoint to provide the checkpoint path."
+        )
+    checkpoint_sha256 = sha256_file(args.checkpoint)
+
+    if args.samples < 1:
+        raise ValueError("--samples must be at least 1.")
+
+    if args.batch_size < 1:
+        raise ValueError("--batch-size must be at least 1.")
+
+    if args.perturbations < 1:
+        raise ValueError("--perturbations must be at least 1.")
+
+    if args.noise_std < 0:
+        raise ValueError("--noise-std cannot be negative.")
+
+    if args.ig_steps < 1:
+        raise ValueError("--ig-steps must be at least 1.")
+
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+
+    model, _ = load_geoconceptnet_checkpoint(
+        str(args.checkpoint)
     )
 
     model.eval()
 
-    device = next(model.parameters()).device
+    class_names = checkpoint["metadata"]["class_names"]
 
-    print("Loading validation samples...")
+    ig = GeoConceptIntegratedGradients(model)
 
-    loader = load_xai_batches(
-        split_name="validation",
-        batch_size=1,
-    )
+    detailed_results = []
+    sample_count = 0
 
-    explainer = GeoConceptIntegratedGradients(model)
+    print("Starting stability evaluation")
+    print("Checkpoint:", args.checkpoint)
+    print("Split:", args.split)
+    print("Samples requested:", args.samples)
+    print("Perturbations per sample:", args.perturbations)
+    print("IG steps:", args.ig_steps)
+    print("Seed:", args.seed)
 
-    results = []
+    for images, labels, paths in load_xai_batches(
+        split_name=args.split,
+        batch_size=args.batch_size,
+    ):
 
-    print("Evaluating explanation stability...")
+        for index in range(len(images)):
 
-    for image_index, batch in enumerate(loader):
+            if sample_count >= args.samples:
+                break
 
-        if image_index >= NUM_IMAGES:
+            image = torch.from_numpy(
+                images[index:index + 1]
+            ).float()
+
+            label = int(labels[index])
+
+            with torch.no_grad():
+                logits = model(image).logits
+
+            predicted_class = int(
+                logits.argmax(dim=1).item()
+            )
+
+            # Explain the original model prediction.
+            target_class = predicted_class
+
+            result = evaluate_perturbation_sensitivity(
+                model=model,
+                image=image,
+                explainer=ig,
+                class_idx=target_class,
+                noise_std=args.noise_std,
+                n_steps=args.ig_steps,
+                n_perturbations=args.perturbations,
+                seed=args.seed + sample_count,
+                label=label,
+            )
+
+            sample_record = {
+                "sample_index": sample_count,
+                "image_path": str(paths[index]),
+                "split": args.split,
+                "true_label": label,
+                "true_class": class_names[label],
+                "predicted_label": predicted_class,
+                "predicted_class": class_names[predicted_class],
+                "correct_prediction": predicted_class == label,
+                "target_class": target_class,
+                "target_class_name": class_names[target_class],
+                "perturbation_count": args.perturbations,
+                "noise_std": args.noise_std,
+                "ig_steps": args.ig_steps,
+                "seed": args.seed + sample_count,
+                "prediction_consistency_rate": (
+                    result["prediction_consistency_rate"]
+                ),
+                "cosine_similarity_mean": (
+                    result["cosine_similarity_mean"]
+                ),
+                "cosine_similarity_std": (
+                    result["cosine_similarity_std"]
+                ),
+                "attribution_difference_mean": (
+                    result["attribution_difference_mean"]
+                ),
+                "attribution_difference_std": (
+                    result["attribution_difference_std"]
+                ),
+                "original_ig_delta": result["original_ig_delta"],
+            }
+
+            detailed_results.append(sample_record)
+
+            print(
+                f"[{sample_count + 1}/{args.samples}] "
+                f"{class_names[label]} -> "
+                f"{class_names[predicted_class]} | "
+                f"Correct: {predicted_class == label} | "
+                f"Cosine: "
+                f"{result['cosine_similarity_mean']:.4f} | "
+                f"Consistency: "
+                f"{result['prediction_consistency_rate']:.4f}"
+            )
+
+            sample_count += 1
+
+        if sample_count >= args.samples:
             break
 
-        images, labels = extract_batch(batch)
-
-        images = torch.as_tensor(
-            images,
-            dtype=torch.float32,
-            device=device,
-        )
-
-        labels = torch.as_tensor(
-            labels,
-            dtype=torch.long,
-            device=device,
-        )
-
-        if images.ndim == 3:
-            images = images.unsqueeze(0)
-
-        if labels.ndim == 0:
-            labels = labels.unsqueeze(0)
-
-        image = images[:1]
-
-        true_class = int(labels[0].item())
-
-        metrics = evaluate_perturbation_sensitivity(
-            model=model,
-            image=image,
-            explainer=explainer,
-            noise_std=NOISE_STD,
-            n_steps=IG_STEPS,
-        )
-
-        results.append({
-            "image_index": image_index + 1,
-            "true_class": true_class,
-            "original_prediction": metrics[
-                "original_prediction"
-            ],
-            "perturbed_prediction": metrics[
-                "perturbed_prediction"
-            ],
-            "prediction_consistent": metrics[
-                "prediction_consistent"
-            ],
-            "cosine_similarity": metrics[
-                "cosine_similarity"
-            ],
-            "attribution_difference": metrics[
-                "attribution_difference"
-            ],
-            "original_ig_delta": metrics[
-                "original_ig_delta"
-            ],
-            "perturbed_ig_delta": metrics[
-                "perturbed_ig_delta"
-            ],
-            "noise_std": metrics["noise_std"],
-        })
-
-        print(
-            f"Image {image_index + 1}: "
-            f"True={true_class}, "
-            f"Original={metrics['original_prediction']}, "
-            f"Perturbed={metrics['perturbed_prediction']}, "
-            f"Similarity={metrics['cosine_similarity']:.4f}, "
-            f"Difference={metrics['attribution_difference']:.4f}"
-        )
-
-    if not results:
+    if not detailed_results:
         raise RuntimeError(
-            "No validation images were evaluated."
+            "No samples were evaluated. Check dataset and split."
         )
 
-    OUTPUT_PATH.parent.mkdir(
+    args.output_dir.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    with OUTPUT_PATH.open(
+    csv_path = args.output_dir / "stability_results.csv"
+    json_path = args.output_dir / "stability_summary.json"
+
+    fieldnames = list(detailed_results[0].keys())
+
+    with csv_path.open(
         "w",
         newline="",
         encoding="utf-8",
@@ -158,35 +266,135 @@ def main():
 
         writer = csv.DictWriter(
             file,
-            fieldnames=results[0].keys(),
+            fieldnames=fieldnames,
         )
 
         writer.writeheader()
-        writer.writerows(results)
+        writer.writerows(detailed_results)
 
-    mean_similarity = sum(
-        row["cosine_similarity"]
-        for row in results
-    ) / len(results)
+    cosine_values = np.array([
+        row["cosine_similarity_mean"]
+        for row in detailed_results
+    ])
 
-    mean_difference = sum(
-        row["attribution_difference"]
-        for row in results
-    ) / len(results)
+    difference_values = np.array([
+        row["attribution_difference_mean"]
+        for row in detailed_results
+    ])
 
-    prediction_consistency = sum(
-        row["prediction_consistent"]
-        for row in results
-    ) / len(results)
+    consistency_values = np.array([
+        row["prediction_consistency_rate"]
+        for row in detailed_results
+    ])
 
-    print("\nStability Evaluation Summary")
-    print("---------------------------")
-    print(f"Images Evaluated: {len(results)}")
-    print(f"Mean Cosine Similarity: {mean_similarity:.4f}")
-    print(f"Mean Attribution Difference: {mean_difference:.4f}")
-    print(f"Prediction Consistency: {prediction_consistency:.2%}")
+    correct_rows = [
+        row for row in detailed_results
+        if row["correct_prediction"]
+    ]
 
-    print(f"\nSaved results to: {OUTPUT_PATH}")
+    incorrect_rows = [
+        row for row in detailed_results
+        if not row["correct_prediction"]
+    ]
+
+    def group_summary(rows):
+        if not rows:
+            return {
+                "sample_count": 0,
+                "cosine_similarity_mean": None,
+                "attribution_difference_mean": None,
+                "prediction_consistency_mean": None,
+            }
+
+        return {
+            "sample_count": len(rows),
+            "cosine_similarity_mean": float(
+                np.mean([
+                    row["cosine_similarity_mean"]
+                    for row in rows
+                ])
+            ),
+            "attribution_difference_mean": float(
+                np.mean([
+                    row["attribution_difference_mean"]
+                    for row in rows
+                ])
+            ),
+            "prediction_consistency_mean": float(
+                np.mean([
+                    row["prediction_consistency_rate"]
+                    for row in rows
+                ])
+            ),
+        }
+
+    summary = {
+        "experiment": "Integrated Gradients Stability Evaluation",
+        "checkpoint": args.checkpoint.name,
+        "checkpoint_sha256": checkpoint_sha256,
+        "split": args.split,
+        "sample_count": len(detailed_results),
+        "perturbations_per_sample": args.perturbations,
+        "noise_std": args.noise_std,
+        "ig_steps": args.ig_steps,
+        "seed": args.seed,
+        "accuracy": float(
+            np.mean([
+                row["correct_prediction"]
+                for row in detailed_results
+            ])
+        ),
+        "cosine_similarity_mean": float(
+            cosine_values.mean()
+        ),
+        "cosine_similarity_std": float(
+            cosine_values.std()
+        ),
+        "attribution_difference_mean": float(
+            difference_values.mean()
+        ),
+        "attribution_difference_std": float(
+            difference_values.std()
+        ),
+        "prediction_consistency_mean": float(
+            consistency_values.mean()
+        ),
+        "correct_prediction_group": group_summary(
+            correct_rows
+        ),
+        "incorrect_prediction_group": group_summary(
+            incorrect_rows
+        ),
+    }
+
+    with json_path.open(
+        "w",
+        encoding="utf-8",
+    ) as file:
+
+        json.dump(
+            summary,
+            file,
+            indent=4,
+        )
+
+    print("\nSTABILITY EVALUATION COMPLETED")
+    print("Evaluated samples:", len(detailed_results))
+    print("Accuracy:", summary["accuracy"])
+    print(
+        "Mean cosine similarity:",
+        summary["cosine_similarity_mean"],
+    )
+    print(
+        "Mean attribution difference:",
+        summary["attribution_difference_mean"],
+    )
+    print(
+        "Mean prediction consistency:",
+        summary["prediction_consistency_mean"],
+    )
+    print("CSV saved:", csv_path)
+    print("JSON saved:", json_path)
 
 
 if __name__ == "__main__":
