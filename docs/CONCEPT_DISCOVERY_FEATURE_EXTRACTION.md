@@ -6,6 +6,15 @@ This interface extracts model representations from a trained GeoConceptNet check
 It does not cluster features, discover concepts, or inspect the test split for method
 selection.
 
+The supplied release checkpoint evaluated for this project had recorded
+manifest, split-metadata, and normalization hashes that do not match the current
+verified data. The strict concept-integration loader must not treat it as a
+provenance-compatible real feature source. Checkpoint weights are excluded from
+Git; the release path exists only when the archive is locally extracted. No
+Phase 5 feature arrays are present in this checkout. Member 2's reported
+experiments are documented separately, but their raw outputs are not available
+here for independent reproduction.
+
 An untrained or synthetic checkpoint is valid only for shape, determinism, and CPU
 smoke tests. It must not be presented as learned concept evidence.
 
@@ -28,7 +37,11 @@ Band and spatial attention tensors are diagnostic metadata, not validated explan
 
 ## Real execution
 
-Member 1 must first provide a trained GeoConceptNet `.pt` checkpoint. Then run:
+First obtain a trained GeoConceptNet `.pt` checkpoint whose architecture,
+manifest, split-metadata, and normalization provenance pass the strict
+integration checks. The currently supplied release checkpoint does not meet
+the current data-provenance checks. After a compatible checkpoint is available,
+run:
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\extract_geoconceptnet_features.py --checkpoint C:\path\to\member1\best_checkpoint.pt --batch-size 8 --cpu-threads 4 --seed 20261214

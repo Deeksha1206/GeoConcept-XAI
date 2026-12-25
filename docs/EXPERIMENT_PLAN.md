@@ -2,7 +2,7 @@
 
 ## Status
 
-This plan distinguishes completed work from future experiments. EuroSAT-MS v2, the approved split, preprocessing, and the conventional CNN baseline are implemented. The concept-based, explainability, counterfactual, and broader geographic-reliability experiments remain planned; define their protocols and acceptance criteria before examining their test outcomes.
+This plan distinguishes implementation, reported experiments, and unvalidated claims. EuroSAT-MS v2, the approved split, preprocessing, the conventional CNN baseline, GeoConceptNet training/evaluation code, concept-discovery components, explanation evaluators, and SQLite evidence-graph storage are implemented. Member 2 and explainability experiment results are documented, but raw concept artifacts are absent from this checkout and selected explanation results are preliminary. Counterfactual generation and broader geographic generalization remain planned. The supplied GeoConceptNet current-split evaluation is unverified because checkpoint provenance hashes mismatch.
 
 ## Completed Phase 3 baseline
 
@@ -18,10 +18,11 @@ This plan distinguishes completed work from future experiments. EuroSAT-MS v2, t
 2. **Completed: split and leakage checks** — the approved manifest is reproducibly generated and verified using transformed TIFF footprint geometry.
 3. **Completed: train-only preprocessing** — train-pixel normalization parameters are recorded and applied unchanged to validation/test.
 4. **Completed: conventional reference baseline** — one CPU run was trained, validation-selected, and evaluated on the held-out test samples.
-5. **Future: model comparisons** — compare the baseline with the proposed spectral-spatial model using the same data protocol.
-6. **Future: concept and explanation analysis** — evaluate concept consistency and explanation faithfulness using a predeclared protocol.
-7. **Future: counterfactual study** — evaluate target change, magnitude, data validity, and plausibility; report failures as well as successes.
-8. **Future: broader geographic analysis** — require a design and provenance that support claims beyond the current sample-level spatial separation.
+5. **Implemented and reported: concept discovery** — feature extraction, clustering, prototypes, CAV/TCAV-style analysis, and geographic stability code exist. Member 2 reports real runs; raw Phase 5–8 outputs are absent here, so findings are not independently reproduced and do not establish semantic validity.
+6. **Implemented, preliminary: explanation analysis** — Integrated Gradients, Grad-CAM, LIME, SHAP, faithfulness, and stability code and selected results exist. Small samples and limited perturbations do not establish general faithfulness.
+7. **Future: counterfactual study** — implement and evaluate target change, magnitude, data validity, and plausibility; report failures as well as successes.
+8. **Future: controlled model comparison** — the current GeoConceptNet checkpoint has mismatched provenance, so its scores cannot support a controlled comparison with the baseline. A future comparison requires provenance-compatible checkpoints and a frozen protocol.
+9. **Future: broader geographic analysis** — require a design and provenance that support claims beyond the current sample-level spatial separation.
 
 ## Planned comparisons and ablations
 
@@ -30,7 +31,7 @@ To be finalized after task definition:
 - simple baseline versus compact spectral-spatial model;
 - spectral-only versus spatial-context variant, if valid for the selected data;
 - selected model components or preprocessing choices, changed one at a time where feasible;
-- concept/explanation stability across seeds or geographic folds;
+- follow-up concept/explanation stability across seeds or geographic folds, with reproducible raw outputs;
 - counterfactual constraints or generation approaches under a common validity protocol.
 
 Avoid an unnecessarily large hyperparameter search on CPU. Record why a comparison is included and which conclusion it can support.

@@ -1,5 +1,12 @@
 ﻿# Member 2 - Final Experiment Results
 
+The figures below are the results reported for Member 2's experiments. The
+corresponding raw Phase 5–8 feature, clustering, CAV, and stability artifacts
+are not present under `reports/concept_discovery` in the current checkout, so
+these results have not been independently reproduced here. Treat them as
+documented experimental findings, not proof that candidate concepts are
+semantically valid, causal, or generally stable.
+
 ## Dataset
 - Training: 18,796
 - Validation: 4,103

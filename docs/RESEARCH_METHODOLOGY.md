@@ -2,7 +2,7 @@
 
 ## Status
 
-This document defines the research workflow. Dataset auditing, the approved spatially separated sample-level split, train-only preprocessing, and the conventional CNN baseline are implemented and recorded. The GeoConceptNet architecture is implemented and smoke-tested, but has not been trained. Concept discovery and validated explanation/counterfactual methods remain future work.
+This document defines the research workflow. Dataset auditing, the approved spatially separated sample-level split, train-only preprocessing, and the conventional CNN baseline are implemented and recorded. GeoConceptNet's architecture and training pipeline are implemented; a supplied trained release checkpoint has also been evaluated against the current test rows without retraining. Its manifest, split-metadata, and normalization hashes mismatch current verified artifacts, so those metrics are unverified and are not a verified held-out estimate or controlled comparison. Concept-discovery and explanation components are implemented, and Member 2/selected explainability experiments are documented; raw concept artifacts are absent from this checkout, and these experiments do not establish semantic concept validity or general explanation faithfulness. Counterfactual generation remains unimplemented.
 
 ## Research questions
 
@@ -30,13 +30,13 @@ The split is designated `spatially_separated_sample_level`; it is not source-sce
 
 ### 3. Train compact baselines
 
-Begin with a simple reference method and a small spectral-spatial candidate. The conventional EuroSAT-MS CNN baseline uses all 13 channels, three Conv-BatchNorm-ReLU-MaxPool stages with widths 8/16/32, global average pooling, dropout, and a 10-class linear head. Its seed, batch size, AdamW and cross-entropy settings, CPU thread count, epoch limit, and early-stopping rule are recorded in [baseline_cnn.json](../configs/baseline_cnn.json). The separate GeoConceptNet architecture is defined in [geoconceptnet.json](../configs/geoconceptnet.json) and described in [System architecture](SYSTEM_ARCHITECTURE.md). It combines a per-pixel 1D spectral CNN with band attention, a lightweight residual spatial encoder with spatial attention, gated bidirectional cross-attention, and a Transformer encoder over aligned 16x16 spatial tokens. It has not been trained; its synthetic forward/backward benchmark is not a training result. Attention weights are not treated as validated explanations.
+Begin with a simple reference method and a small spectral-spatial candidate. The conventional EuroSAT-MS CNN baseline uses all 13 channels, three Conv-BatchNorm-ReLU-MaxPool stages with widths 8/16/32, global average pooling, dropout, and a 10-class linear head. Its seed, batch size, AdamW and cross-entropy settings, CPU thread count, epoch limit, and early-stopping rule are recorded in [baseline_cnn.json](../configs/baseline_cnn.json). The separate GeoConceptNet architecture is defined in [geoconceptnet.json](../configs/geoconceptnet.json) and described in [System architecture](SYSTEM_ARCHITECTURE.md). It combines a per-pixel 1D spectral CNN with band attention, a lightweight residual spatial encoder with spatial attention, gated bidirectional cross-attention, and a Transformer encoder over aligned 16x16 spatial tokens. A supplied release checkpoint has weights for this architecture, but it was not retrained for the current evaluation. The synthetic forward/backward benchmark is not a training result. Attention weights are not treated as validated explanations.
 
-Record seeds, configuration, software versions, hardware, runtime, and model-selection rule. For future GeoConceptNet experiments, use the same approved split and train-only normalization, select checkpoints using validation only, and reserve the test split for one final evaluation after model selection. Do not tune against test results. No GeoConceptNet training or test evaluation has occurred.
+Record seeds, configuration, software versions, hardware, runtime, and model-selection rule. For future GeoConceptNet experiments, use the same approved split and train-only normalization, select checkpoints using validation only, and reserve the test split for one final evaluation after model selection. Do not tune against test results. The supplied release checkpoint has a current-row evaluation documented in [GeoConceptNet evaluation](GEOCONCEPTNET_EVALUATION.md), but its provenance mismatches prevent interpreting those metrics as verified held-out performance.
 
-### 4. Discover and validate concepts
+### 4. Discover and validate concepts (implementation present; evidence limited)
 
-Choose a concept discovery approach after inspecting data and model representations. Treat discovered groups as candidate concepts. Evaluate coherence, coverage, sensitivity to seed and sample choice, and persistence across geographic splits. Where human naming is used, record the annotation procedure and disagreement rather than presenting labels as objective ground truth.
+Feature extraction, clustering, prototype selection, CAV/TCAV-style analysis, and geographic stability components are implemented. [Member 2's final results](MEMBER2_FINAL_RESULTS.md) records real experimental findings, but the raw Phase 5–8 outputs are not present in this checkout and have not been independently reproduced here. Treat groups as candidate concepts: the reported metrics do not establish semantic validity or causality. Follow-up work should evaluate coherence, coverage, seed/sample sensitivity, and geographic stability from provenance-compatible artifacts. Where human naming is used, record the annotation procedure and disagreement rather than presenting labels as objective ground truth.
 
 ### 5. Generate and evaluate explanations
 
@@ -46,9 +46,9 @@ Choose explanation methods suited to the model and prediction task. Define what 
 
 Define the counterfactual target and distance/minimality measure before evaluation. Enforce data validity and task-specific spectral and spatial constraints; state which constraints are empirical versus assumed. Measure target-change success, magnitude of change, validity, and plausibility using declared checks. Include failed or infeasible cases to avoid selection bias. A model counterfactual is not automatically a causal or actionable real-world intervention.
 
-### 7. Build the evidence graph
+### 7. Preserve evidence in the graph (storage implemented; completeness unvalidated)
 
-Link stable identifiers for input sample, geographic split, preprocessing version, model/checkpoint, prediction, candidate concepts, explanation, counterfactual, and metrics. The graph should make it possible to trace a reported claim to the exact data and settings. Select graph schema/storage only when requirements are clear; retain a portable export where feasible.
+The repository implements SQLite tables and registration functions for datasets, splits, models, runs, artifacts, metrics, geographic results, calibration, uncertainty, and typed evidence links. The API exposes run/evidence records. This provides provenance storage, not proof that every research claim is completely or correctly represented. Audit graph coverage and relationship semantics before treating the graph as a validated knowledge representation; retain portable exports where feasible.
 
 ### 8. Assess geographic reliability
 

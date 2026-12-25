@@ -84,10 +84,15 @@ exercise row alignment and geography fields. They do not use a trained
 GeoConceptNet checkpoint or produce research findings. Synthetic reports are
 implementation checks, not scientific evidence.
 
-## Future real command
+## Real-run status and command
 
-Only run after Member 1 supplies a verified trained checkpoint and Phase 5/6
-real artifacts exist:
+Member 2's results record reports geographic concept-stability experiments.
+The underlying Phase 5/6 outputs are not present under
+`reports/concept_discovery` in this checkout, so those results are not
+independently reproducible here. A new real run requires provenance-compatible
+feature and clustering artifacts; the supplied release checkpoint currently
+has mismatched manifest/split/normalization hashes and must not be treated as
+validated input for the current data.
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run_geographic_concept_stability.py --feature-dir .\reports\concept_discovery\geoconceptnet_features --clustering-dir .\reports\concept_discovery\kmeans --output-dir .\reports\concept_discovery\geographic_stability --config .\configs\geographic_concept_stability.json --representation fused
