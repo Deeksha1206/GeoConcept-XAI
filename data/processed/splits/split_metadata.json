@@ -26,7 +26,7 @@
     "numpy": "2.5.5",
     "proj": "9.8.1",
     "pyproj": "3.8.0",
-    "python": "3.14.0",
+    "python": "3.12.10",
     "shapely": "2.2.0"
   },
   "split": {
@@ -56,7 +56,7 @@
       "Footprint boundaries are densified at a maximum 5 m source-CRS step before reprojection to represent transformed edges closely.",
       "No acquisition dates or source-scene provenance are available."
     ],
-    "manifest_sha256": "f0de68e0edd3873b9a909f1f29e0ab925debcadfbdc8546ee7aae21158453988",
+    "manifest_sha256": "bb8093724e0459bf351789e9772d14d8e73799cbb9a0bd568898b1045a1586a0",
     "per_class_counts": {
       "test": {
         "AnnualCrop": 450,

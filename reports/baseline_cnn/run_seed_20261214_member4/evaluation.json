@@ -1,0 +1,227 @@
+{
+  "accuracy": 0.9041697147037308,
+  "balanced_accuracy": 0.9038871488895891,
+  "best_checkpoint": {
+    "epoch": 8,
+    "path": "best_checkpoint.pt",
+    "validation_loss": 0.3085894226610693,
+    "validation_macro_f1": 0.9063424579753538
+  },
+  "confusion_matrix": {
+    "class_order": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "rows_true_columns_predicted": [
+      [
+        416,
+        0,
+        6,
+        3,
+        0,
+        3,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        420,
+        10,
+        0,
+        0,
+        19,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        38,
+        336,
+        6,
+        5,
+        13,
+        12,
+        0,
+        37,
+        2
+      ],
+      [
+        2,
+        2,
+        12,
+        293,
+        22,
+        7,
+        7,
+        19,
+        11,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        16,
+        354,
+        0,
+        0,
+        4,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        4,
+        8,
+        0,
+        277,
+        3,
+        0,
+        3,
+        0
+      ],
+      [
+        29,
+        0,
+        17,
+        5,
+        0,
+        0,
+        353,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        17,
+        0,
+        3,
+        427,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        365,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        467
+      ]
+    ]
+  },
+  "dataset_split": "test",
+  "limitations": [
+    "Evaluation is on the approved spatially_separated_sample_level split; it is not source-scene-independent or a contiguous unseen-region holdout.",
+    "The CNN is a conventional baseline; it does not implement GeoConceptNet, concept discovery, explanations, or counterfactuals.",
+    "Deterministic settings and fixed seeds support repeatability on the recorded software/hardware stack; bitwise identity across different platforms is not guaranteed."
+  ],
+  "macro_f1": 0.9010685231749495,
+  "per_class": {
+    "AnnualCrop": {
+      "f1": 0.9203539823008849,
+      "precision": 0.9162995594713657,
+      "recall": 0.9244444444444444,
+      "support": 450
+    },
+    "Forest": {
+      "f1": 0.9230769230769231,
+      "precision": 0.9130434782608695,
+      "recall": 0.9333333333333333,
+      "support": 450
+    },
+    "HerbaceousVegetation": {
+      "f1": 0.8028673835125448,
+      "precision": 0.8704663212435233,
+      "recall": 0.7450110864745011,
+      "support": 451
+    },
+    "Highway": {
+      "f1": 0.8253521126760563,
+      "precision": 0.8746268656716418,
+      "recall": 0.7813333333333333,
+      "support": 375
+    },
+    "Industrial": {
+      "f1": 0.9147286821705426,
+      "precision": 0.8872180451127819,
+      "recall": 0.944,
+      "support": 375
+    },
+    "Pasture": {
+      "f1": 0.8949919224555735,
+      "precision": 0.8683385579937304,
+      "recall": 0.9233333333333333,
+      "support": 300
+    },
+    "PermanentCrop": {
+      "f1": 0.8759305210918115,
+      "precision": 0.8825,
+      "recall": 0.8694581280788177,
+      "support": 406
+    },
+    "Residential": {
+      "f1": 0.9467849223946785,
+      "precision": 0.9446902654867256,
+      "recall": 0.9488888888888889,
+      "support": 450
+    },
+    "River": {
+      "f1": 0.9182389937106918,
+      "precision": 0.8690476190476191,
+      "recall": 0.9733333333333334,
+      "support": 375
+    },
+    "SeaLake": {
+      "f1": 0.9883597883597883,
+      "precision": 0.9810924369747899,
+      "recall": 0.9957356076759062,
+      "support": 469
+    }
+  },
+  "profile": {
+    "best_epoch": 8,
+    "mean_epoch_seconds": 379.7133629500051,
+    "memory_method": "Windows GetProcessMemoryInfo",
+    "model_trainable_parameters": 7138,
+    "peak_working_set_bytes": 603852800,
+    "training_epochs_completed": 10,
+    "training_validation_wall_seconds": 3797.218216100009
+  },
+  "test_evaluated_once": true,
+  "test_evaluation_after_best_validation_checkpoint": true,
+  "test_sample_count": 4101
+}

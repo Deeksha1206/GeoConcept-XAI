@@ -1,0 +1,3447 @@
+{
+  "artifacts": {
+    "predictions_csv": "reports\\member4\\test_predictions.csv",
+    "summary_json": "reports\\member4\\evaluation_summary.json"
+  },
+  "calibration": {
+    "brier_score": 0.1508065892975247,
+    "calibration_bins": [
+      {
+        "accuracy": 0.6666666666666666,
+        "bin_index": 3,
+        "lower_bound": 0.2,
+        "mean_confidence": 0.23844887812932333,
+        "sample_count": 3,
+        "upper_bound": 0.26666666666666666
+      },
+      {
+        "accuracy": 0.4,
+        "bin_index": 4,
+        "lower_bound": 0.26666666666666666,
+        "mean_confidence": 0.29875819981098173,
+        "sample_count": 10,
+        "upper_bound": 0.3333333333333333
+      },
+      {
+        "accuracy": 0.34782608695652173,
+        "bin_index": 5,
+        "lower_bound": 0.3333333333333333,
+        "mean_confidence": 0.36661231906517694,
+        "sample_count": 46,
+        "upper_bound": 0.4
+      },
+      {
+        "accuracy": 0.5053763440860215,
+        "bin_index": 6,
+        "lower_bound": 0.4,
+        "mean_confidence": 0.43747643084936244,
+        "sample_count": 93,
+        "upper_bound": 0.4666666666666667
+      },
+      {
+        "accuracy": 0.6477987421383647,
+        "bin_index": 7,
+        "lower_bound": 0.4666666666666667,
+        "mean_confidence": 0.5006656161269302,
+        "sample_count": 159,
+        "upper_bound": 0.5333333333333333
+      },
+      {
+        "accuracy": 0.6126760563380281,
+        "bin_index": 8,
+        "lower_bound": 0.5333333333333333,
+        "mean_confidence": 0.5650960412663473,
+        "sample_count": 142,
+        "upper_bound": 0.6
+      },
+      {
+        "accuracy": 0.7643979057591623,
+        "bin_index": 9,
+        "lower_bound": 0.6,
+        "mean_confidence": 0.6339575523481319,
+        "sample_count": 191,
+        "upper_bound": 0.6666666666666666
+      },
+      {
+        "accuracy": 0.7912621359223301,
+        "bin_index": 10,
+        "lower_bound": 0.6666666666666666,
+        "mean_confidence": 0.7041392410264432,
+        "sample_count": 206,
+        "upper_bound": 0.7333333333333333
+      },
+      {
+        "accuracy": 0.8523206751054853,
+        "bin_index": 11,
+        "lower_bound": 0.7333333333333333,
+        "mean_confidence": 0.7675962908358513,
+        "sample_count": 237,
+        "upper_bound": 0.8
+      },
+      {
+        "accuracy": 0.921875,
+        "bin_index": 12,
+        "lower_bound": 0.8,
+        "mean_confidence": 0.8344816945493221,
+        "sample_count": 320,
+        "upper_bound": 0.8666666666666667
+      },
+      {
+        "accuracy": 0.9464285714285714,
+        "bin_index": 13,
+        "lower_bound": 0.8666666666666667,
+        "mean_confidence": 0.9037103132477828,
+        "sample_count": 560,
+        "upper_bound": 0.9333333333333333
+      },
+      {
+        "accuracy": 0.9901593252108716,
+        "bin_index": 14,
+        "lower_bound": 0.9333333333333333,
+        "mean_confidence": 0.9790551501004184,
+        "sample_count": 2134,
+        "upper_bound": 1.0
+      }
+    ],
+    "ece": 0.04344110072778218,
+    "num_bins": 15,
+    "sample_count": 4101
+  },
+  "checkpoint": "reports\\baseline_cnn\\run_seed_20261214_member4\\best_checkpoint.pt",
+  "component_count": 473,
+  "dataset_split": "test",
+  "geographic_results": [
+    {
+      "accuracy": null,
+      "component_id": "cmp_0004d9321a7bff22522295bbe75f4f5a8a5a84e94865ff6fcc610659e934e0d3",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0005dc760aeb6b717cfd3b8915bb6ea24fed1057960eb5d63b3a35ba8299b6cc",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_00383af494d3fc006e96d1d0bc9fcaba4ccb339b8aae930a29b9d2aa32463a22",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0286c04d5b9f87555f5d8eb311cd3976ab8c687ac86e55e65b6b6623df402b2e",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_03cb9a135daf5c09b1000b147d27a49bc20e6443a33a12c5b26728d4a699f8be",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_03e02c5e8bca63bbdd7f01482d0bcf42a441bbe91f1834d7316a384ab8581eb1",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_044fdfb1a0ba480b74329cd1f53af914a04c3521960a54b05812c31da6bf7b2d",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0580a0c028cff0b9454644699a48ae4abe1df45f975b2f947c2f8d4f6b5c6dfb",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_077151e5ab2a3055d63640860a4a3a0aa2a86f8180e8ae8b69e794663e05a921",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_08b808d2c112518ad4bc4a3c06a21afe08f01336a27ce560813fa0ed33ab20f2",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_091e6e93fa50c15397e977e07f5dfdb28b3c319f4c930820b38a463dcd982a21",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0a3bcf0129794ff25fe3655147e64eab2cb7fcf7c5768f6491acf86e80b4a9b3",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0a735b5d049b79820e909f5faa2ca2d956029c3971bcef0b09a73ed255b07710",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0a75c9f4eeeab4642b8389c2cd9fb9a48c4f69c62d9003abdb1bb6eea504d02a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0aca018ff5ca8b7f11da8db8a8e500d9907ce3bdb5b9419ca14b9f9d197e60d5",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0adfff945ba097a26bdc6a66b905c51585419bbb6bd4e6656b2286569fd1e4eb",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0b046d4b754ced55f77ec297a8c5dfe4e94a43c2da22f87847c8d44965e0967b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0b0729f073389c2614c609d83e1a8c2ad6f46cedcde47f23932ebd3f55d82391",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0b96e9b0ecdc132b8fbe544aa9ef655c81027424b1007ea184e4c18bfc75d1f8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0c1b8e358629d2d0255ec0696cfbabac8eb2781477b68b4dc4512cb0ce2872ba",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9090909090909091,
+      "component_id": "cmp_0c9b28e86359841302e2a84054d648d9ed864e0d7b76791222a0b53e894d65cb",
+      "macro_f1": 0.26571428571428574,
+      "sample_count": 11,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0ce2533f5ddbd79a16b1f5b7a1739620161443b895f2b0d4ce7ec167c25b07bc",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0d94413884970fd7bc82e4320afb6b867a5a429a4c8db7fd8a756dd308ae34bb",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0db2bd48f1173161578175ded6f44185a16dd6bfb1e6cb242f1840f67320e356",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0ddd337fbf50cc20fdf71d95e355d374f5aa73467e6eff0df5bccf01967ac802",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0e5c440c58d60e574c5b1a281b0e9d48db693e6a9c4ba15230801c5e711f1fa4",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0eba687fb1827d3d75d1b778924208ac28ec9b809e4d405e1e601dcbf9f4b77c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0eee5fd527333665a3ecff898bf2626c56c86de48909330f61ff25f47caf0553",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.5714285714285714,
+      "component_id": "cmp_0f0030ad8c8bd77724e02c504c4173ace92a304a4dde43bee20535e03b573225",
+      "macro_f1": 0.20681818181818185,
+      "sample_count": 21,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_0fe27fca7761c396bf13075c9e1446d3bdb2018e25e8e4bd567835eb66aa2205",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9032258064516129,
+      "component_id": "cmp_10cac4d2c247ff949f7e5d29d39c30c80e9be1a6f1ddcd6c69cf4993e0162b34",
+      "macro_f1": 0.2607142857142857,
+      "sample_count": 31,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_124dfd1d675355d553d25f445e3b2720f64b795e2b58dbf8ef074838686b53b8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_126994da7a29090e49ddc841cd850f778298bcf21e1e207c7683eadb1982a7f8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_131a1b44f6c8502378ea6df7adb03db2a360cd8392dfa6a1695199658159e6db",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_13679ec00e64156b470590458a58cd7298b09c8512bd935b1d4d6583b5cb8c72",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_137031212df3cb23dc27895830de0aede4a996647d7ed53db2f4d0f32165fa43",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.8,
+      "component_id": "cmp_14600d6ebaadc756e68617974496400a35d6a4ded5b18d8efc56153b1c5c8fb6",
+      "macro_f1": 0.19333333333333333,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_150040dc05202786ff5a5b8e9918c6a7392015c2869ff663802613b9ce0c2699",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9090909090909091,
+      "component_id": "cmp_15331429ca6493e4a253efb2236cf236287b0cb79bd792fb30abdc744e20fa1c",
+      "macro_f1": 0.275,
+      "sample_count": 22,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9,
+      "component_id": "cmp_1572dcb346e172003584b90a95e1ce15dc2f3a6502091546ef17da8242f480a3",
+      "macro_f1": 0.17333333333333334,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_1599a59d0b7bdd705e7c07ee7a9e94207245ac66c9a3eb56679b663aa3cabdf7",
+      "macro_f1": 0.1,
+      "sample_count": 19,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_180c6252747420ba970db86430056ded3d7fe0d6b0ae0a4edebe9fb507073b17",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_182c973225940ef7ae42452e59ea7ab5a27ae8e5665c528aa035676116802332",
+      "macro_f1": 0.4,
+      "sample_count": 11,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1864096fa3d85dfba3482155d0e5b856b5a9eeeff3c821f2c19a139cfcaa8032",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1a08b771a30f017861a6f6c5a99a546fd1847b582f5dde289d328b5da367e264",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1a4d106cb3594ed4c466e3fa2c278ff1202552c505d2aa0ab8c1f6490301f629",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1b10a3a7383a69fd198701f14ffd2b76eae3d766b3fbe28a837d73fe98402b18",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1b1dee2725aad6cf6bc0eb7321055538968070c78870e2845fdc076dd740972f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1bb0f13075b6aaf7b6b8025fff9236a502ae446952d370c26a0854c377444ae0",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1c5a99acb6828f12a553251e50977ce9709d7eb38a2d909f977ec114fe5be6e2",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.96875,
+      "component_id": "cmp_1ccb00c075e09853b12b69675ffa37a54ab10f75ce3c8f1fe89f5775c5fcbf74",
+      "macro_f1": 0.2981818181818182,
+      "sample_count": 32,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1ceb5c3cc8e361c7d3093fffb90c974e372a86a1b12bf303a109763306e1a9fb",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1ea08ab42bc997448cb91615a239c6c0304b04a96eba0f5ab19885f1475418cb",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_1fb09334bb9252ff0c03141cc7162fe04b929d1b994ae179821d547fc8f6b3fc",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_20cfdb66d4dd04ba4f3889df23bdbd46c75ef5f320775a32041bf504cc0695f8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2100775c7e544a3f0b112ca0b316b9bc8ac94d7b9a428f640f82444a8e28c4c3",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_21474bd034d9d32ef5e1d7e1b0e1d73f4855965169b8f3bc3e645da62864eba1",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_214d03fdc3c3a8a5685a5a0c174e35ca4bccdf69296b0bb7e790d7d712225c8b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_21bfcc0fb5df87fc1f81831bba576575c1b2f772e810860721056d796c1c6605",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2223f0e72efaebfd0d7891d32daeab58c3463b6a7a0366b4724c639478975e50",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_22404d3e277a51179d44303b5011472a6ce5e67ef57c782ad18ee6f6fc5976f6",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_22568042cdddc4fcba96a3cf1ef7e2ef8fb4cc551a664c43c8a313841b35d1a6",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2299d9cc65d66593984234e9d13743988f1edb643a0f68944e2638491f09d4e2",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_22ac6586e14304bb869fcc2cd9c597a16ba3f68a9221596c7d62bb7b5aee9e40",
+      "macro_f1": 0.1,
+      "sample_count": 15,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_23b55ef4c46004d8e7afc4fbfae176dbd373b9ff2d8e0bcdc9d65fe5ee21b9d2",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_23dccd443291273178262c510f2aa16f138aad66e6f2e758af7f56327df434d0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_24328c5fdfb20c088140959411acdebdddf25b7f40e165d4adf25d6349d48067",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9615384615384616,
+      "component_id": "cmp_24e40d97c6e964f0ebf3b87c73b8192d3742aaa1f86e54c955a78aef13d05f0b",
+      "macro_f1": 0.27473684210526317,
+      "sample_count": 26,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.46875,
+      "component_id": "cmp_257e6c76ae702f6ba7b48acd51409be02a2afe8bd2881e2b13b20c4d1a09504e",
+      "macro_f1": 0.06382978723404256,
+      "sample_count": 64,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_25fbfbadf11e83c082e395b995cc3cf8ff8a2b81a600cafcc29b2ee7cd8c3fe7",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_26b9a7124666f622ec22127d3422b7ad7ef645dd696d286bc9e1b92c7f45c8e5",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_26d0ce850539fd3de92cdc640b79008764a7d6288c69acfba0a1e1dfec3ec43f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_278ad72364952af2443cc40cc560e8cc4fa2e70234b3aa8adbf11a0493512355",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_27f12468afc332da627c10d49e2e7098fad113bd6cb0eb71065aef270f537fa6",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2837b03c6cf18e4611a5103f43af7656d1f449769d04bd1956a54e9c5e714a2f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_28bfd2388965da1b600e038d92a07285ad033017ac2bc5a44960b17da283cbbf",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_28fa5b7b835d02697682aa2565a2562f3ec4088a8fe3ddce0d858b760768cf52",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_295f445ab751b17fea4e40b053b090dae466fe69c20d9c440b30cc738c1b7079",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2965aa68eaccf60ebe4f69cce9e763e013e23efe721e5ce2ed4aa3741d31a1c4",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_297bb445ed3d2e99f7b6345befeb648d252da61a847a59924cc951d8a92a5fe1",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_297dc648bd16b024b0c8f8abf6787207208e52475886cfb1c0d1cce1b9b9eb98",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_29eb92c2ef0aa4d70a9e2361dcf478244d6d01fba91d04808a82b0200893cc8f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.7555555555555555,
+      "component_id": "cmp_2a4ee6f097ef603ccd498be609a3b77d69be37de7383d0514a8a5abc2d43d38f",
+      "macro_f1": 0.20071794871794874,
+      "sample_count": 45,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9047619047619048,
+      "component_id": "cmp_2ac5ad75c6ab0bc5a98560bfedcb89b31832e6f963a2bb19951d1a15e997c831",
+      "macro_f1": 0.09743589743589744,
+      "sample_count": 21,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2d289f71d923e001570ba2f76be708654fc23f8282e46b101c5caddec3712514",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2d740b67e6b661ac347ed2e6fade8593adeaa0cb3a1d0197dfa055200522f1ee",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2db278f1f900f658871bcddc763c94cf11fe2fd8b8a921983e53387d99c1c05c",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9857142857142858,
+      "component_id": "cmp_2e07273d92c2b8579478c925b44f532294dc31360604a2f9f72184e44fb5c80f",
+      "macro_f1": 0.09928057553956834,
+      "sample_count": 70,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2e8015ee84cdcec1144035d4fefdfb970d6821f1dfecc89e125f4c73fc6a80b0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2f4c944c64c79c01261b9a0bbe01977a7bf38c7282cd0978794734877ec2f289",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2f78015b896675234c3bcbefac89468061dff30d8b260eb8328f5ad0e1d18b69",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_2f829b4914b7a83ef78b02cb6cd346859bba342202022ea8f6eaf7ce7dbe5153",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_305aa0da9ed2292a0e24a9a27b81a5f99839302ace6028d9c90c19446ef72c54",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_3106e17850ba9e56d40ae14dfdee52ad432138c864261da95a12f4ab625a69fa",
+      "macro_f1": 0.1,
+      "sample_count": 11,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3119d83e8656135b0510bdc8abf0d13a721d0256e6f0976dbb6d1d0c5d9c0ccc",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3197048cbec3fbe685b628e5e4eab6bbe7c58527927e438a3720421e430ecbce",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_322ac2eed1924d27ce899be213dcc66eb83597325dc221cb2c4a80f7d35a1e9a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9523809523809523,
+      "component_id": "cmp_328876294943434243d0fc72c2a284195c7e1d6aee9e920a34e8beb22211cefa",
+      "macro_f1": 0.39333333333333337,
+      "sample_count": 21,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_32ca364c8ce6a2491aef08488adc0f616af59f4073f965f1fd57eeb664cc3970",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_332945adf75a50c6d0d55eb597e8b8c6dd6349ce76a30571f7318aed5bdc3a37",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_33ac61dcd360c2bcd79753fc29475e6cb9a49adb81b11194a57913fce439578c",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_33b0ced813e7eb62b702115331038d1d60653c9ea449a7f576cb6b9267996c35",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_33c8a3294d32f2016452ec1846d6cfd1275d8b563fb374a03a9e146104c1bd20",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_33d28d52da5c353004d68a4d1756580ed54e8aae92df3b61559b70d20764bece",
+      "macro_f1": 0.1,
+      "sample_count": 15,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_3439c38a66584a44e2e2331b81354a2a8e9c33e8821998f5d54a1da0d718cb98",
+      "macro_f1": 0.1,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9285714285714286,
+      "component_id": "cmp_370595c5f96f7a1ff133c5e0bd22724d025e2ab7acbe3319976c08b1b227f77a",
+      "macro_f1": 0.0962962962962963,
+      "sample_count": 14,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3772a81e5cdb6409da6dc6ccf6d1470c4095fcd93e9c74df064b1813967cc1e4",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_37ae564292f560d864d6ce5568be820808881bc389078a97b857dbfb1ffb4205",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9642857142857143,
+      "component_id": "cmp_37d85c129ccaeba09e9a16c575685b36f40ec28f764022239cd6d23317deb814",
+      "macro_f1": 0.19230769230769232,
+      "sample_count": 28,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_38456f0cbba97d52a1cae7d1fa5c1109f578381e03457b46c7398eaea4916ea4",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_384d8e2c7b18d22ac670be6679b997c82fbd17013c25aeb48d21b1136dd16b0d",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9863945578231292,
+      "component_id": "cmp_3a78d523dbcf97a9ee9338a990efd1ba9cf482b505aeb8bec36ee6be8b70a9b1",
+      "macro_f1": 0.09931506849315068,
+      "sample_count": 147,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3ac9656735091e9031615694b36fff1e4237062193b7440e2272d94eb77c9728",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3ad2363ae6c84c0b63110385886e12d42101d2b053256aff002636f63151184a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3c0d5d9569e7aa048c23c14075146157e298c969656872849f7d695a06f7eafe",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3e3d27378aee5072f26d1e3f081e649a8caf95fc13a7b95d1722bf4a4b9dd866",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3f3308cb21d143ed3cbdf31eb4bbc08346230b8e7b7902f0a5d0bd0bbf0b4c8c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3f598dfb455a9be8bd72d2b50cb3417d266e18945052870c2ace724e4fea7d63",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3ff2b508900ae8900f83d12c145b9c5955eb2f2683c1c75ddda98e71730ef27c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_3ff77ef8208948e85a966b98d7efa962c7b23259a759a97010f8dcf556a69a3b",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_405242475df83aa3148ca5f4a9cc449b274c13aacc68fcf143eccb12a9f215b7",
+      "macro_f1": 0.1,
+      "sample_count": 60,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4158442981c75a405b6fd7a0f1f3d458a978c9c364c6172c23a196273f448bab",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_41bb94de62d1917f5d080bffd7e94f39599ed9e8a58382fef724e829af7c20f6",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_434a4301a725076338caafa06352211f1197d2e57dc136480e31e88fb19b4b40",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_44d1374c70e4154adb135de4c4288806fe9762d9c867cd1f683c3020ea40ea63",
+      "macro_f1": 0.1,
+      "sample_count": 19,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_45426ac760b0535e8dec56018e4096438f38a091fe8af4649c4b45d0d5630679",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_456e153d3d6586258ff62695d76eb2aef9e6b9805de05418d1df493904e93a4b",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4600f46b1bdfe4f44a1b3c6262305bd940728f365c63ad9d231483ca6eedb312",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_465a499852f8310176cda111d627ad9de7c4d4330458544c8fc5ead910b39ace",
+      "macro_f1": 0.2,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_47087b0bb95ff9727885b968ff4b860bec38ce29545691dd8a93d22d15e4ea22",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_473d50322ca1477c0a2220c8c9a9542ac5d6a0d1b28cfbd66979ca547c9a6b5f",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_476889907c63909a77100f3d31e051a3309c203eb87a0c8a9f64e95c57ec80b9",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_47ebbf1bc78abfbe36f06c1029c2d7678bd7800c88c048623c0ad6737130a0f8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_494a0a7529ff18b8ee5ec37f6163f6154fd135f6e2b72055637b0b6f48f13b21",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4998ba7ddfad1911e339d5c0bdd8fc0803de162258bbe0fe98d788a445067f06",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4a4e682e8dbe792e8e068e88c9c0dd3ee91cdd42ae196289c52236f931305371",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_4ad6faafb56aa9addbb94c74cd72c7206aad713e5e1456a5d3a4da0fe4d91725",
+      "macro_f1": 0.2,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_4b0d9c6676477bea9c142353de681ff07dca5c8b57ecf90fe648e9744ea69e66",
+      "macro_f1": 0.1,
+      "sample_count": 25,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.5882352941176471,
+      "component_id": "cmp_4bf49ccee86636b5cb195bced0dcca262bd26cc2afa1cb4142156e2c1ca03807",
+      "macro_f1": 0.07407407407407407,
+      "sample_count": 34,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.45454545454545453,
+      "component_id": "cmp_4c71cccc17fafb76042293af1ce753df7be80d5bfcae36d9abe5f37b969ed07e",
+      "macro_f1": 0.16666666666666666,
+      "sample_count": 11,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4cc9b9614d74a83545bbb5332129c2cdafca0469d8de19407072a209e107f15d",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4d2215f39a2147933b270234c436d537d59442ac956ff0b5c4ce85a9bb98b6b0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4d748aa2fe2b996581e325aa43071d48093a11deab7cc991bb347fcb0cdef675",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4db1cb9684beeef38d2ee4a3249155e0ffdff9f641e04cc555f353d49f50d2a9",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4e75bd0d4166b43e427e4634886aaa730c6311397de9a7e21b2b4dc0e1665f21",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4eb161f3b8b4009fc8b1eef3c7ca7e881b01c0f28a9ea0e2caa6e670a46ec8e8",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_4f5b8ce222b1600ae7fe0a29ad872d4100cf6d42c4af5f4fb770b716602808d1",
+      "macro_f1": 0.2,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4f8a9875c66612c9e8fe9bf093f382a06137807782c2ea5822379df63068b5fe",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_4fbc16fb9e5ec836c43be4c883b75f25cda1a699eb8f043d7574a4242a3fcfb7",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_514cf2360e0f9059c242850a76b47559a0f3c31caa5f5bc0640aae12a749dd47",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9230769230769231,
+      "component_id": "cmp_52ef4f8ffc349feba9b9b27e61c3ed93cb9c400e70edb8c6cc0c1e8fe79e5d1e",
+      "macro_f1": 0.096,
+      "sample_count": 13,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_53305c0d2e9b94d394a2980d290fc567816d73d831b96cf0aa53fb997494fac1",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_538e215f0e8e46a8b30cb15cb5aaa9b7740c24b6e3849f5a6483733fe8ab4ce4",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5545a8489aaf563e73a2eeab06c03083d3bdab544d9bdb12df928d5338ce4630",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_563cebd0d3ce4aec76fe1468fc848f4f4739a66474df92bbd37908552d8c9914",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_56771ba965a39dc13ab156bad57c613262cc7304f372aabe59a4b2877be2c19f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_568376e012d40a662e10bc67ee2177f77b30a20700637d9b8e0d32678c23e8cf",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_56c943e991335a6a01d4e0bcfe3326f524d29bcfee9c81746238da0fb16313d3",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_579ed7228a35ef42e766edb87adbf27f0da2b9b4abe7caf98d81068db5a88217",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_587d38877ed5ff6efee81ad9b2b3c0c7fc2ab23bc3d88d4ca23c0046c4a7c2b0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_588e1ad8c27cbea0175d737b1f7b5da963766a01d56af8fab1cf23924d1cbe3f",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_58bb7681322da260871b026d0814179a24000b7c41bd176c10ab0fac7c9241ba",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5b410c6ce41be148bdfe3c6e5739615ddac1571f07ecc4fab660c6387e58a89d",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5ba1aa29030e281aad24408a50724653e76f8db345d599286d082343a60b8b1e",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5c37da2c250fd349fcef83f113d2d64f08dad7cb3035c765949a6793391a7cdd",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5cbde0151d569eb7b81faefd7c8b78237db3162e8abcdea7fc947acd7bd820d4",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5d14e81b01e0b5d4979583d7d73e56540defa86ca9d1eacfb60dd3d3e6f65cea",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9615384615384616,
+      "component_id": "cmp_5e2dd8722a6ca76bd389b587a69bdeb1b6a763d273a6494543c12de705ff01ab",
+      "macro_f1": 0.46410256410256406,
+      "sample_count": 26,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5eb152be692edc0afef5f23e9c1e2ec117f7a7f3681723800a7250f3cd6d8c7b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_5ebbccb8dd1bdd6db8b882d6ea10cac49562cdc1aa59eab56cc9ca61d7e55d42",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_600ffabfc486120bc27e3489e3d82bbcf155a0a0f3ae9af5c164124c0f3e1c6f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_61c8412bf96c92c581619eb1d6dd193bf7423c617c5a69648ba61838fab8a167",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_622b84b0a74260f17d8da48b26c194552593704b282dd7e767242168afc5f281",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_627e083cb9b4458424b1bd2613d00b91403210b2d3921e86afae5dfd5a35bf42",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9243243243243243,
+      "component_id": "cmp_62d5d1ab6cbc8039f3b924d0941c322726cddadf5a5bac41ca4091701cbbfb00",
+      "macro_f1": 0.296,
+      "sample_count": 185,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_62e02eb30ac20912ea90f13eadf017598479e8b93b9c9da839afdf54ccb9179e",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_63e774d8efea503a7ff6317a04f4fd16c39248e9749de0f1cc24e82254522c5c",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6590cef5865590d55d3e2da30f5d6f1e9cd6f0b3d6139c2cfc25219b9b055cfa",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_65c22d5519bcb59e2aeb3b18adb947ad009a800b603719076f02cf21dc85ecec",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_68216c4588ac34b1acff51c78c9ff1b04d3d679ba71d2a61966018238c9fc4b3",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_683f0bbdeb535a0a6ce74b8d6efee4c2fd593d00d12f1113048a43b3918efe12",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6859ccbda625c12161b72e63d9a492ed6b9ed34d31934e6baf3500c6a19b316c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_691973074bae40893ee5d856e0dedabeeeb995fc7e20b319ec53f7f2d4cd5345",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_69a7a7b1074411a4418b2c0fe87d21da8552a72881b1e717f2f12f6af0b044f8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_69b0b30d7a56eeac712d1c03db6df3dcce964b8bf9764bac4aa3752f2005bb64",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_69f31024674280f6808f16d6e1035fea5aab6262bc07bffdf1574bcec6bddb23",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6a29e1f09e96c8a2ccfcd03438a88711347caf6df4340a603d3aa5c90bbd575d",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6a399ab3c3bd9d25d96d93c4e12e1ea4b3481dc5d14ccd68a6a9b1f36bafd9b4",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6b5f46d978d45b79ca9b6c38983ce449da078aaa57ac0c49905507a2cbf08a3c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6b939b798b4869dbddabbb341c722716c4225ffbf390787ac9b18f304595baee",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9130434782608695,
+      "component_id": "cmp_6e466ad88e2c75003af09ac16d14b6b6a7b27d693aa03ac998ef8680c360019c",
+      "macro_f1": 0.25,
+      "sample_count": 23,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6f075eac0907dac94691d4e3d389d2ea07413cd7731c5e46c1b19db3afbc1578",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_6fcd3a7a4a5e068ffffe7b068b5a24ad70fcea81464952ae9ba7490d1feb2378",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_70829989bf0380c3e6c5eb1d0bb2ad8104ea1da37f14b2b8053185a8dc5d47fe",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_717e9b346e0043ed3f0dc9b7282b8d4f1261cb11b629e7c95b72d6bbad598d8e",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_71ed07cf2424a98d226cb7d3a186da622a6c1839fbef8c26b352e1b566ed81e3",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_724322615537d9b1f7a10b17c15e3648491b68c51a71a76ff4f1f22ac6b477c5",
+      "macro_f1": 0.1,
+      "sample_count": 21,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_726afddd0a10b1aa4bc2ca92423fc8e7932228bab02ba03a5bedde4f228f5b99",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7385760fbd5f5709165e0affe830a8c139838665f23aab7e360dc59fdaabf637",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_740bde86a3fd1a1d7c3150a2c58e12e96cae36d89541ffba109d68fa8af84962",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_74960b6b2e0507294175ae077bc727bf2105fd86799ec0b5b08b18a9f5302b4c",
+      "macro_f1": 0.1,
+      "sample_count": 12,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_763ff79bfc570a00fa200fb1b41c9935cb28aa7e4f90489731a1c3ba3bc2685c",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.4444444444444444,
+      "component_id": "cmp_76dd787dbcf8921ae771f7e132e21607b10c8d51684ccb97594dfcb6cfc6fa96",
+      "macro_f1": 0.064,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_777633f8d74e33df82ddf018d5a527d06e0d4d066fc6cd5a6c91417bfddfafd2",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_77c3af9a055c566b4ec80c72362280154f8f4978e0354594632d6e2b8663d821",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.6363636363636364,
+      "component_id": "cmp_77da1352faec953b49b511209047c4d1a6461aae9239d4692af0e38913d3c3d2",
+      "macro_f1": 0.10833333333333332,
+      "sample_count": 11,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_793a2f796461334993f824ab37a35ea3bf39e982330a658b5a78bf18b8585ebb",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_798351ae20c5f6216780024c76867f0d9c59b1efc5cada09721b493bc362fbf6",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_79a0201688cf8cfbb565076e2631c2bb194db5edfc91d2a987374f074862dc56",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7a796f6cd54704a19bdae7b10523e0a4d4890ad839f5984f5e482ca51c11a428",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7ac15a5c8082dd83c595da77c33a7e1ead6f180f72c8d3b0827cd52aaf8bf691",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7c4365f8a234832e4269dd1854c54ca2a04a1a92f7c574a84c98057a73a13aea",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7dad61d27f6c63382ca01db8bd96c4c6f0d51bfb604ab8a2253c53a197d2426d",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7e57dd603db9a32168abfe7dc38ef4a6b216becde96092f78c2e7630f07e15d0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_7efcb463135e3c1c04a60088577a094886a7a05abf47d849f25f3e1738e44407",
+      "macro_f1": 0.2,
+      "sample_count": 12,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7f4ea43ca39cf2050fb28646bd22fa5b9ff5e087a4c52478e8e80c23d45baa42",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_7f5625b365d27a8015104887168ab8870c596016e0312d94bcb59487450a2f99",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_801417395263b4e9ab39b111bc299de900ce8f07c77ab0a0c91ae3de0dd4117c",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8016cf621ba00caa93c4d0a3f12f81e96a3cfbf23fd622d20b942d84a3d47558",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_80eb88b00343177d35806a953a40506dc7b324fae74759a514cecab8bdcbc336",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_825f711cebfb1cf1a7e80ef62b8cfdb3c71f44d05e0637fbfc3a8f64d96600be",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_838d015027dce1f5f44e3857b0220345804ab16b8fd0172e3c2cdaa2c1e3fb6a",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8531579c472fe27bec9d8eef187af1ae71c50b800c26ebfc999bc1ea68089930",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_86393247b0ce9629e117f6978c47a7bc533d03acca2d43696013e94446ef6ec6",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8793ecf18affb415a4a8338afbde1922af70647308e6d65fec9daeb7ba1637f6",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_87fcb2b6340db444fa368ccb93ae410472d4007038038d684758b354628f4b19",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_880ec73aab5289e54ad8565fa3c3cdf56dc36ba0f035cae9804e64dcc1412aa5",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8867344e5b739de89dd7f724ffa18b8d9b66b567b346da5443e23b9749a3f82f",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_88c22af727c0e72f1fe06fcf540a0b15497cb89b01b6fb9699e2fad32ec78229",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_895f7c427bee9b9bc6a0cfa0cedf47e1eeaea83a2a87fc6fae5320b3517746ee",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_89d71ca5d1833bef23e7e5805c7df9ccba50130a6568ea626285318dc5247ecb",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9230769230769231,
+      "component_id": "cmp_89e4394216e6dc23896d83dc7cfdaa1278229ee29f85014c31c99ca83b60a8f3",
+      "macro_f1": 0.096,
+      "sample_count": 13,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_89f0b8f985b211395388b88cc8e93d3ca1cac705433cc88d35468a8b32421e77",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8a1a942d6d5e10d48df5baeb70e2a75a6786029517f6dd8280279f640ef43913",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8a6f13591b4fc8780b8000537b7bc426135e95ab7c55fb35df141ec3a9ae3785",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8ad1a5b95892b1ea1aa0fe2ece08b9f3f3562a5f140d0ae0c479878011773d7c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8ad6cc0e9a4444f912f88a8431ff5b0bd4fb4a25cceedc9fe41c035afe86c9f1",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8b22e4b360a6e90f07fa12d5313e9c1d1470f64bfb09654706a4bf7fe4d3c5d7",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_8b99c4703bbac0797fde2dafdd20dc9d0521e84d49212a9af331bb9c4354c7d1",
+      "macro_f1": 0.2,
+      "sample_count": 12,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8ddb1e69d58afac486ccfe6cfb7e7d867937d38d0450eaff1694f1067f5a8c5f",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_8fae39d1a27d1e2bd2ba848c86d80867a612d9be16cd826f7c17b8723b9d634f",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_907b149f8eefcaa9a66f81a50e21e0031c401bd7a9a1ce7d49e8c397e5eaa9e0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_907f30336e555ef176effee52c239ae1f99a19dc8924e931a2e0fb894f15e95a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9791666666666666,
+      "component_id": "cmp_910eda4dc3362312e661254820c6db577aad8f1f94bb4b50a6f613dd3d8097a5",
+      "macro_f1": 0.09894736842105263,
+      "sample_count": 48,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.8666666666666667,
+      "component_id": "cmp_9175fa3dc8d2e244b2314aa623b0624291f763d14a8f9e48dc170dcc58e671c0",
+      "macro_f1": 0.0962962962962963,
+      "sample_count": 15,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_924fa90cc7fdcc513d9428743e734e6990a672f92435799088adde7455f94b31",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_928c21d538adabc0bd96eda68e12cd38ef3c13420f3eb1df3ba2467350f808b7",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_92cb400bb98244a7699909198cdf0428d5a1b1e3ad248d894ffa15c560fa07d0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "component_id": "cmp_92e7c2072a69d7043a59556de26760fd44f7b68decac8037d21c3e2dcd6903d7",
+      "macro_f1": 0.08,
+      "sample_count": 27,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_93cc8a5c99aa46b78bee9de566f843f3547522a4337989b93c08e0aa411755ce",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_93d8d5fd563129fa6170ce7a1ada62d66bcc79084756f7232f75d6254b0a9597",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_949440131c5e3d1f325c2c84583042edc8ca83ab723a740ac766b899842d3aca",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_95b016834b037fab660ab10d6439a10767c69c123c4ad5b1c59f3ab4abdffe13",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_96dfa62377120389f01cb743576864882dd0f8be51f973e35fac20a6b55d3e2a",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9731bd2ccd694ae875ea192d430ea38d737556cd92414e3279a6c27a07420c3d",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9764701d79d6e5a0afe3301012841c80f2f57e061bd6e0a7992626fc86696dcb",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_987c6edae8cffb4f8db07b3920e1266bda907cbfefb8f6c37b997bde49394448",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_98eab0fc792136baffc7a1740c3c82d8e25fae2130b838d00932aaa1dc140cc8",
+      "macro_f1": 0.4,
+      "sample_count": 19,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9910819e7cbd5c327c6d61ffbdae8de53576ffaa50ef9b5bd50a7d28303d6d64",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_9973064421a0fdf07791cf4c846d1dc6c6a41021cad2dab0ce5693172765d9fa",
+      "macro_f1": 0.3,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9ab4732d317c49bcf9389f1365dd1f9f919721228875913f90ecfb2fbc25e8c1",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9bb786af26b6e0a9cb00e9d9f38002ca32a7479f3385d47a9f2d4b8a9a0699a4",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9c24b40417c66e95193b0faf490ae339a8e023219ef72fd272cd74fd8889a557",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9d1d5187848a652b94df67a683d3626604d62236082cd6ad92c5ee129922f6e3",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9d5f129dc01e50167faaa038793a76c37e51c4432996ab2958fb0d7b478d49a1",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9dd2baeedae4a77865ae7b6f633a7f97a6e93682d28810dd70b7cba8f593fb0a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9e4e0825c6aceb38b84eb0ef9e10dec4f54b2d8c233a488256b39418efd31eeb",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9e6f289d1213b42f5dc73384b6bc5e766e9d2749f40518f0dbb7edf6940bae04",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9edd38e12724217ee86ea5dd35544b624432d5bf1151fc0acbefee18ad0a536b",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_9eed603e8d29009def59d898fd39e36ea6a1da85fd1b2bbac14354c63b28426e",
+      "macro_f1": 0.2,
+      "sample_count": 73,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9ef34bbf0bf9de31ff6a86fa003b260db5cb25f5d70bc785cedc0ac6fca4d76e",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_9f883ac6302254e851f665471bd522cbb64e3e0f7703a1f64259d8dafd2a2d04",
+      "macro_f1": 0.3,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9fa2c1e9bde08e45f6c614fd7b92fa717212717b6f188b19e9b0212df8859072",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9fa71a2d097e00423cc04e57483596c98bad09d278adee625deee9a04c62a238",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9fb3dd97622f52d1fe7df5e82193f06f774b8a4bc4c02b3cfefc00ec2a350836",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_9ff435841e4cb02605240d43085121a09a1c9fc2c7dcb191b42ee60d13c420ec",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a06fcd56a20dff1e637aec74311277ea10372b6b2e212bd0a9f6feb9b70857e1",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_a08ffd989d3dfb902c139681f2d29cd23554e5e38f01a7d5c1c1237c90389938",
+      "macro_f1": 0.1,
+      "sample_count": 11,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_a092521e7dc386472d62a07588ad5e818572031852e5a03fb04d33e87301a7a2",
+      "macro_f1": 0.4,
+      "sample_count": 14,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_a1091a502abc6ce119d2d69348b4e8af1dee9b39dd4d2ac90929b77a4a137957",
+      "macro_f1": 0.1,
+      "sample_count": 17,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a16cab47006cda76aeda7bf66f60353c1233961628ff9cdf6e3b4217495951ea",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a1c7d0b97a3324a82e4079d983a655e1d755532b939fde253ddb86fd820c57e5",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a263a84a86a1824036827ce4ca2a09ba0ed99a5c5a2eca63a3db073f756d4fb7",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a3789c53c993c0b04825aef077daa7c7b796107c3082e674ce205b150b0147e0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a380dde92281b0bc922d05370a19f536192daeedff6a472f70f86487d704ad8f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a38f9b60601aaa92c78dae0636ee7105cf96638a75c085cb5940efda2e771ebc",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a397c2e600376ce3d8552c30c15199a0c9ca47c296cc01bb958442a0463e93ce",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_a53445f0bbb0aec05977c1d6b043a4761423f87f3e2ca579521e1dae4f7b25ea",
+      "macro_f1": 0.3,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a57241947b48b72a1cd33bbcb7ac81e5bbf86e54b00fe53a6d9712c5fa11559e",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a6f1228a9608acb1d660950e61f9218cda48bc4e1eb269aca99b20d85688d5e5",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a7ba2c9c16bfa39b7d672e1130a6740e1cf1213bc2278eb6a8db18417eb7a611",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a8f967d8042353e1e6c53d6993d1d7b6d914ce0307db86c983c4e860f526590a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a9307a3eb65ff7593b8c5f06703cc92bd262a45b052fe3ae22087f043f985527",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a9b4d6ea92afcb1c392ba988c81fd0f6e8e33c63be3b0f6861b1292dce690b3a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_a9b98d403e70955cbe98a9287bbeade42034eae107c7939183eb6086cb4f3064",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_aa4e043b3c8eef443483fa7db5053f031474718bb0f41c393250a5575286d0df",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_aab4df09364933856e3c2d59ada8c66679d13b5086df5636fbf925bf07bf3cce",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_aad2e8114ad62f4a9f1310e5536e168d0050234c706cf5fc896bc1dc927182c3",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_aca39681b906e148eb4c87ff503d35aab777bcccacb2761503db9bd5fd548f66",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_acb87bd43b214efb4e692e68a648055dc684f87f4aa2308d2c4c6af547023a92",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_acde2ae2c23d2e9b91f1de7aa5ea9410b9192ae8fff7b51de68e3f609630d159",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ace528cbba219cf7a106afe344f48df08f370b97b5d661df7837fd15459a2dd9",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ad7579d98237c45e09f09c7a67b62e5734df013c1975b233d5db6a6b0e927280",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ae1430f1b524e75daf009766272695fa8b19c915150c12e46ccb67346fa8341d",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ae1702844347fe4682a6d100708de2ae5d557b501a27e45b2a17a5dbacc22358",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_ae23ed504fa0a913a93588bd623734f2feb09a39334915df9776ba1688f1f2e2",
+      "macro_f1": 0.1,
+      "sample_count": 14,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ae5fbf23453b363954549e4be81b8dab00c79640b975c30e354b7b6cf2c44bc3",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_af5e2806ed32ec6c9d306594acc57738b2f792f2e8143daf62247360c561732d",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_afeba5299051b561b806b5066ef5d32338073907d678f87071373a7d106074ee",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b0507c3cf89b6a10eaa1bbd1b3ef9e20c734ce608e988b4b3f91de68cf1cf6c4",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b071c89a3ee132185148c3e16c1263809b33d3c9f47d8f615dfa3ea02a5904a7",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b082bbdbf5aec9c3456c984889f0ebfd3bc7929ca43ea923c70c230ef69e95bb",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b0b63b74ae66271e62ffbb4944ba1bc51e4d3d167195110510611c13e2c957f8",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.8421052631578947,
+      "component_id": "cmp_b218a0a115c1a68c04262f67a4a2a81fe42a8c14232f2693e5d3d188147553b1",
+      "macro_f1": 0.2721611721611722,
+      "sample_count": 19,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b392bb53d37dabfdb9be4fb125127adf3cc36540e4fa620b20a9e9ace89c6865",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b426b41eb79ebbe424102d44d1e39310073756d739da159733bcbe71e41b96e9",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b430a274b845ec1e9d8654f6f03e99fde697cb7913c5405897df3ef17e38d90d",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b452ad6bac073889a1cce3a36d3297005a4569deef23630f2d34e3e856d6292d",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b48e3f7d96fbd3ce4c36800ad609882794f271c9852add0e040890fe7f2ccc1c",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b4d0b344dd339005e836711c53adfa4462dcee0f0824e293279c3d04a6fd1979",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b50201dd7f605ab94b56d9fcb6f8a035faf2e63c1f98f6f7879022feb36860b2",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b5921eae7453bee42b6df1403131d996749cbf8750fba024eca5ddb5b33ec04a",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b5aa0e7bc761f38204702c96f7003f524eb074426b63088ec0d2b6b7c4aea2e6",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b61236da6369229a19ec52179a6f8ced3a4690ca1e33699bd2e8e172bb37b9c8",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b65dbd4924b13fb8b17e5e194a700194869645262d6c26eed174027665d51585",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_b85fcc0079b44fde2904820ede306da1889881a0c1a1ce5b17ea0553bbc915d9",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_b8988fc92f0b705b79690a804ddea9d0086107f8320610f62b0dd0c4a94d06bd",
+      "macro_f1": 0.5,
+      "sample_count": 118,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_b8b7920220166cf790b929616d6d5b88909132e7d9862ce210c3becef0439006",
+      "macro_f1": 0.1,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.5555555555555556,
+      "component_id": "cmp_ba34c2f21d09fe7c8892fafd0ac82fb2ec29c2379edcb21e276a74bb03f20fe0",
+      "macro_f1": 0.26,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9333333333333333,
+      "component_id": "cmp_baa36fab1b9aa47800d50c9a9db151ba51951efedd6926a52b78b061a5a7c3f0",
+      "macro_f1": 0.09655172413793103,
+      "sample_count": 135,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_bb8a014ec031b029219219a67740a430c3149a05080db8dcec1fbd10c6a499ce",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_bc11c80cf5f559bacab5a890bfdcf524dac7ffcf8734c4a939e9d19f7163c5dd",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_bde15dcced7adbe463d9679a41539b0aa1619c9c6c445c0111351cc8fccd88b6",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_be5ddd92497982394d79e3c18347e6cf9d4d9f23fb0928d49e79f22e0b49e3dd",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_be7f98d304424a7b8207af0048b4e28c82cf13a0430466fe251026bd8082b2c8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_bfa15dc01361667346b004c385d388eb1f0cc99cd6021cc72aecbfd0d9940efd",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9411764705882353,
+      "component_id": "cmp_c0185e6c3dbdf9534a97242725db00f77c7ad4c84345add320d60566fceefb62",
+      "macro_f1": 0.09696969696969697,
+      "sample_count": 17,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9333333333333333,
+      "component_id": "cmp_c05c4ca12bfda4b88ee01ed76948684888e18dca288f5c3eb53930382200fc4b",
+      "macro_f1": 0.16296296296296295,
+      "sample_count": 15,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c10e550a88f5d4520da356faca5bc1c200254895eaed2c9fa5ed525d166e09a3",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c117c568e3de0cd1ada78cafc5c0ca3a1c92e97f58491f0972b9c29879f7f4e5",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c148fd782fcd261ecf3ee8f36b9731cc02bb4517fca61485e5c581b0c7ba6b1e",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.8620689655172413,
+      "component_id": "cmp_c15086514e86569a6cb9bc5394584109d432af7db61c1a757bb41cedfa8413be",
+      "macro_f1": 0.16,
+      "sample_count": 29,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c1770b3c61b4d95f68dbe08237ad1520dbe26ea1817644f9dcc86217dc3d14d9",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c21c2aa9bb93fdca2439c239e49542f87f93fd7d4355041479680b082c2bcd7f",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c22961dd84eff5d08d741784d01a52aba213782bdab06e10adbde72832b9efb0",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c2485f42e7a0ba014d2515e42466e954342862d2c48fe6734805692693347cec",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_c25035b45a98bf60b9e6abf9840ba530892e6383486250d6207aa56603cf71e9",
+      "macro_f1": 0.1,
+      "sample_count": 14,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c2a6e9b123289ea767d9176f6a0c1bfa1a15febe6024d8084fd7580d844d3687",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c2fafa96ab9897c0a18983c6bd940b1d711750a12c069f80e1c9e1a3c18fe627",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c3ace0048dfe65a1a3115e610cba920e63977da4b037bab34bc20b4969d87a4b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c3f574d7a62ebf60029431cf188a16865b7b9bc3831ed69bbb4cb8824e4d6206",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_c48bf1256d5cbe5a1eee27f7d622a3d3f2d134f8a4722795f1e2e24cf6c82858",
+      "macro_f1": 0.1,
+      "sample_count": 27,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9629629629629629,
+      "component_id": "cmp_c4bfe1050a942297bf0087f7e0599fedeab69bc9b67d11b20a53730ba8628091",
+      "macro_f1": 0.28888888888888886,
+      "sample_count": 27,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c4cc4af29f5eb2be324ca9032e003c2bb139c311d85d39b0fab8deed7c440e1e",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c54b6dcebcf1ef251564e7ce214575d04e5d804487dd025570516b22b66ae4d9",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c5c7c3f5b8f8ffdfc33b1eb1a19544818b1faa15cf06412796fafdb9717e8dc0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.5092592592592593,
+      "component_id": "cmp_c7208806ddec9e9dc8db3a3e47aaa28a122ba56ff10f6f9128306a5eaadf2c05",
+      "macro_f1": 0.06748466257668712,
+      "sample_count": 108,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c7f704af3c204f44d7866522ab0ead6ac8dd0859b1465966eeeb863e068f90c0",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c81d1b8bc852e5ce8ed646ade0cad950f2b9835fb7ae4ca0d14e4a6570c3678a",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c81f854c438304905ab8f7780f437ce5462ca56cf0741b7bb0c78e6f316d2c94",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.7551020408163265,
+      "component_id": "cmp_c86f5250908c6cbf69897940b0a15419fa5e55e4eaf5173182fe71e8d55f7b65",
+      "macro_f1": 0.34965811965811966,
+      "sample_count": 49,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_c8bbb49d32c6b6c346c756658bc37688d90c982b767dc5aceb17c4223491dbb8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.796875,
+      "component_id": "cmp_c99736635e0e8da94502c851d935b8ed17a0a532a51776bc0fc5d23b182806d8",
+      "macro_f1": 0.08869565217391304,
+      "sample_count": 64,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_caeb2997e303d5c1e4dad09b734e8f6863e94cb38d081c88e587fe3254d53330",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_caf3317677a42a6287d1167e975cc819194d49717b0082bcb8b70c327779b3a5",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cb28c0d2672564f2961b2ae957585f4cb703bca35526ffc0200f23c0a5a2d1e1",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cb97c0ce6f36b006294e34c5d3b87dd0b15aab29bc7c87ff35d688c7baf121a4",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cb98bde092e62f9b36bac439237a1b1f91e0cac51672dab3c8f86c1ef71bf76e",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9655172413793104,
+      "component_id": "cmp_cba7bd46dd53a103ef29300e4b254ae3263c743d7b54645e0ce071ffa42914e3",
+      "macro_f1": 0.3888888888888889,
+      "sample_count": 29,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cbf40340e1ce702d0081a127f038f153da4c6f3b9995249c4f631108964cc919",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cd08508c7dadaa31ede7f222fe67d1c3b498d6ba63d652e6cee108f157116e5d",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.3333333333333333,
+      "component_id": "cmp_cd81d2a258707c7eba6c7389a5125baaa2fa0f4534bd72f6c3d7b06607955a6e",
+      "macro_f1": 0.06190476190476191,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ce500467e7b22ad66d68c0da990c1b6dac13c083c795ac124364e176b3b18998",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ced3fa8c12b842666290b4ef534dc1665ace8934b4869dcfcadefa49cd362752",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.975,
+      "component_id": "cmp_cf038e4e2d62db8d5b0f8a65cc11a842b6e4734fe7303981dd6aaa002fc28d75",
+      "macro_f1": 0.1736842105263158,
+      "sample_count": 80,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cf5c7e3d135cc2d7354a1068e9172b4f5db929110778f5d0bb5d6c13fa0420ef",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_cf6d2a655e403960532bda4cb34cceaa182a84426dd2995631f0ad459ce95dfd",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d0dcc0eb6d02ca5b73c02ddb01ebc97c213014dcdd6e2f2fc9f9ace25efff93d",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d118fedb7e57df5f245204a9b2a296c328e452d4e7c8425c58e46a0ca47434f5",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d14d23604258d975b9f5c24073e1592124a8ec829d4a5c65f95794067016d0aa",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.8095238095238095,
+      "component_id": "cmp_d19a0ad9b3ab404f73d49bd30d3661bc75eb9e1bd52a1642d781b50fcc6579d4",
+      "macro_f1": 0.3016233766233766,
+      "sample_count": 21,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d1ff5cee08db8b2ce5c0e1ca8ff45404f9e401207e69eeaaaa36774e43403c85",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d2cb2a85f0f9d5b05065a764ea546298ab461ad9b9d2af4a529acc4b52a97dac",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d328a2ad315f366ffb824e5a6abe967a46f1f321c02f2c632708a264f4221366",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_d369516ab3017f6548147364c1b7b8168ca5893b49e2deb5804b1eddd7fb32f9",
+      "macro_f1": 0.1,
+      "sample_count": 53,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d4400c855aa746bc01fcf279cb17e63f345b72d0b14f46fe64cb9f009bca5325",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d442d75bab8e283587fe52cb8b0d583497e678d619b5d38665f3d0a15609bf30",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d465c982a96e1768869245a120b1f61fdb6765a2c35751572849d96077c29656",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d545d53e3330531601c795ba921fdea7ce6655ba190aaca67b3f74d5a55dd960",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d59d7cb57f46bbfdfaa2c27572b5171bd6cbd3c6a4628a6dc40b1dbd40a6f00d",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d6427b0d5ad1ff909e6b65a2853b7a423b7e38bd19ebf7c8c4ad6bfaf85b9f1f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d757e73dae2ef905def1e09bf021d6608d7cbd29e1c085ac85d82e0554c9449c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d77d416777b0e2ffa4af5858b0e2c8c26f9a819c37c5a7fcb102ec8a853dbb4e",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_d960ed5e073bb9ffbc77c72d0512026ac6151a275451d902d682e3a9d80fdfab",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_dab81eafe6ffe8d23ee2892d6c0700d4a90e457e26445fbd499321da0549c9ca",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_db60fc428b133639d17d4788d2bb9727dd8d25319a64635bc18295850a60cc7f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_db979e7034f7a1c4dad0d1f16292606b5516e16c9a1b237892b905c4898d9db3",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_dbf126fa4585dd1170d9ef0ca8bcdff1c43c9049f393ddf90cfd6e9cc380fc67",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_dc25b6227d4f0e20f65a3074e1832a0e83d76f22ebdeb8b4b91435c6bf08345e",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_dc71ab5254570db7d1dbf8c92091e772302cf74edf75096e9667f3e44da045dd",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_dd2986cef751976e8bcc942325add9dcefda02690a496face5041b8f42ae8426",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_dd34edf0be2b61de6ec81be4958a1e03d169e1727852e4add9d619a723fcf2a4",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ddd8b512ae71401fafcf8a147cb78f9d1d2c7eca306b1077f9696dc411cd38de",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_df963c2f39943934228ee8231e8a510822a515ee98d06719ee49db5f3fd598cd",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e0624520237b071bd7f6ee18cff98956e0a266daff8d22b8b772f382c3183bea",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e0ecdfa65b4c353bf1fc5fc347e8b1fc54758c87f22a21f01a47fc17964bcd74",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e16a38ebba12fccb0fe0d3d4ced18e094f63711bb73c934b4d3adfa4b7c00145",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_e23d04216d686bf05a1899e82aa9cfd083cffe206d95c77ff4fdcf2753245932",
+      "macro_f1": 0.3,
+      "sample_count": 13,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e29a0f6fc880c7208e41df86396435fa837570f60de59f714fe1bf045c806135",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e2ebecde8fdc130a496031f440b45973fe6f73bab9ff58aabfe49de226ec4ece",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e3926761f68895bf87a8fdbe2614d4aa4f426eed726268bd71755948d14b2baa",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e39e25471e7d1dfdf6bfa9f78c326b400af12e9762181e23d59e9d2db00f467f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e4cc9717fa376b7a56758ee25dd0d590651059932ccceca767baa3463e08fc12",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e4dc9bb1656393fe65c8c97f19f55771aac1ad48a7a01a3198dc06d22ac4900f",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e4df016e3dec70542f9545f7fd79a1751d3d712f9b841d5d3346f21cb81d4206",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e5464f29b236d3cf2d6f3db8834c08ef71b50d14182fc059a3483734a2c6ec9b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.8666666666666667,
+      "component_id": "cmp_e66f500427403794c0f0ccae015f70080b74233e31e659699c31e5e7e0844232",
+      "macro_f1": 0.09285714285714286,
+      "sample_count": 15,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e6f46e01ffcce324c013f2a6ee9e69c6af5e488c1ab4a96cfd092650999e46da",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e72507fa6734d548406c294a5c40f11b912412a6631f4062d76f6b7d4762ffe7",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e76608e712f709312a39b5edf02d5801eea8c3b1fc2002411274de9e52956cf9",
+      "macro_f1": null,
+      "sample_count": 8,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e77687fc2fa3f350d31b65b9a6672a30b0b844f8987fd415079b1a295c2fbbe8",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e7904cbfa1c41f1386a2f4d26f6d687d6466cba08c07779418244dddf907a0d6",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_e796de2ef1bb7675fa9093a737806d7f7d6bc4d35ddca763759b343c3e61609b",
+      "macro_f1": 0.1,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.972972972972973,
+      "component_id": "cmp_e7f8fd2f127f2429b32cc0674ad40ed1fef92756610f58f7d282718b9703b253",
+      "macro_f1": 0.09863013698630137,
+      "sample_count": 37,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e82d65cbe84e8d7b6cf96f514755bd903fb8228ecf32317b45eb1ae0cf11b80e",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e8b42d189040d7060e42ebd790ca3469b43ab0cd07bb6bbfbeeca3d77e0e6b8a",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e8e2a644798129e472caae0028043d60ae7767fcb8003cfc8dcefadd2368d3ca",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_e8feb0b6e19e9b1161e40e8fc1713677de95f1e1cc18398f2dcf692d67362572",
+      "macro_f1": 0.2,
+      "sample_count": 52,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e971d1c7d4e9428a361c71701acb2c0a59b34727f98f14be6222a0c4d0a7de1e",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_e9a51093d398d207b4e0c5ea219832a22c5f685975884cf302d4bf1c411a8dde",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ea9883a119a94a7ca913bf3a315c673e64667cc13616cdeb8a210afc6fa6b751",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ea9d14a64784357891d7d1fff3002dfef92a95cb0d3dcf6bf791245d6f643727",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9142011834319527,
+      "component_id": "cmp_ee153b103f7b8f8a4b41c394580f7478db00f07f18f8e597751ea25147b1c668",
+      "macro_f1": 0.295447409733124,
+      "sample_count": 338,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ee3e24df7e48557326d3f7a7bc4d52fedcdbee0c03a8400599821ddc8cb1010b",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ee86bd330ac34f613f4c6aeb5a526d104cf4a1314136324806f4766144a7c28c",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.875,
+      "component_id": "cmp_ee91036774acb174119c8b0d08ec5c73c6d48c2114b243731dae3b932a74266a",
+      "macro_f1": 0.24761904761904757,
+      "sample_count": 16,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ef12067332796b9da51779c0ce66fd3c4e5a5837b7e12eb0e692b9fdb689f0f9",
+      "macro_f1": null,
+      "sample_count": 9,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_effeeda2d13da56664036ca4a6b12e0faa73f35d9483d6fc2947e86c775114cf",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f01b05f9b60c9ea396ca076ac061a7b43b93b329d7bf1210c848cc6439d70f21",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9230769230769231,
+      "component_id": "cmp_f042b94d5ebadbaff9126ef985dfa54a698f616adacff4e7ec58bc8a2655c695",
+      "macro_f1": 0.27904761904761904,
+      "sample_count": 13,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f0a917e6c21125e48d01bc9ae702383379cbfd88273f0337eedba721d08bfc03",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f0ac92a1264cc20cebbdd46b6415f7a8c8d18b010d6a7d6046554cc275416c73",
+      "macro_f1": null,
+      "sample_count": 6,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f10fe785bbd71e7f5c0620a341080d34d7eb906fafd9f75acf631a9a8e6fe629",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f17abec941911a61ba418c3084e9023b4e6226f6a968f90b9b9fb1aeb6f9c4a9",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9722222222222222,
+      "component_id": "cmp_f1e3a3fe004f97a3df7eb6217d23cce9954bfab65c54758d3b4c882753b46058",
+      "macro_f1": 0.27999999999999997,
+      "sample_count": 36,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f2416bc6f59043553d4071f1a6a1fdc5d1daa68343f9c68d65341bc1f2636ae3",
+      "macro_f1": null,
+      "sample_count": 5,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f2ee97305ab2683daec5e17d72f18f77ee88ae9a2ec78d1512d65c7ae7e53514",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f43ff5b4782f92493fde4fa9ff0b92bc183da02b347edc8abdf7202cdf757776",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f4ff1c4a9ad21ab1aafa4a81912d10e9343a8cd6ebcb6d221d3427311c236c46",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f532be13db8e8cbe80cb9fc0606bf303d9b582b0e955f93abd17906cce6364d1",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.8333333333333334,
+      "component_id": "cmp_f6c1cc1aeb7e4945c2b1a334ea2d8a2aadd15a1c8dee1f3a4f3824a05037be80",
+      "macro_f1": 0.4290476190476191,
+      "sample_count": 18,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": 0.9333333333333333,
+      "component_id": "cmp_f7825fdf00a9a97057e5f238901ae703878d7447a50929205a1b75e824a1174d",
+      "macro_f1": 0.29473684210526313,
+      "sample_count": 15,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f7e7d9d56d66cb089b455993ed48ac8f134e6b593c7ead6fd3e99622649b0c91",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f805b246ead6ed21d3fae1022b4ceb5d8a7f7e4594f5883f747f847eb5fe752b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_f8ce22f61dfb89ff11ac4ccaabf9971fdae27d286384ebd4e4091a37c9d7b1ac",
+      "macro_f1": 0.2,
+      "sample_count": 13,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f95307f3ed728a4b6ac333ef08b6c2e0a9f36a5e822c39e680b9085a28bedf92",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f9aa517f5c287049541f38b7162c52a1e401a64e91d21279300ab95906d214e2",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_f9d19591dd6faf7d246b057cd5e5eb15adfc4d591e46f0378c1a02b5db67e3f7",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 0.9166666666666666,
+      "component_id": "cmp_f9f846d72b3b909d9849e343d77d7aad1e7f75ee4bac6f08eba03cee7997e434",
+      "macro_f1": 0.09565217391304348,
+      "sample_count": 12,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fa38bfb48ffd0b7fb0a20fbbf954981335b884040328f29e80a09e8b85cb4636",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fa8dba9393c2075c41d41092c2f9923181ff50cf839c8472f5ab9c04377b022b",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fabae2af4a12d9a115e6dc4b0b48d39339f5360da98a077996b2a5bc92400e76",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_fb54e844268388ef47a571cc116e63f1f61375bdce3b23ccccd6523f71a706f5",
+      "macro_f1": 0.1,
+      "sample_count": 22,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fc0b901bac251a61671d675c61d12a7d645114b9278644d1d5a2f48d3711312f",
+      "macro_f1": null,
+      "sample_count": 1,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fc8cb7e20b142609871a3b0a9af8433e0c2262c67528580790a47da88dceceb2",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fd64f40e76576eb632e04824e958f64d38576f0c5e84552a5e2b84d9ce847163",
+      "macro_f1": null,
+      "sample_count": 2,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_fd6588aedc0d71a0606ed905ceea7f5c6530d5c19e11ae8c3a960348492aa3a9",
+      "macro_f1": 0.5,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_fdd16489cbd63b7e6f680aaf7244151ebde99dcd9573f4263dc3512b6a3aeb2d",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_fe609515b1f26acffbbee1ad4d541fd7b4a357cb9d9097f31a30ca10fecb7019",
+      "macro_f1": 0.3,
+      "sample_count": 10,
+      "status": "sufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ff73ea43da4eb4e4246a8e45550ec481001f1cf03e9980a013158b79886216ca",
+      "macro_f1": null,
+      "sample_count": 3,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ffbeb91af386258834e33b97b6e7cea437384190c3148e49e8dc897788f6ba11",
+      "macro_f1": null,
+      "sample_count": 4,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": null,
+      "component_id": "cmp_ffd2ac70f19fcd0909146ee8087488eaa9f7da47243b5f666ad2afb5654c9082",
+      "macro_f1": null,
+      "sample_count": 7,
+      "status": "insufficient_samples"
+    },
+    {
+      "accuracy": 1.0,
+      "component_id": "cmp_fff9e5c715a163e4e91438ece7bd2ac20e0968759a4ce6f51c360681eaaa2add",
+      "macro_f1": 0.1,
+      "sample_count": 71,
+      "status": "sufficient_samples"
+    }
+  ],
+  "limitations": [
+    "This is sample-level spatial separation, not source-scene-independent holdout validation.",
+    "It is not a contiguous unseen-region geographic holdout.",
+    "Calibration values are test-set estimates and were not tuned on the test set."
+  ],
+  "overall_metrics": {
+    "accuracy": 0.9041697147037308,
+    "balanced_accuracy": 0.9038871488895891,
+    "macro_f1": 0.9010685231749495
+  },
+  "run_id": "member4_run_seed_20261214_final",
+  "sample_count": 4101,
+  "split_designation": "spatially_separated_sample_level",
+  "uncertainty_summary": {
+    "maximum_confidence": 1.0,
+    "mean_confidence": 0.8611500859260559,
+    "mean_normalized_entropy": 0.18412664546182045,
+    "mean_predictive_entropy": 0.4239672690633875,
+    "median_confidence": 0.9389488101005554,
+    "minimum_confidence": 0.22163353860378265
+  }
+}
