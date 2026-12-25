@@ -2,7 +2,7 @@
   "dataset": {
     "archive_md5": "091174add3c8e680a49244acf185b9f0",
     "dataset_content_inventory_sha256": "44108ec74d67442ad6116433a878ecf2e54aaa6596f79b841ae98cd4529cc4e6",
-    "manifest_sha256": "f0de68e0edd3873b9a909f1f29e0ab925debcadfbdc8546ee7aae21158453988",
+    "manifest_sha256": "bb8093724e0459bf351789e9772d14d8e73799cbb9a0bd568898b1045a1586a0",
     "name": "EuroSAT Multispectral",
     "per_class_counts": {
       "test": {
@@ -50,7 +50,7 @@
       "validation": 4103
     },
     "split_designation": "spatially_separated_sample_level",
-    "split_metadata_sha256": "d91f694bca8ed1c7ad6876f66014eb4dd686ccd533141244c1ce07330f23fe79",
+    "split_metadata_sha256": "b024509448d8f353e878c6d679a99a086440dcbde1f37661d153b81197f765c9",
     "version": "v2"
   },
   "input": {
@@ -256,7 +256,7 @@
     ],
     "numpy": "2.5.5",
     "preprocessing_script_sha256": "7282cb5caf39cd3ea4c8da3e43ed9126de0d8a48c392adc920c3a1ce221966f7",
-    "python": "3.14.0",
+    "python": "3.12.10",
     "references": [
       "https://zenodo.org/records/7711810",
       "https://github.com/phelber/eurosat/blob/master/README.md",
