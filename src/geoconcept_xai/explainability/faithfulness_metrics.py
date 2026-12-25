@@ -95,6 +95,9 @@ def evaluate_deletion_insertion(
     if image.ndim != 4 or image.shape[0] != 1:
         raise ValueError("Image must have shape (1, C, H, W).")
 
+    if image.shape[1] != 13:
+        raise ValueError("GeoConceptNet faithfulness requires all 13 bands.")
+
     if steps < 1:
         raise ValueError("steps must be at least 1.")
 

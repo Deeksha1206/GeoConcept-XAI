@@ -50,7 +50,7 @@
       "validation": 4103
     },
     "split_designation": "spatially_separated_sample_level",
-    "split_metadata_sha256": "b024509448d8f353e878c6d679a99a086440dcbde1f37661d153b81197f765c9",
+    "split_metadata_sha256": "67fcdc52db2ea3adc45525b6d9c2e81f38bb4de113111cc7a136718858d9fba7",
     "version": "v2"
   },
   "input": {

@@ -5,8 +5,24 @@ from captum.attr import IntegratedGradients
 
 class GeoConceptIntegratedGradients:
     """
-    Integrated Gradients implementation for GeoConceptNet.
+    Integrated Gradients for GeoConceptNet.
+
+    Input:
+        Normalized multispectral Sentinel-2 tensor
+        Shape: (batch, 13, 64, 64)
+
+    Baseline:
+        Zero baseline in normalized input space.
+        Since inputs are globally z-score normalized using
+        training-set statistics, zero corresponds to the
+        training mean for each spectral band.
+
+    Target:
+        The requested class, or the model's predicted class
+        when class_idx is None.
     """
+
+    NUM_CLASSES = 10
 
     def __init__(self, model):
         self.model = model
@@ -26,11 +42,34 @@ class GeoConceptIntegratedGradients:
     ):
         self.model.eval()
 
+        if input_tensor.ndim != 4:
+            raise ValueError(
+                "Expected input shape (batch, 13, 64, 64)"
+            )
+
+        if input_tensor.shape[1] != 13:
+            raise ValueError(
+                "Expected 13 Sentinel-2 spectral bands"
+            )
+
         if class_idx is None:
             with torch.no_grad():
                 output = self.model(input_tensor)
                 class_idx = output.logits.argmax(dim=1).item()
 
+        if not isinstance(class_idx, int):
+            raise ValueError("class_idx must be an integer")
+
+        if not 0 <= class_idx < self.NUM_CLASSES:
+            raise ValueError(
+                f"class_idx must be between 0 and "
+                f"{self.NUM_CLASSES - 1}"
+            )
+
+        if n_steps < 1:
+            raise ValueError("n_steps must be at least 1")
+
+        # Zero in normalized space represents the training mean.
         baseline = torch.zeros_like(input_tensor)
 
         attributions, convergence_delta = self.ig.attribute(

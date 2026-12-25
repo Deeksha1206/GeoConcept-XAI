@@ -1,88 +1,119 @@
 
-from pathlib import Path
+import os
 import csv
+import argparse
+from pathlib import Path
 
 import torch
 import numpy as np
 
 from geoconcept_xai.models.geoconceptnet import (
-    load_geoconceptnet_checkpoint
+    load_geoconceptnet_checkpoint,
 )
-
 from geoconcept_xai.explainability.data_loader import (
-    load_xai_batches
+    load_xai_batches,
 )
-
 from geoconcept_xai.explainability.shap_explainer import (
-    GeoConceptSHAP
+    GeoConceptSHAP,
 )
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-CHECKPOINT_PATH = (
-    r"C:\Users\Meghana SH\Downloads\GeoConceptNet_Release"
-    r"\GeoConceptNet_Release\best_checkpoint.pt"
+DEFAULT_CHECKPOINT = (
+    PROJECT_ROOT / "checkpoints" / "best_checkpoint.pt"
 )
-
-OUTPUT_DIR = Path("reports/explainability")
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 BAND_NAMES = [
     "B01", "B02", "B03", "B04", "B05",
     "B06", "B07", "B08", "B8A", "B09",
-    "B10", "B11", "B12"
+    "B10", "B11", "B12",
 ]
-
-NUM_IMAGES = 10
-BACKGROUND_SAMPLES = 4
-
-
-def extract_image_and_label(batch):
-
-    if isinstance(batch, dict):
-        images = batch.get("images", batch.get("image"))
-        labels = batch.get("labels", batch.get("label"))
-
-        if images is None or labels is None:
-            raise ValueError(
-                f"Unexpected batch dictionary keys: {batch.keys()}"
-            )
-
-        return images, labels
-
-    if isinstance(batch, (tuple, list)) and len(batch) >= 2:
-        return batch[0], batch[1]
-
-    raise ValueError(
-        f"Unsupported batch structure: {type(batch)}"
-    )
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Evaluate SHAP spectral band importance on EuroSAT-MS validation data."
+    )
+
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=Path(
+            os.environ.get(
+                "GEOCONCEPTNET_CHECKPOINT",
+                str(DEFAULT_CHECKPOINT),
+            )
+        ),
+        help="Path to GeoConceptNet checkpoint.",
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=PROJECT_ROOT / "reports" / "explainability",
+    )
+
+    parser.add_argument(
+        "--num-images",
+        type=int,
+        default=10,
+    )
+
+    parser.add_argument(
+        "--background-samples",
+        type=int,
+        default=4,
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=2026,
+        help="Seed for stochastic SHAP sampling.",
+    )
+
+    args = parser.parse_args()
+
+    if not args.checkpoint.exists():
+        raise FileNotFoundError(
+            f"Checkpoint not found: {args.checkpoint}"
+        )
+
+    if args.num_images < 1 or args.background_samples < 1:
+        raise ValueError(
+            "num-images and background-samples must be positive."
+        )
+
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+
+    args.output_dir.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
     print("Loading GeoConceptNet checkpoint...")
 
-    model, _ = load_geoconceptnet_checkpoint(
-        CHECKPOINT_PATH
+    model, checkpoint = load_geoconceptnet_checkpoint(
+        str(args.checkpoint)
     )
 
     model.eval()
-
     device = next(model.parameters()).device
+
+    class_names = checkpoint["metadata"]["class_names"]
 
     print("Loading validation samples...")
 
     samples = []
 
-    for batch in load_xai_batches(
+    for images, labels, paths in load_xai_batches(
         split_name="validation",
-        batch_size=1
+        batch_size=1,
     ):
-
-        images, labels = extract_image_and_label(batch)
-
         images = torch.as_tensor(
             images,
-            dtype=torch.float32
+            dtype=torch.float32,
         )
 
         labels = torch.as_tensor(labels)
@@ -90,65 +121,69 @@ def main():
         if images.ndim == 3:
             images = images.unsqueeze(0)
 
-        samples.append((images, labels))
+        samples.append((images, labels, paths))
 
-        if len(samples) >= NUM_IMAGES + BACKGROUND_SAMPLES:
+        if len(samples) >= args.num_images + args.background_samples:
             break
 
-    if len(samples) <= BACKGROUND_SAMPLES:
+    if len(samples) <= args.background_samples:
         raise RuntimeError(
-            "Not enough validation samples."
+            "Not enough validation samples for SHAP background and evaluation."
         )
 
     background_tensor = torch.cat(
-        [sample[0] for sample in samples[:BACKGROUND_SAMPLES]],
-        dim=0
+        [
+            sample[0]
+            for sample in samples[:args.background_samples]
+        ],
+        dim=0,
     ).to(device)
 
     explainer = GeoConceptSHAP(
         model,
-        background_samples=BACKGROUND_SAMPLES
+        background_samples=args.background_samples,
     )
 
     all_band_scores = []
 
     print("Generating SHAP explanations...")
 
-    for index in range(
-        BACKGROUND_SAMPLES,
-        len(samples)
+    evaluation_samples = samples[args.background_samples:]
+
+    for index, (input_tensor, label, paths) in enumerate(
+        evaluation_samples,
+        start=1,
     ):
-
-        input_tensor, label = samples[index]
-
         input_tensor = input_tensor.to(device)
 
         shap_values, class_idx = explainer.generate(
             input_tensor,
-            background_tensor
+            background_tensor,
         )
 
         band_scores = explainer.band_importance(
-            shap_values
+            shap_values,
+            class_idx,
         )
 
         all_band_scores.append(band_scores)
 
         print(
-            f"Image {index - BACKGROUND_SAMPLES + 1}: "
-            f"True={label.item()}, Predicted={class_idx}"
+            f"Image {index}: {Path(paths[0]).name} | "
+            f"True={class_names[int(label[0])]} | "
+            f"Explained class={class_names[class_idx]}"
         )
 
     all_band_scores = np.asarray(all_band_scores)
 
     mean_scores = np.mean(
         all_band_scores,
-        axis=0
+        axis=0,
     )
 
     std_scores = np.std(
         all_band_scores,
-        axis=0
+        axis=0,
     )
 
     print("\nAverage SHAP Band Importance:")
@@ -156,43 +191,49 @@ def main():
     for band, mean, std in zip(
         BAND_NAMES,
         mean_scores,
-        std_scores
+        std_scores,
     ):
         print(
             f"{band}: Mean={mean:.8f}, Std={std:.8f}"
         )
 
     output_file = (
-        OUTPUT_DIR / "shap_validation_band_importance.csv"
+        args.output_dir / "shap_validation_band_importance.csv"
     )
 
     with open(
         output_file,
         "w",
         newline="",
-        encoding="utf-8"
+        encoding="utf-8",
     ) as file:
-
         writer = csv.writer(file)
 
         writer.writerow([
             "Band",
             "Mean_SHAP_Importance",
-            "Std_SHAP_Importance"
+            "Std_SHAP_Importance",
+            "Num_Images",
+            "Background_Samples",
+            "Seed",
         ])
 
         for band, mean, std in zip(
             BAND_NAMES,
             mean_scores,
-            std_scores
+            std_scores,
         ):
             writer.writerow([
                 band,
                 float(mean),
-                float(std)
+                float(std),
+                len(all_band_scores),
+                args.background_samples,
+                args.seed,
             ])
 
     print("\nAnalyzed images:", len(all_band_scores))
+    print("Checkpoint:", args.checkpoint)
     print("Saved results to:", output_file)
 
 

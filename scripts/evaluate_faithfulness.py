@@ -1,4 +1,5 @@
 
+import argparse
 import csv
 from pathlib import Path
 
@@ -22,13 +23,17 @@ from geoconcept_xai.explainability.integrated_gradients import (
 # CONFIGURATION
 # ============================================================
 
-CHECKPOINT_PATH = (
-    r"C:\Users\Meghana SH\Downloads\GeoConceptNet_Release"
-    r"\GeoConceptNet_Release\best_checkpoint.pt"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DEFAULT_CHECKPOINT = (
+    PROJECT_ROOT / "checkpoints" / "best_checkpoint.pt"
 )
 
-OUTPUT_PATH = Path(
-    "reports/explainability/faithfulness_evaluation.csv"
+DEFAULT_OUTPUT = (
+    PROJECT_ROOT
+    / "reports"
+    / "explainability"
+    / "faithfulness_evaluation.csv"
 )
 
 SAMPLES_PER_CLASS = 3
@@ -55,14 +60,64 @@ CLASS_NAMES = [
 ]
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Evaluate Integrated Gradients faithfulness."
+    )
+
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=DEFAULT_CHECKPOINT,
+        help="Path to trained GeoConceptNet checkpoint.",
+    )
+
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help="Path for evaluation CSV.",
+    )
+
+    parser.add_argument(
+        "--samples-per-class",
+        type=int,
+        default=SAMPLES_PER_CLASS,
+    )
+
+    parser.add_argument(
+        "--ig-steps",
+        type=int,
+        default=IG_STEPS,
+    )
+
+    parser.add_argument(
+        "--evaluation-steps",
+        type=int,
+        default=EVALUATION_STEPS,
+    )
+
+    parser.add_argument(
+        "--random-runs",
+        type=int,
+        default=RANDOM_RUNS,
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=RANDOM_SEED,
+    )
+
+    return parser.parse_args()
+
+
 # ============================================================
 # DATA EXTRACTION
 # ============================================================
 
 def extract_batch(batch):
-
     if isinstance(batch, dict):
-
         images = batch.get(
             "images",
             batch.get("image"),
@@ -74,7 +129,6 @@ def extract_batch(batch):
         )
 
     else:
-
         images = batch[0]
         labels = batch[1]
 
@@ -82,7 +136,6 @@ def extract_batch(batch):
 
 
 def convert_batch(images, labels, device):
-
     images = torch.as_tensor(
         images,
         dtype=torch.float32,
@@ -113,13 +166,10 @@ def get_target_confidence(
     image,
     target_class,
 ):
-
     model.eval()
 
     with torch.no_grad():
-
         output = model(image)
-
         probabilities = output.probabilities
 
         confidence = probabilities[
@@ -134,13 +184,10 @@ def get_prediction(
     model,
     image,
 ):
-
     model.eval()
 
     with torch.no_grad():
-
         output = model(image)
-
         probabilities = output.probabilities
 
         predicted_class = probabilities.argmax(
@@ -162,13 +209,9 @@ def get_prediction(
 def attribution_to_pixel_scores(
     attributions,
 ):
-
     # Attribution shape: [1, 13, 64, 64]
-    # Average absolute attribution across spectral bands.
-
-    scores = attributions.abs().mean(
-        dim=1
-    )
+    # Mean absolute attribution across spectral bands.
+    scores = attributions.abs().mean(dim=1)
 
     # Shape: [1, 64, 64]
     scores = scores.squeeze(0)
@@ -188,19 +231,13 @@ def evaluate_curve(
     pixel_order,
     target_class,
     mode,
+    evaluation_steps,
 ):
-
     image = image.detach()
 
-    # Original image shape: [1, 13, 64, 64]
     _, channels, height, width = image.shape
 
     total_pixels = height * width
-
-    step_size = max(
-        1,
-        total_pixels // EVALUATION_STEPS,
-    )
 
     baseline = torch.full_like(
         image,
@@ -208,22 +245,18 @@ def evaluate_curve(
     )
 
     if mode == "deletion":
-
         modified_image = image.clone()
 
     elif mode == "insertion":
-
         modified_image = baseline.clone()
 
     else:
-
         raise ValueError(
             "mode must be deletion or insertion"
         )
 
     confidence_curve = []
 
-    # Initial confidence.
     confidence_curve.append(
         get_target_confidence(
             model,
@@ -232,16 +265,9 @@ def evaluate_curve(
         )
     )
 
-    for step in range(
-        EVALUATION_STEPS
-    ):
-
-        start = step * step_size
-
-        end = min(
-            start + step_size,
-            total_pixels,
-        )
+    for step in range(evaluation_steps):
+        start = step * total_pixels // evaluation_steps
+        end = (step + 1) * total_pixels // evaluation_steps
 
         if start >= total_pixels:
             break
@@ -256,7 +282,10 @@ def evaluate_curve(
             device=image.device,
         )
 
-        selected_pixels = np.asarray(selected_pixels).copy()
+        selected_pixels = np.asarray(
+            selected_pixels
+        ).copy()
+
         mask[selected_pixels] = True
 
         mask = mask.reshape(
@@ -274,7 +303,6 @@ def evaluate_curve(
         )
 
         if mode == "deletion":
-
             modified_image = torch.where(
                 mask,
                 baseline,
@@ -282,7 +310,6 @@ def evaluate_curve(
             )
 
         else:
-
             modified_image = torch.where(
                 mask,
                 image,
@@ -295,34 +322,14 @@ def evaluate_curve(
             target_class,
         )
 
-        confidence_curve.append(
-            confidence
-        )
-
-    # Ensure the final step covers all pixels.
-    if len(confidence_curve) < EVALUATION_STEPS + 1:
-
-        if mode == "deletion":
-
-            modified_image = baseline.clone()
-
-        else:
-
-            modified_image = image.clone()
-
-        confidence_curve.append(
-            get_target_confidence(
-                model,
-                modified_image,
-                target_class,
-            )
-        )
+        confidence_curve.append(confidence)
 
     confidence_curve = np.asarray(
         confidence_curve,
         dtype=np.float64,
     )
 
+    # Normalize AUC to the number of curve intervals.
     auc = np.trapezoid(
         confidence_curve
     ) / (
@@ -342,18 +349,16 @@ def evaluate_random_baseline(
     target_class,
     total_pixels,
     image_index,
+    random_runs,
+    random_seed,
+    evaluation_steps,
 ):
-
     random_deletion_aucs = []
-
     random_insertion_aucs = []
 
-    for run in range(
-        RANDOM_RUNS
-    ):
-
+    for run in range(random_runs):
         rng = np.random.default_rng(
-            RANDOM_SEED
+            random_seed
             + image_index
             + run
         )
@@ -368,6 +373,7 @@ def evaluate_random_baseline(
             pixel_order=random_order,
             target_class=target_class,
             mode="deletion",
+            evaluation_steps=evaluation_steps,
         )
 
         insertion_auc, _ = evaluate_curve(
@@ -376,6 +382,7 @@ def evaluate_random_baseline(
             pixel_order=random_order,
             target_class=target_class,
             mode="insertion",
+            evaluation_steps=evaluation_steps,
         )
 
         random_deletion_aucs.append(
@@ -404,8 +411,11 @@ def evaluate_image(
     image,
     true_class,
     image_index,
+    ig_steps,
+    evaluation_steps,
+    random_runs,
+    random_seed,
 ):
-
     predicted_class, original_confidence = (
         get_prediction(
             model,
@@ -413,12 +423,12 @@ def evaluate_image(
         )
     )
 
-    # Explain the class predicted by the model.
+    # Explain the model's predicted class.
     attributions, target_class, convergence_delta = (
         ig_explainer.generate(
             image,
             class_idx=predicted_class,
-            n_steps=IG_STEPS,
+            n_steps=ig_steps,
         )
     )
 
@@ -426,36 +436,38 @@ def evaluate_image(
         attributions
     )
 
-    # High importance pixels first.
+    # Highest absolute importance first.
     ig_order = np.argsort(
         pixel_scores
     )[::-1]
 
-    total_pixels = image.shape[-2] * image.shape[-1]
+    total_pixels = (
+        image.shape[-2]
+        * image.shape[-1]
+    )
 
-    # IG deletion.
-    ig_deletion_auc, ig_deletion_curve = (
+    ig_deletion_auc, _ = (
         evaluate_curve(
             model=model,
             image=image,
             pixel_order=ig_order,
             target_class=target_class,
             mode="deletion",
+            evaluation_steps=evaluation_steps,
         )
     )
 
-    # IG insertion.
-    ig_insertion_auc, ig_insertion_curve = (
+    ig_insertion_auc, _ = (
         evaluate_curve(
             model=model,
             image=image,
             pixel_order=ig_order,
             target_class=target_class,
             mode="insertion",
+            evaluation_steps=evaluation_steps,
         )
     )
 
-    # Random baseline.
     (
         random_deletion_auc,
         random_insertion_auc,
@@ -467,6 +479,9 @@ def evaluate_image(
         target_class=target_class,
         total_pixels=total_pixels,
         image_index=image_index,
+        random_runs=random_runs,
+        random_seed=random_seed,
+        evaluation_steps=evaluation_steps,
     )
 
     return {
@@ -475,9 +490,7 @@ def evaluate_image(
         "true_class_name": CLASS_NAMES[true_class],
         "predicted_class": predicted_class,
         "predicted_class_name": CLASS_NAMES[predicted_class],
-        "prediction_correct": (
-            predicted_class == true_class
-        ),
+        "prediction_correct": predicted_class == true_class,
         "original_confidence": original_confidence,
         "ig_deletion_auc": ig_deletion_auc,
         "random_deletion_auc": random_deletion_auc,
@@ -486,19 +499,17 @@ def evaluate_image(
         "random_insertion_auc": random_insertion_auc,
         "random_insertion_std": random_insertion_std,
         "ig_deletion_advantage": (
-            random_deletion_auc
-            - ig_deletion_auc
+            random_deletion_auc - ig_deletion_auc
         ),
         "ig_insertion_advantage": (
-            random_insertion_auc
-            - ig_insertion_auc
+            random_insertion_auc - ig_insertion_auc
         ),
         "ig_convergence_delta": float(
             convergence_delta.reshape(-1)[0].item()
         ),
-        "ig_steps": IG_STEPS,
-        "evaluation_steps": EVALUATION_STEPS,
-        "random_runs": RANDOM_RUNS,
+        "ig_steps": ig_steps,
+        "evaluation_steps": evaluation_steps,
+        "random_runs": random_runs,
     }
 
 
@@ -507,6 +518,32 @@ def evaluate_image(
 # ============================================================
 
 def main():
+    args = parse_args()
+
+    if not args.checkpoint.exists():
+        raise FileNotFoundError(
+            f"Checkpoint not found: {args.checkpoint}"
+        )
+
+    if args.samples_per_class < 1:
+        raise ValueError(
+            "samples-per-class must be at least 1"
+        )
+
+    if args.ig_steps < 1:
+        raise ValueError(
+            "ig-steps must be at least 1"
+        )
+
+    if args.evaluation_steps < 1:
+        raise ValueError(
+            "evaluation-steps must be at least 1"
+        )
+
+    if args.random_runs < 1:
+        raise ValueError(
+            "random-runs must be at least 1"
+        )
 
     print(
         "Loading trained GeoConceptNet checkpoint..."
@@ -514,7 +551,7 @@ def main():
 
     model, checkpoint = (
         load_geoconceptnet_checkpoint(
-            CHECKPOINT_PATH
+            str(args.checkpoint)
         )
     )
 
@@ -524,35 +561,32 @@ def main():
         model.parameters()
     ).device
 
-    print(
-        "Model loaded successfully."
-    )
+    class_names = checkpoint["metadata"]["class_names"]
 
-    print(
-        "Device:",
-        device,
-    )
+    if len(class_names) != NUM_CLASSES:
+        raise ValueError(
+            f"Expected {NUM_CLASSES} classes, "
+            f"found {len(class_names)}"
+        )
 
-    print(
-        "\nLoading validation samples..."
-    )
+    print("Model loaded successfully.")
+    print("Device:", device)
+    print("Class order:", class_names)
+
+    print("\nLoading validation samples...")
 
     loader = load_xai_batches(
         split_name="validation",
         batch_size=1,
     )
 
-    # Collect equal number of samples from each class.
     class_samples = {
         class_idx: []
         for class_idx in range(NUM_CLASSES)
     }
 
     for batch in loader:
-
-        images, labels = extract_batch(
-            batch
-        )
+        images, labels = extract_batch(batch)
 
         images, labels = convert_batch(
             images,
@@ -560,10 +594,7 @@ def main():
             device,
         )
 
-        for i in range(
-            images.shape[0]
-        ):
-
+        for i in range(images.shape[0]):
             class_idx = int(
                 labels[i].item()
             )
@@ -571,73 +602,55 @@ def main():
             if class_idx not in class_samples:
                 continue
 
-            if len(
-                class_samples[class_idx]
-            ) < SAMPLES_PER_CLASS:
-
+            if len(class_samples[class_idx]) < args.samples_per_class:
                 class_samples[class_idx].append(
                     images[i:i + 1].detach()
                 )
 
         if all(
             len(class_samples[class_idx])
-            >= SAMPLES_PER_CLASS
+            >= args.samples_per_class
             for class_idx in range(NUM_CLASSES)
         ):
-
             break
 
-    print(
-        "\nClass-balanced sample selection:"
-    )
+    print("\nClass-balanced sample selection:")
 
-    for class_idx in range(
-        NUM_CLASSES
-    ):
-
+    for class_idx in range(NUM_CLASSES):
         print(
-            f"{CLASS_NAMES[class_idx]}: "
+            f"{class_names[class_idx]}: "
             f"{len(class_samples[class_idx])} images"
         )
 
     if any(
         len(class_samples[class_idx])
-        < SAMPLES_PER_CLASS
+        < args.samples_per_class
         for class_idx in range(NUM_CLASSES)
     ):
-
         raise RuntimeError(
             "Not enough validation samples in one or more classes."
         )
 
-    ig_explainer = (
-        GeoConceptIntegratedGradients(
-            model
-        )
+    ig_explainer = GeoConceptIntegratedGradients(
+        model
     )
 
     results = []
-
     image_index = 0
 
     print(
         "\nStarting class-balanced faithfulness evaluation..."
     )
 
-    for class_idx in range(
-        NUM_CLASSES
-    ):
-
+    for class_idx in range(NUM_CLASSES):
         print(
             f"\nEvaluating class: "
-            f"{CLASS_NAMES[class_idx]}"
+            f"{class_names[class_idx]}"
         )
 
         for image in class_samples[class_idx]:
-
             image_index += 1
 
-            # True label corresponds to the selected validation class.
             true_class = class_idx
 
             metrics = evaluate_image(
@@ -646,11 +659,21 @@ def main():
                 image=image,
                 true_class=true_class,
                 image_index=image_index,
+                ig_steps=args.ig_steps,
+                evaluation_steps=args.evaluation_steps,
+                random_runs=args.random_runs,
+                random_seed=args.seed,
             )
 
-            results.append(
-                metrics
-            )
+            metrics["true_class_name"] = class_names[
+                metrics["true_class"]
+            ]
+
+            metrics["predicted_class_name"] = class_names[
+                metrics["predicted_class"]
+            ]
+
+            results.append(metrics)
 
             print(
                 f"Image {image_index}: "
@@ -662,35 +685,31 @@ def main():
                 f"Random Ins={metrics['random_insertion_auc']:.4f}"
             )
 
-    # --------------------------------------------------------
+    # ========================================================
     # SAVE CSV
-    # --------------------------------------------------------
+    # ========================================================
 
-    OUTPUT_PATH.parent.mkdir(
+    args.output.parent.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    with OUTPUT_PATH.open(
+    with args.output.open(
         "w",
         newline="",
         encoding="utf-8",
     ) as file:
-
         writer = csv.DictWriter(
             file,
             fieldnames=results[0].keys(),
         )
 
         writer.writeheader()
+        writer.writerows(results)
 
-        writer.writerows(
-            results
-        )
-
-    # --------------------------------------------------------
+    # ========================================================
     # SUMMARY
-    # --------------------------------------------------------
+    # ========================================================
 
     mean_ig_deletion = np.mean([
         row["ig_deletion_auc"]
@@ -727,29 +746,12 @@ def main():
         for row in results
     ])
 
-    print(
-        "\nClass-Balanced Faithfulness Summary"
-    )
-
-    print(
-        "----------------------------------"
-    )
-
-    print(
-        f"Images Evaluated: {len(results)}"
-    )
-
-    print(
-        f"Classes Evaluated: {NUM_CLASSES}"
-    )
-
-    print(
-        f"Images Per Class: {SAMPLES_PER_CLASS}"
-    )
-
-    print(
-        f"Prediction Accuracy: {prediction_accuracy:.2%}"
-    )
+    print("\nClass-Balanced Faithfulness Summary")
+    print("----------------------------------")
+    print(f"Images Evaluated: {len(results)}")
+    print(f"Classes Evaluated: {NUM_CLASSES}")
+    print(f"Images Per Class: {args.samples_per_class}")
+    print(f"Prediction Accuracy: {prediction_accuracy:.2%}")
 
     print(
         f"Mean IG Deletion AUC: "
@@ -781,9 +783,7 @@ def main():
         f"{mean_insertion_advantage:.4f}"
     )
 
-    print(
-        f"\nSaved results to: {OUTPUT_PATH}"
-    )
+    print(f"\nSaved results to: {args.output}")
 
 
 if __name__ == "__main__":
