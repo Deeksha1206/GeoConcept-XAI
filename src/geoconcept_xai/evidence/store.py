@@ -573,6 +573,30 @@ def get_run_overview(database_path: str | Path, run_id: str) -> dict | None:
     return result
 
 
+def get_runs(
+    database_path: str | Path,
+    model_id: str | None = None,
+) -> list[dict]:
+    """List registered runs, optionally scoped to an exact model identifier."""
+    if model_id is not None and not model_id.strip():
+        raise ValueError("model_id must not be empty")
+    query = """
+        SELECT r.run_id, r.experiment_name, r.status, r.seed,
+               r.started_at, r.completed_at, m.model_id, m.name AS model_name
+        FROM runs r
+        LEFT JOIN models m ON m.model_id = r.model_id
+    """
+    parameters: tuple[str, ...] = ()
+    if model_id is not None:
+        query += " WHERE r.model_id = ?"
+        parameters = (model_id,)
+    query += " ORDER BY r.completed_at DESC, r.run_id"
+    with closing(sqlite3.connect(database_path)) as connection:
+        connection.row_factory = sqlite3.Row
+        rows = connection.execute(query, parameters).fetchall()
+    return [dict(row) for row in rows]
+
+
 def get_calibration_results(database_path: str | Path, run_id: str) -> list[dict]:
     with closing(sqlite3.connect(database_path)) as connection:
         connection.row_factory = sqlite3.Row

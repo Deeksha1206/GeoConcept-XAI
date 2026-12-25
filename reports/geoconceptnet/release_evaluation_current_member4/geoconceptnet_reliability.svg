@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 410" role="img" aria-label="GeoConceptNet reliability diagram">
+<style>text{font-family:Arial,sans-serif;fill:#26364a}.axis{stroke:#8091a4;stroke-width:1}.grid{stroke:#d9e1e8;stroke-width:1}.line{fill:none;stroke:#1d78a5;stroke-width:3}.point{fill:#1d78a5}.correct{fill:#318b73}.incorrect{fill:#d37555}</style>
+<text x="270" y="26" text-anchor="middle" font-size="16">GeoConceptNet reliability diagram</text>
+<line class="grid" x1="66" y1="382" x2="396" y2="382"/>
+<line class="grid" x1="66" y1="52" x2="66" y2="382"/>
+<text x="66" y="402" text-anchor="middle" font-size="11">0.0</text>
+<text x="54" y="386" text-anchor="end" font-size="11">0.0</text>
+<line class="grid" x1="66" y1="316" x2="396" y2="316"/>
+<line class="grid" x1="132" y1="52" x2="132" y2="382"/>
+<text x="132" y="402" text-anchor="middle" font-size="11">0.2</text>
+<text x="54" y="320" text-anchor="end" font-size="11">0.2</text>
+<line class="grid" x1="66" y1="250" x2="396" y2="250"/>
+<line class="grid" x1="198" y1="52" x2="198" y2="382"/>
+<text x="198" y="402" text-anchor="middle" font-size="11">0.4</text>
+<text x="54" y="254" text-anchor="end" font-size="11">0.4</text>
+<line class="grid" x1="66" y1="184" x2="396" y2="184"/>
+<line class="grid" x1="264" y1="52" x2="264" y2="382"/>
+<text x="264" y="402" text-anchor="middle" font-size="11">0.6</text>
+<text x="54" y="188" text-anchor="end" font-size="11">0.6</text>
+<line class="grid" x1="66" y1="118" x2="396" y2="118"/>
+<line class="grid" x1="330" y1="52" x2="330" y2="382"/>
+<text x="330" y="402" text-anchor="middle" font-size="11">0.8</text>
+<text x="54" y="122" text-anchor="end" font-size="11">0.8</text>
+<line class="grid" x1="66" y1="52" x2="396" y2="52"/>
+<line class="grid" x1="396" y1="52" x2="396" y2="382"/>
+<text x="396" y="402" text-anchor="middle" font-size="11">1.0</text>
+<text x="54" y="56" text-anchor="end" font-size="11">1.0</text>
+<line class="axis" x1="66" y1="382" x2="396" y2="382"/>
+<line class="axis" x1="66" y1="52" x2="66" y2="382"/>
+<line x1="66" y1="382" x2="396" y2="52" stroke="#a8b4c0" stroke-dasharray="5 4"/>
+<text x="231.0" y="392" text-anchor="middle" font-size="12">Mean maximum softmax probability</text>
+<text transform="translate(18 217.0) rotate(-90)" text-anchor="middle" font-size="12">Accuracy</text>
+<circle class="point" cx="152.411" cy="382" r="4"><title>bin 3, n=1, probability=0.262, accuracy=0.000</title></circle>
+<circle class="point" cx="165.181" cy="52" r="4"><title>bin 4, n=1, probability=0.301, accuracy=1.000</title></circle>
+<circle class="point" cx="189.608" cy="162" r="4"><title>bin 5, n=3, probability=0.375, accuracy=0.667</title></circle>
+<circle class="point" cx="207.161" cy="193.429" r="4"><title>bin 6, n=14, probability=0.428, accuracy=0.571</title></circle>
+<circle class="point" cx="232.673" cy="236.412" r="4"><title>bin 7, n=34, probability=0.505, accuracy=0.441</title></circle>
+<circle class="point" cx="251.961" cy="242.667" r="4"><title>bin 8, n=45, probability=0.564, accuracy=0.422</title></circle>
+<circle class="point" cx="273.894" cy="189.5" r="4"><title>bin 9, n=48, probability=0.630, accuracy=0.583</title></circle>
+<circle class="point" cx="297.121" cy="204.308" r="4"><title>bin 10, n=52, probability=0.700, accuracy=0.538</title></circle>
+<circle class="point" cx="320.06" cy="147.192" r="4"><title>bin 11, n=52, probability=0.770, accuracy=0.712</title></circle>
+<circle class="point" cx="341.416" cy="122" r="4"><title>bin 12, n=99, probability=0.835, accuracy=0.788</title></circle>
+<circle class="point" cx="363.973" cy="99.3936" r="4"><title>bin 13, n=188, probability=0.903, accuracy=0.856</title></circle>
+<circle class="point" cx="393.74" cy="55.3333" r="4"><title>bin 14, n=3564, probability=0.993, accuracy=0.990</title></circle>
+<polyline class="line" points="152.411,382 165.181,52 189.608,162 207.161,193.429 232.673,236.412 251.961,242.667 273.894,189.5 297.121,204.308 320.06,147.192 341.416,122 363.973,99.3936 393.74,55.3333"/>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "experiment_name": "eurosat_ms_geoconceptnet",
+    "seed": 20261214,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "cpu_threads": 4,
+    "model_config_path": "configs/geoconceptnet.json",
+    "training": {
+      "batch_size": 8,
+      "max_epochs": 10,
+      "early_stopping_patience": 3,
+      "early_stopping_min_delta": 0.001,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "CrossEntropyLoss",
+      "class_weighting": null,
+      "training_shuffle": "deterministic per-epoch permutation using seed + epoch",
+      "selection_metric": "validation macro-F1",
+      "selection_tie_breaker": "lower validation loss within min_delta",
+      "validation_usage": "checkpoint selection and early stopping only",
+      "test_usage": "one evaluation after best-validation checkpoint selection",
+      "num_workers": 0
+    }
+  },
+  "model": {
+    "input_channels": 13,
+    "num_classes": 10,
+    "embedding_dim": 64,
+    "attention_heads": 4,
+    "transformer_depth": 2,
+    "dropout": 0.1,
+    "spectral_channels": 16,
+    "spatial_widths": [
+      16,
+      32,
+      64,
+      96
+    ]
+  },
+  "metadata": {
+    "experiment_name": "eurosat_ms_geoconceptnet",
+    "seed": 20261214,
+    "manifest_sha256": "f0de68e0edd3873b9a909f1f29e0ab925debcadfbdc8546ee7aae21158453988",
+    "split_metadata_sha256": "d91f694bca8ed1c7ad6876f66014eb4dd686ccd533141244c1ce07330f23fe79",
+    "normalization_sha256": "6d945786d69f3e98dbd91a0d4cb8be4bf55d831b1456feda31952d4e742b62e0",
+    "model_config_sha256": "cf0a6783c2876a19f3deaeca096d67c6575a193d98c4bf8c400ea3575d489b27",
+    "split_designation": "spatially_separated_sample_level",
+    "geographic_split_caveat": "Spatially separated at sample level; not source-scene-independent or a contiguous unseen-region holdout.",
+    "class_names": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "parameter_count": 666525
+  },
+  "training_protocol": "Validation macro-F1 checkpoint selection; test evaluated once after selection."
+}

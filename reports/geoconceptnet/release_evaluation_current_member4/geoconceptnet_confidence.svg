@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" role="img" aria-label="GeoConceptNet maximum-softmax distribution">
+<style>text{font-family:Arial,sans-serif;fill:#26364a}.axis{stroke:#8091a4;stroke-width:1}.grid{stroke:#d9e1e8;stroke-width:1}.line{fill:none;stroke:#1d78a5;stroke-width:3}.point{fill:#1d78a5}.correct{fill:#318b73}.incorrect{fill:#d37555}</style>
+<text x="270" y="26" text-anchor="middle" font-size="16">GeoConceptNet maximum-softmax distribution</text>
+<line class="axis" x1="58" y1="275" x2="508" y2="275"/>
+<rect class="correct" x="60" y="275" width="12.6" height="0"><title>correct 0</title></rect>
+<rect class="incorrect" x="73.2" y="275" width="12.6" height="0"><title>incorrect 0</title></rect>
+<text x="73" y="293" text-anchor="middle" font-size="9">0.0</text>
+<rect class="correct" x="90" y="275" width="12.6" height="0"><title>correct 0</title></rect>
+<rect class="incorrect" x="103.2" y="275" width="12.6" height="0"><title>incorrect 0</title></rect>
+<rect class="correct" x="120" y="275" width="12.6" height="0"><title>correct 0</title></rect>
+<rect class="incorrect" x="133.2" y="275" width="12.6" height="0"><title>incorrect 0</title></rect>
+<text x="133" y="293" text-anchor="middle" font-size="9">0.1</text>
+<rect class="correct" x="150" y="275" width="12.6" height="0"><title>correct 0</title></rect>
+<rect class="incorrect" x="163.2" y="274.936" width="12.6" height="0.0637755"><title>incorrect 1</title></rect>
+<rect class="correct" x="180" y="274.936" width="12.6" height="0.0637755"><title>correct 1</title></rect>
+<rect class="incorrect" x="193.2" y="275" width="12.6" height="0"><title>incorrect 0</title></rect>
+<text x="193" y="293" text-anchor="middle" font-size="9">0.3</text>
+<rect class="correct" x="210" y="274.872" width="12.6" height="0.127551"><title>correct 2</title></rect>
+<rect class="incorrect" x="223.2" y="274.936" width="12.6" height="0.0637755"><title>incorrect 1</title></rect>
+<rect class="correct" x="240" y="274.49" width="12.6" height="0.510204"><title>correct 8</title></rect>
+<rect class="incorrect" x="253.2" y="274.617" width="12.6" height="0.382653"><title>incorrect 6</title></rect>
+<text x="253" y="293" text-anchor="middle" font-size="9">0.4</text>
+<rect class="correct" x="270" y="274.043" width="12.6" height="0.956633"><title>correct 15</title></rect>
+<rect class="incorrect" x="283.2" y="273.788" width="12.6" height="1.21173"><title>incorrect 19</title></rect>
+<rect class="correct" x="300" y="273.788" width="12.6" height="1.21173"><title>correct 19</title></rect>
+<rect class="incorrect" x="313.2" y="273.342" width="12.6" height="1.65816"><title>incorrect 26</title></rect>
+<text x="313" y="293" text-anchor="middle" font-size="9">0.5</text>
+<rect class="correct" x="330" y="273.214" width="12.6" height="1.78571"><title>correct 28</title></rect>
+<rect class="incorrect" x="343.2" y="273.724" width="12.6" height="1.27551"><title>incorrect 20</title></rect>
+<rect class="correct" x="360" y="273.214" width="12.6" height="1.78571"><title>correct 28</title></rect>
+<rect class="incorrect" x="373.2" y="273.469" width="12.6" height="1.53061"><title>incorrect 24</title></rect>
+<text x="373" y="293" text-anchor="middle" font-size="9">0.7</text>
+<rect class="correct" x="390" y="272.64" width="12.6" height="2.35969"><title>correct 37</title></rect>
+<rect class="incorrect" x="403.2" y="274.043" width="12.6" height="0.956633"><title>incorrect 15</title></rect>
+<rect class="correct" x="420" y="270.026" width="12.6" height="4.97449"><title>correct 78</title></rect>
+<rect class="incorrect" x="433.2" y="273.661" width="12.6" height="1.33929"><title>incorrect 21</title></rect>
+<text x="433" y="293" text-anchor="middle" font-size="9">0.8</text>
+<rect class="correct" x="450" y="264.732" width="12.6" height="10.2679"><title>correct 161</title></rect>
+<rect class="incorrect" x="463.2" y="273.278" width="12.6" height="1.72194"><title>incorrect 27</title></rect>
+<rect class="correct" x="480" y="50" width="12.6" height="225"><title>correct 3528</title></rect>
+<rect class="incorrect" x="493.2" y="272.704" width="12.6" height="2.29592"><title>incorrect 36</title></rect>
+<text x="493" y="293" text-anchor="middle" font-size="9">0.9</text>
+<text x="283.0" y="326" text-anchor="middle" font-size="12">Maximum softmax probability (uncalibrated score)</text>
+<text transform="translate(17 162.5) rotate(-90)" text-anchor="middle" font-size="12">Sample count</text>
+<rect class="correct" x="335" y="35" width="10" height="10"/><text x="350" y="44" font-size="10">correct</text>
+<rect class="incorrect" x="410" y="35" width="10" height="10"/><text x="425" y="44" font-size="10">incorrect</text>
+</svg>
