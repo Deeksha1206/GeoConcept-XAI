@@ -43,3 +43,6 @@ Thumbs.db
 
 # GeoConceptNet training runs (local artifacts)
 reports/geoconceptnet/run_seed_*/
+# Required GeoConceptNet inference checkpoint
+!reports/geoconceptnet/run_seed_20261214_attempt3/
+!reports/geoconceptnet/run_seed_20261214_attempt3/best_checkpoint.pt
