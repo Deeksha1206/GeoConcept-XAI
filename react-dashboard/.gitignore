@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Local backups and temporary patch files
+frontend-backup/
+frontend-backup-before-spatial/
+*.backup
+*.before-workflow
+*.encoding-backup
+*.pre-inference-backup
+*.zip

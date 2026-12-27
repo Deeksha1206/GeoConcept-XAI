@@ -679,3 +679,76 @@ def get_run_artifacts(database_path, run_id: str):
         }
         for row in rows
     ]
+
+def get_evidence_graph(database_path: str | Path, run_id: str) -> dict:
+    """Return the persisted evidence graph for a run, including linked entities.
+
+    The graph is assembled from the run's registered dataset, split, model,
+    artifacts and explicitly stored evidence_links. No synthetic edges are added.
+    """
+    if not run_id or not run_id.strip():
+        raise ValueError("run_id must not be empty")
+    with closing(sqlite3.connect(database_path)) as connection:
+        connection.row_factory = sqlite3.Row
+        run = connection.execute(
+            """SELECT r.run_id, r.experiment_name, r.status,
+                      r.dataset_id, r.split_id, r.model_id
+               FROM runs r WHERE r.run_id = ?""", (run_id,)
+        ).fetchone()
+        if run is None:
+            return {"run_id": run_id, "nodes": [], "edges": []}
+        run = dict(run)
+        nodes = [{"id": run_id, "type": "run", "label": run["experiment_name"], "status": run["status"]}]
+        linked = [("dataset", run.get("dataset_id")), ("split", run.get("split_id")), ("model", run.get("model_id"))]
+        for entity_type, entity_id in linked:
+            if not entity_id:
+                continue
+            if entity_type == "dataset":
+                row = connection.execute("SELECT name AS label, version FROM datasets WHERE dataset_id = ?", (entity_id,)).fetchone()
+            elif entity_type == "split":
+                row = connection.execute("SELECT designation AS label FROM splits WHERE split_id = ?", (entity_id,)).fetchone()
+            else:
+                row = connection.execute("SELECT name AS label FROM models WHERE model_id = ?", (entity_id,)).fetchone()
+            if row:
+                nodes.append({"id": entity_id, "type": entity_type, **dict(row)})
+        artifact_rows = connection.execute(
+            "SELECT artifact_id, artifact_type, path, sha256 FROM artifacts WHERE run_id = ? ORDER BY artifact_id",
+            (run_id,),
+        ).fetchall()
+        for row in artifact_rows:
+            item = dict(row)
+            nodes.append({"id": item["artifact_id"], "type": "artifact", "label": item["artifact_type"], "path": item["path"], "sha256": item["sha256"]})
+        edges = []
+        for entity_type, entity_id in linked:
+            if entity_id:
+                edges.append({"source": run_id, "target": entity_id, "relationship": "uses"})
+        for item in artifact_rows:
+            edges.append({"source": run_id, "target": item["artifact_id"], "relationship": "produced"})
+        explicit = connection.execute(
+            """SELECT source_type, source_id, relationship, target_type, target_id, metadata_json
+               FROM evidence_links
+               WHERE (source_type = 'run' AND source_id = ?)
+                  OR (target_type = 'run' AND target_id = ?)
+                  OR source_id IN (SELECT artifact_id FROM artifacts WHERE run_id = ?)
+                  OR target_id IN (SELECT artifact_id FROM artifacts WHERE run_id = ?)
+               ORDER BY link_id""", (run_id, run_id, run_id, run_id)
+        ).fetchall()
+        for row in explicit:
+            item = dict(row)
+            edges.append({"source": item["source_id"], "source_type": item["source_type"],
+                          "target": item["target_id"], "target_type": item["target_type"],
+                          "relationship": item["relationship"],
+                          "metadata": json.loads(item["metadata_json"] or "{}"),
+                          "explicit": True})
+            for key, kind in (("source_id", "source_type"), ("target_id", "target_type")):
+                node_id = item[key]
+                if not any(node["id"] == node_id for node in nodes):
+                    nodes.append({"id": node_id, "type": item[kind], "label": node_id, "external": True})
+    # Deduplicate equivalent structural and explicitly recorded edges.
+    unique = {}
+    for edge in edges:
+        key = (edge.get("source"), edge.get("target"), edge.get("relationship"), edge.get("source_type"), edge.get("target_type"))
+        unique[key] = edge
+    return {"run_id": run_id, "node_count": len(nodes), "edge_count": len(unique),
+            "nodes": nodes, "edges": list(unique.values()),
+            "note": "Structural run relationships are derived from foreign keys; explicit edges come from evidence_links."}
